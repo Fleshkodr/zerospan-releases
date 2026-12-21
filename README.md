@@ -1,12 +1,14 @@
 <p align="center">
-  <a href="https://github.com/Fleshkodr/zerospan-releases/releases/latest"><img src="assets/cover.png" width="100%" alt="ZERO SPAN. Булавка на ночной связи. За окном идёт дождь."></a>
+  <a href="https://fleshkodr.github.io/zerospan-releases/"><img src="assets/cover.png" width="100%" alt="ZERO SPAN. Булавка на ночной связи. За окном идёт дождь."></a>
 </p>
 
 <h1 align="center">ZERO SPAN · Ночная смена</h1>
 <p align="center"><em>Город делает шаг. На вашем столе дрожит чашка. В наушниках кто-то просит прислушаться.</em></p>
 
 <p align="center">
-  <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.4.14-win-x64.zip"><strong>Скачать демоверсию для Windows x64</strong></a>
+  <a href="https://fleshkodr.github.io/zerospan-releases/"><strong>Сайт игры</strong></a>
+  &nbsp; · &nbsp; <a href="https://fleshkodr.github.io/zerospan-releases/#status">Ход разработки</a>
+  &nbsp; · &nbsp; <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.4.14-win-x64.zip"><strong>Скачать демо для Windows x64</strong></a>
   &nbsp; · &nbsp; <a href="https://github.com/Fleshkodr/zerospan-releases/releases/latest">Что нового</a>
   &nbsp; · &nbsp; <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.4.14-win-x64.zip.sha256">SHA-256</a>
 </p>

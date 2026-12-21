@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1119">
+  <title>ZERO SPAN — Ночная смена</title>
+  <meta name="description" content="Инженерный психологический хоррор о ночной смене в шагающем городе. Бесплатная демоверсия для Windows, кадры из игры и ход разработки.">
+  <meta property="og:title" content="ZERO SPAN — Ночная смена">
+  <meta property="og:description" content="Примите смену в шагающем городе. Бесплатная демоверсия для Windows x64.">
+  <meta property="og:image" content="https://fleshkodr.github.io/zerospan-releases/assets/cover.png">
+  <meta property="og:url" content="https://fleshkodr.github.io/zerospan-releases/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="pulse.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="#start"><svg viewBox="0 0 52 28" aria-hidden="true"><path d="M1 15h11l4-8 6 18L29 2l6 19 4-6h12"/></svg>ZERO SPAN</a>
+      <nav aria-label="Разделы"><a href="#about">Об игре</a><a href="#shots">Кадры</a><a href="#status">Разработка</a></nav>
+      <a class="out" href="https://github.com/Fleshkodr/zerospan-releases">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="start">
+    <section class="hero" aria-label="Скачать ZERO SPAN">
+      <div class="art"><img src="assets/cover.png" width="2060" height="763" alt="Булавка на связи за приборным столом. За окном под дождём светится город." fetchpriority="high"></div>
+      <div class="wrap lead">
+        <h1><span>ZERO SPAN — </span>Ночная смена в шагающем городе</h1>
+        <div class="actions">
+          <a class="get" id="download" href="https://github.com/Fleshkodr/zerospan-releases/releases/latest">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>Скачать демо
+          </a>
+          <div class="format">Windows x64 <span id="size"></span><small>Бесплатно &nbsp;·&nbsp; RU / EN</small></div>
+        </div>
+        <div class="links"><a id="notes" href="https://github.com/Fleshkodr/zerospan-releases/releases/latest">Релиз <span class="version">v0.4.14</span> ↗</a><a id="checksum" href="https://github.com/Fleshkodr/zerospan-releases/releases/latest">SHA-256</a></div>
+      </div>
+    </section>
+
+    <section id="status">
+      <div class="wrap status">
+        <div>
+          <h2 class="eyebrow"><i></i>В разработке</h2>
+          <h3>Этап <span id="stage">04</span><span id="title"> · Первый контакт</span></h3>
+        </div>
+        <div class="scale" aria-label="Этапы разработки с 0 по 8">
+          <ol aria-label="Текущий этап">
+            <li>00</li><li>01</li><li>02</li><li>03</li><li aria-current="step">04</li><li>05</li><li>06</li><li>07</li><li>08</li>
+          </ol>
+        </div>
+        <p id="focus">Дорабатываем первые смены. Проверяем, в какой момент нужны подсказки и где приборы уже понятны без них.</p>
+      </div>
+    </section>
+
+    <section class="wrap story" id="about">
+      <div class="copy">
+        <div class="eyebrow"><b>01</b> Об игре</div>
+        <h2>Город идёт.<br>Вы на связи.</h2>
+        <p>Вы дежурный инженер. Ночью жители звонят на станцию, а вы слушаете сигналы и сверяете показания приборов. Иногда две записи с одного поста рассказывают разные истории.</p>
+        <p>Булавка поможет с первым замером. Дальше вам решать, что записать в блокнот и можно ли подписать отчёт.</p>
+        <p class="available">В демо <strong id="cases">12 заданий</strong> и свободная игра.</p>
+      </div>
+      <div id="shots">
+        <div class="eyebrow"><b>02</b> Кадры из игры <span id="counter">01 / 03</span></div>
+        <a id="enlarge" href="assets/shift.png" aria-label="Увеличить кадр"><img id="frame" src="assets/shift.png" alt="Рабочее место инженера" width="1600" height="900" loading="lazy"><span aria-hidden="true">⤢</span></a>
+        <div class="controls">
+          <button type="button" aria-label="Предыдущий кадр" id="prev">←</button>
+          <span id="caption" aria-live="polite">Рабочее место инженера</span>
+          <button type="button" aria-label="Следующий кадр" id="next">→</button>
+        </div>
+      </div>
+    </section>
+    <section class="wrap help">
+      <h2 class="eyebrow"><b>03</b> Перед сменой</h2>
+      <details><summary>Как запустить игру?</summary><p>Скачайте ZIP для Windows x64. Распакуйте весь архив в отдельную папку, запустите <strong>ZeroSpan.exe</strong> и выберите «Сюжет». Приблизить монитор можно клавишей F10.</p></details>
+      <details><summary>Нужно ли разбираться в электронике?</summary><p>Нет. Булавка покажет, куда нажать и как снять первый замер. Если потерялись, нажмите F5 для подсказки. В блокноте по F2 можно сравнить свои записи.</p></details>
+      <details><summary>Как продолжить смену?</summary><p>Выберите «Сюжет» в главном меню. Игра продолжится с автосохранения. Отдельную запись можно сделать по Ctrl+S. Сброс в разделе «Сохранения» оставит ручные записи на месте.</p></details>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot"><span>© 2026 Fleshkodr · Все права защищены</span><a href="https://github.com/Fleshkodr/zerospan-releases/blob/main/LICENSE">Условия использования ↗</a><a href="#start">Наверх ↑</a></div>
+  </footer>
+  <dialog aria-label="Кадр из игры"><button type="button" aria-label="Закрыть" id="close">×</button><img id="full" alt=""></dialog>
+</body>
+</html>
