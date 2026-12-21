@@ -8,11 +8,11 @@
 <p align="center">
   <a href="https://fleshkodr.github.io/zerospan-releases/"><strong>Сайт игры</strong></a>
   &nbsp; · &nbsp; <a href="https://fleshkodr.github.io/zerospan-releases/#status">Ход разработки</a>
-  &nbsp; · &nbsp; <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.4.14-win-x64.zip"><strong>Скачать демо для Windows x64</strong></a>
+  &nbsp; · &nbsp; <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.4.15-win-x64.zip"><strong>Скачать демо для Windows x64</strong></a>
   &nbsp; · &nbsp; <a href="https://github.com/Fleshkodr/zerospan-releases/releases/latest">Что нового</a>
-  &nbsp; · &nbsp; <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.4.14-win-x64.zip.sha256">SHA-256</a>
+  &nbsp; · &nbsp; <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.4.15-win-x64.zip.sha256">SHA-256</a>
 </p>
-<p align="center">v0.4.14 &nbsp; / &nbsp; Русский и English &nbsp; / &nbsp; Бесплатно</p>
+<p align="center">v0.4.15 &nbsp; / &nbsp; Русский и English &nbsp; / &nbsp; Бесплатно</p>
 
 ## На линии пост наблюдения
 
@@ -32,7 +32,7 @@
 2. Выберите **Сюжет**. Чтобы рассмотреть экран, щёлкните по бумажке **F10** на рамке монитора.
 3. Подключите **Эталон** и включите выход клавишей **F8**. Нажмите **Вся полоса**, затем **Найти пик**. Первый замер можно записать в блокнот.
 
-В демо есть **12 сюжетных заданий** и **свободная игра**. На личном столе можно покрутить ручки генератора, послушать сигнал и посмотреть, как он меняется на осциллографе. За смену звучат шесть музыкальных тем.
+В демо есть **13 сюжетных заданий** и **свободная игра**. На личном столе можно покрутить ручки генератора, послушать сигнал и посмотреть, как он меняется на осциллографе. За смену звучат шесть музыкальных тем.
 
 <details>
 <summary><strong>Клавиши и сохранения</strong></summary>
