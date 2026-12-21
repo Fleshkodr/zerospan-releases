@@ -28,13 +28,32 @@
       <div class="art"><img src="assets/cover.png" width="2060" height="763" alt="Булавка на связи за приборным столом. За окном под дождём светится город." fetchpriority="high"></div>
       <div class="wrap lead">
         <h1><span>ZERO SPAN — </span>Ночная смена в шагающем городе</h1>
-        <div class="actions">
-          <a class="get" id="download" href="https://github.com/Fleshkodr/zerospan-releases/releases/latest">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>Скачать демо
-          </a>
-          <div class="format">Windows x64 <span id="size"></span><small>Бесплатно &nbsp;·&nbsp; RU / EN</small></div>
+        <div class="format">
+          <span>Windows x64 · Бесплатно · RU / EN</span>
+          <a id="notes" href="https://github.com/Fleshkodr/zerospan-releases/releases/latest">Релиз <span class="version">v0.5.0</span> ↗</a>
         </div>
-        <div class="links"><a id="notes" href="https://github.com/Fleshkodr/zerospan-releases/releases/latest">Релиз <span class="version">v0.4.15</span> ↗</a><a id="checksum" href="https://github.com/Fleshkodr/zerospan-releases/releases/latest">SHA-256</a></div>
+        <div class="actions">
+          <div class="package">
+            <a class="get" id="download" href="https://github.com/Fleshkodr/zerospan-releases/releases/latest">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>
+              <span id="download-name">Установщик MSI</span>
+            </a>
+            <div class="links">
+              <span id="size"></span>
+              <a id="checksum" aria-label="SHA-256 установщика MSI" href="https://github.com/Fleshkodr/zerospan-releases/releases/latest">SHA-256</a>
+            </div>
+          </div>
+          <div class="package" id="portable-package">
+            <a class="get portable" id="portable" href="https://github.com/Fleshkodr/zerospan-releases/releases/latest">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v13H3zM2 3h20v5H2zM9 12h6"/></svg>
+              Portable ZIP
+            </a>
+            <div class="links">
+              <span id="portable-size"></span>
+              <a id="portable-checksum" aria-label="SHA-256 архива ZIP" href="https://github.com/Fleshkodr/zerospan-releases/releases/latest">SHA-256</a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -42,14 +61,14 @@
       <div class="wrap status">
         <div>
           <h2 class="eyebrow"><i></i>В разработке</h2>
-          <h3>Этап <span id="stage">04</span><span id="title"> · Первый контакт</span></h3>
+          <h3>Этап <span id="stage">05</span><span id="title"> · Жилое пространство</span></h3>
         </div>
         <div class="scale" aria-label="Этапы разработки с 0 по 8">
           <ol aria-label="Текущий этап">
-            <li>00</li><li>01</li><li>02</li><li>03</li><li aria-current="step">04</li><li>05</li><li>06</li><li>07</li><li>08</li>
+            <li>00</li><li>01</li><li>02</li><li>03</li><li>04</li><li aria-current="step">05</li><li>06</li><li>07</li><li>08</li>
           </ol>
         </div>
-        <p id="focus">Дорабатываем показания приборов и подсказки во время настройки. В архиве теперь можно сверять снимки с чертежами.</p>
+        <p id="focus">Теперь можно выйти из-за стола и посмотреть на город со смотровой. Дорабатываем подсказки Булавки и звук в комнатах.</p>
       </div>
     </section>
 
@@ -59,7 +78,7 @@
         <h2>Город идёт.<br>Вы на связи.</h2>
         <p>Вы дежурный инженер. Ночью жители звонят на станцию, а вы слушаете сигналы и сверяете показания приборов. Иногда две записи с одного поста рассказывают разные истории.</p>
         <p>Булавка поможет с первым замером. Дальше вам решать, что записать в блокнот и можно ли подписать отчёт.</p>
-        <p class="available">В демо <strong id="cases">13 заданий</strong> и свободная игра.</p>
+        <p class="available">В демо <strong id="cases">14 заданий</strong> и свободная игра.</p>
       </div>
       <div id="shots">
         <div class="eyebrow"><b>02</b> Кадры из игры <span id="counter">01 / 03</span></div>
@@ -73,9 +92,16 @@
     </section>
     <section class="wrap help">
       <h2 class="eyebrow"><b>03</b> Перед сменой</h2>
-      <details><summary>Как запустить игру?</summary><p>Скачайте ZIP для Windows x64. Распакуйте весь архив в отдельную папку, запустите <strong>ZeroSpan.exe</strong> и выберите «Сюжет». Приблизить монитор можно клавишей F10.</p></details>
+      <details>
+        <summary>Как запустить игру?</summary>
+        <p class="installer-info"><strong>Установщик MSI.</strong> Запустите скачанный файл. Игра установится для вашей учётной записи в <code>%LOCALAPPDATA%\Programs\ZeroSpan</code>. Ярлык появится в меню «Пуск». Ярлык на рабочем столе можно выбрать при установке.</p>
+        <p id="portable-info"><strong>Portable ZIP.</strong> Распакуйте архив целиком в отдельную папку и запустите <strong>ZeroSpan.exe</strong>.</p>
+        <p>Для первой смены выберите «Сюжет». Чтобы приблизить монитор, нажмите <kbd>F10</kbd>.</p>
+      </details>
+      <details id="home-info"><summary>Как выйти из-за стола?</summary><p>Нажмите <kbd>Home</kbd> в сюжете или свободной игре. Служебный переход ведёт из квартиры на склад и на смотровую. Чтобы вернуться к приборам, нажмите <kbd>Home</kbd> или <kbd>Esc</kbd>.</p></details>
       <details><summary>Нужно ли разбираться в электронике?</summary><p>Нет. Булавка покажет, куда нажать и как снять первый замер. Если потерялись, нажмите F5 для подсказки. В блокноте по F2 можно сравнить свои записи.</p></details>
       <details><summary>Как продолжить смену?</summary><p>Выберите «Сюжет» в главном меню. Игра продолжится с автосохранения. Отдельную запись можно сделать по Ctrl+S. Сброс в разделе «Сохранения» оставит ручные записи на месте.</p></details>
+      <details class="installer-info"><summary>Что будет с записями при удалении игры?</summary><p>Установленную игру можно удалить в разделе «Приложения» параметров Windows. Ваши сохранения останутся на компьютере.</p></details>
     </section>
   </main>
   <footer>

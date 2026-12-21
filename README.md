@@ -8,11 +8,19 @@
 <p align="center">
   <a href="https://fleshkodr.github.io/zerospan-releases/"><strong>Сайт игры</strong></a>
   &nbsp; · &nbsp; <a href="https://fleshkodr.github.io/zerospan-releases/#status">Ход разработки</a>
-  &nbsp; · &nbsp; <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.4.15-win-x64.zip"><strong>Скачать демо для Windows x64</strong></a>
   &nbsp; · &nbsp; <a href="https://github.com/Fleshkodr/zerospan-releases/releases/latest">Что нового</a>
-  &nbsp; · &nbsp; <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.4.15-win-x64.zip.sha256">SHA-256</a>
 </p>
-<p align="center">v0.4.15 &nbsp; / &nbsp; Русский и English &nbsp; / &nbsp; Бесплатно</p>
+<p align="center">v0.5.0 &nbsp; / &nbsp; Windows x64 &nbsp; / &nbsp; Русский и English &nbsp; / &nbsp; Бесплатно</p>
+<p align="center">
+  <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.0-win-x64.msi"><strong>Установщик MSI</strong></a>
+  &nbsp; · &nbsp; <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.0-win-x64.msi.sha256">SHA-256 для MSI</a><br>
+  <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.0-win-x64.zip"><strong>Portable ZIP</strong></a>
+  &nbsp; · &nbsp; <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.0-win-x64.zip.sha256">SHA-256 для ZIP</a>
+</p>
+
+**Этап 05 · Жилое пространство**
+
+Теперь можно выйти из-за стола и посмотреть на город со смотровой. Дорабатываем подсказки Булавки и звук в комнатах.
 
 ## На линии пост наблюдения
 
@@ -26,19 +34,26 @@
 | :---: | :---: |
 | **Анализатор** · Найдите пик и запишите замер. | **Блокнот** · Наложите записи друг на друга. Где появился новый пик? |
 
+## Как установить игру
+
+**Установщик MSI** установит игру для вашей учётной записи в `%LOCALAPPDATA%\Programs\ZeroSpan` и добавит ярлык в меню «Пуск». При желании отметьте ярлык на рабочем столе. Удалить игру можно в разделе «Приложения» параметров Windows. Сохранения останутся на компьютере.
+
+**Portable ZIP** подходит для запуска без установки. Распакуйте архив целиком в отдельную папку и запустите **ZeroSpan.exe**.
+
 ## Первая смена
 
-1. Распакуйте ZIP целиком и запустите **ZeroSpan.exe**.
-2. Выберите **Сюжет**. Чтобы рассмотреть экран, щёлкните по бумажке **F10** на рамке монитора.
-3. Подключите **Эталон** и включите выход клавишей **F8**. Нажмите **Вся полоса**, затем **Найти пик**. Первый замер можно записать в блокнот.
+1. Выберите **Сюжет**. Чтобы рассмотреть экран, щёлкните по бумажке **F10** на рамке монитора.
+2. Подключите **Эталон** и включите выход клавишей **F8**. Нажмите **Вся полоса**. Если пик обрезан, поднимите верх шкалы. Нажмите **Найти пик** и запишите замер в блокнот.
+3. Нажмите **Home**, чтобы встать из-за стола. Из квартиры по служебному переходу можно выйти на смотровую. Нажмите **Home** или **Esc**, чтобы вернуться за стол.
 
-В демо есть **13 сюжетных заданий** и **свободная игра**. На личном столе можно покрутить ручки генератора, послушать сигнал и посмотреть, как он меняется на осциллографе. За смену звучат шесть музыкальных тем.
+В демо есть **14 сюжетных заданий** и **свободная игра**. На личном столе можно покрутить ручки генератора, послушать сигнал и посмотреть, как он меняется на осциллографе. За смену звучат шесть музыкальных тем.
 
 <details>
 <summary><strong>Клавиши и сохранения</strong></summary>
 
 | Клавиша | Действие в сюжете |
 | --- | --- |
+| <kbd>Home</kbd> | Встать из-за стола или вернуться к приборам |
 | <kbd>F2</kbd> | Открыть блокнот |
 | <kbd>F5</kbd> | Попросить подсказку |
 | <kbd>F8</kbd> | Включить или выключить выход генератора |
