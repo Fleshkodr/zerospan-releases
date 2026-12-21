@@ -74,7 +74,7 @@ function applyRelease(release) {
   describeStage(release, Number(version[2]), label === page.version);
 }
 
-// The HTML links always reach the release page, including when REST is unavailable.
+// The HTML carries the verified files too, so both downloads work without the API.
 async function update() {
   if (document.hidden || checking || Date.now() - lastCheck < refreshMs) return;
   checking = true;
