@@ -10,19 +10,19 @@
   &nbsp; · &nbsp; <a href="https://fleshkodr.github.io/zerospan-releases/#status">Ход разработки</a>
   &nbsp; · &nbsp; <a href="https://github.com/Fleshkodr/zerospan-releases/releases/latest">Что нового</a>
 </p>
-<p align="center">v0.5.6 &nbsp; / &nbsp; Windows x64 &nbsp; / &nbsp; Русский и English &nbsp; / &nbsp; Бесплатно</p>
+<p align="center">v0.5.7 &nbsp; / &nbsp; Windows x64 &nbsp; / &nbsp; Русский и English &nbsp; / &nbsp; Бесплатно</p>
 <p align="center">
-  <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.6-win-x64.msi"><strong>Установщик MSI</strong></a>
-  &nbsp; · &nbsp; <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.6-win-x64.msi.sha256">SHA-256 для MSI</a><br>
-  <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.6-win-x64.zip"><strong>Portable ZIP</strong></a>
-  &nbsp; · &nbsp; <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.6-win-x64.zip.sha256">SHA-256 для ZIP</a>
+  <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.7-win-x64.msi"><strong>Установщик MSI</strong></a>
+  &nbsp; · &nbsp; <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.7-win-x64.msi.sha256">SHA-256 для MSI</a><br>
+  <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.7-win-x64.zip"><strong>Portable ZIP</strong></a>
+  &nbsp; · &nbsp; <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.7-win-x64.zip.sha256">SHA-256 для ZIP</a>
 </p>
 
 **Этап 05 · Жилое пространство**
 
-Дорабатываем управление приборами, сравнение записей в блокноте и звук в квартире.
+Вернули прежний вид осциллографов за столом и в квартире. Дорабатываем управление и сравнение записей в блокноте.
 
-В **v0.5.6** у каждой из двух записей в блокноте появился свой щуп. Перетащите квадрат и круг на пики, чтобы сравнить частоты. Если частоты совпадут, вы увидите разницу уровней.
+На столе и в квартире снова видны потёртые корпуса приборов и тёмные ручки из v0.4.12. В блокноте у каждой из двух записей свой щуп. Перетащите квадрат и круг на пики, чтобы сравнить частоты. Если частоты совпадут, вы увидите разницу уровней.
 
 ## На линии пост наблюдения
 
@@ -30,7 +30,7 @@
 
 **ZERO SPAN** — психологический хоррор о ночной работе инженера в шагающем городе. Сэйра передаст вам смену, а Булавка поможет разобраться с приборами. Будете слушать сигналы, отмечать пики на экране и решать, каким отчётам можно верить.
 
-[![Рабочий стол инженера. Кадр из начала смены](assets/shift.png)](assets/shift.png)
+[![Рабочий стол инженера. Главное меню](assets/shift.png)](assets/shift.png)
 
 | [![Первый сигнал и подсказка Булавки](assets/signal.png)](assets/signal.png) | [![Две записи на одном графике в блокноте](assets/notebook.png)](assets/notebook.png) |
 | :---: | :---: |
