@@ -10,17 +10,19 @@
   &nbsp; · &nbsp; <a href="https://fleshkodr.github.io/zerospan-releases/#status">Ход разработки</a>
   &nbsp; · &nbsp; <a href="https://github.com/Fleshkodr/zerospan-releases/releases/latest">Что нового</a>
 </p>
-<p align="center">v0.5.2 &nbsp; / &nbsp; Windows x64 &nbsp; / &nbsp; Русский и English &nbsp; / &nbsp; Бесплатно</p>
+<p align="center">v0.5.6 &nbsp; / &nbsp; Windows x64 &nbsp; / &nbsp; Русский и English &nbsp; / &nbsp; Бесплатно</p>
 <p align="center">
-  <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.2-win-x64.msi"><strong>Установщик MSI</strong></a>
-  &nbsp; · &nbsp; <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.2-win-x64.msi.sha256">SHA-256 для MSI</a><br>
-  <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.2-win-x64.zip"><strong>Portable ZIP</strong></a>
-  &nbsp; · &nbsp; <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.2-win-x64.zip.sha256">SHA-256 для ZIP</a>
+  <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.6-win-x64.msi"><strong>Установщик MSI</strong></a>
+  &nbsp; · &nbsp; <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.6-win-x64.msi.sha256">SHA-256 для MSI</a><br>
+  <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.6-win-x64.zip"><strong>Portable ZIP</strong></a>
+  &nbsp; · &nbsp; <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.6-win-x64.zip.sha256">SHA-256 для ZIP</a>
 </p>
 
 **Этап 05 · Жилое пространство**
 
-В релиз входят все готовые задания. Сейчас дорабатываем анимацию города, звук и архивные записи.
+Дорабатываем управление приборами, сравнение записей в блокноте и звук в квартире.
+
+В **v0.5.6** у каждой из двух записей в блокноте появился свой щуп. Перетащите квадрат и круг на пики, чтобы сравнить частоты. Если частоты совпадут, вы увидите разницу уровней.
 
 ## На линии пост наблюдения
 
@@ -46,7 +48,7 @@
 2. Подключите **Эталон** и включите выход клавишей **F8**. Нажмите **Вся полоса**. Если пик обрезан, поднимите верх шкалы. Нажмите **Найти пик** и запишите замер в блокнот.
 3. Нажмите **Home**, чтобы встать из-за стола. Из квартиры по служебному переходу можно выйти на смотровую. Нажмите **Home** или **Esc**, чтобы вернуться за стол.
 
-В текущем выпуске доступны все **15 сюжетных заданий** и **свободная игра**. На личном столе можно покрутить ручки генератора, послушать сигнал и посмотреть, как он меняется на осциллографе. За смену звучат шесть музыкальных тем.
+В полную версию игры на текущем этапе разработки входят все **17 готовых заданий** и **свободная игра**. Заявки открываются по ходу смены в журнале F12. На личном столе можно покрутить ручки генератора, послушать сигнал и посмотреть, как он меняется на осциллографе. За смену звучат шесть музыкальных тем.
 
 <details>
 <summary><strong>Клавиши и сохранения</strong></summary>
