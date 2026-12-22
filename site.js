@@ -35,7 +35,6 @@ function describeStage(release, number, sameVersion) {
     else tick.removeAttribute('aria-current');
   });
   document.querySelector('.scale').hidden = number >= 9;
-  byId('home-info').hidden = number < 5;
 }
 
 function showPackage(pair, link, checksum, size) {
