@@ -2,39 +2,33 @@
   <a href="https://fleshkodr.github.io/zerospan-releases/"><img src="assets/cover.png" width="100%" alt="ZERO SPAN. Булавка на ночной связи. За окном идёт дождь."></a>
 </p>
 
-<h1 align="center">ZERO SPAN · Ночная радиорубка</h1>
-<p align="center"><em>С каждым шагом города в наушниках что-то звенит. Динамик молчит.</em></p>
+<h1 align="center">ZERO SPAN · Ночная смена</h1>
+<p align="center"><em>На шестом стенде уже подключили генератор. В почте ждёт письмо Касанэ.</em></p>
 
 <p align="center">
   <a href="https://fleshkodr.github.io/zerospan-releases/"><strong>Сайт игры</strong></a>
   &nbsp; · &nbsp; <a href="https://fleshkodr.github.io/zerospan-releases/#status">Ход разработки</a>
   &nbsp; · &nbsp; <a href="https://github.com/Fleshkodr/zerospan-releases/releases/latest">Что нового</a>
 </p>
-<p align="center">v0.5.8 &nbsp; / &nbsp; Windows x64 &nbsp; / &nbsp; Русский и English &nbsp; / &nbsp; Бесплатно</p>
+<p align="center">v0.5.13 &nbsp; / &nbsp; Windows x64 &nbsp; / &nbsp; Русский и English &nbsp; / &nbsp; Бесплатно</p>
 <p align="center">
-  <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.8-win-x64.msi"><strong>Установщик MSI</strong></a>
-  &nbsp; · &nbsp; <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.8-win-x64.msi.sha256">SHA-256 для MSI</a><br>
-  <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.8-win-x64.zip"><strong>Portable ZIP</strong></a>
-  &nbsp; · &nbsp; <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.8-win-x64.zip.sha256">SHA-256 для ZIP</a>
+  <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.13-win-x64.msi"><strong>Установщик MSI</strong></a>
+  &nbsp; · &nbsp; <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.13-win-x64.msi.sha256">SHA-256 для MSI</a><br>
+  <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.13-win-x64.zip"><strong>Portable ZIP</strong></a>
+  &nbsp; · &nbsp; <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.13-win-x64.zip.sha256">SHA-256 для ZIP</a>
 </p>
 
 **Этап 05 · Жилое пространство**
 
-Весь сюжет теперь за рабочим столом. Упростили задания и подогнали графики под наклон стекла на боковых приборах.
+Обновили письма обеих глав и рисунки Булавки. Уменьшили блики на стекле, чтобы было легче читать шкалы.
 
-Клавиша **F10** переключает общий вид стола и крупный план монитора. В блокноте у каждой из двух записей свой щуп. Перетащите квадрат и круг на пики, чтобы сравнить частоты. Если частоты совпадут, вы увидите разницу уровней.
+**ZERO SPAN** — инженерный психологический хоррор о ночной работе в шагающем городе. Это полная версия игры на текущем этапе разработки. В двух актах 40 дней и 200 заданий. В свободной игре можно настроить приборы по своему вкусу.
 
-## Что звенит в наушниках?
+[![Рабочий стол KZC](assets/desktop.png)](assets/desktop.png)
 
-Перед вами две записи. Одну сделали на стоянке, другую в движении. Найдите частоту звона и посмотрите, что в этот момент происходит с пластиной.
-
-**ZERO SPAN** — психологический хоррор о ночной работе инженера в шагающем городе. В маленькой радиорубке пора включать ночную передачу. Булавка покажет, как снять первый замер. Дальше вам предстоит найти частоту эфира и вернуть звук в динамик.
-
-[![Рабочий стол инженера. Свободная игра](assets/shift.png)](assets/shift.png)
-
-| [![Первый сигнал и подсказка Булавки](assets/signal.png)](assets/signal.png) | [![Две записи на одном графике в блокноте](assets/notebook.png)](assets/notebook.png) |
+| [![Первый замер](assets/bench.png)](assets/bench.png) | [![Мультиметр DM–04](assets/probes.png)](assets/probes.png) |
 | :---: | :---: |
-| **Анализатор** · Найдите пик и запишите замер. | **Блокнот** · Наложите записи друг на друга. Где появился новый пик? |
+| Вращайте ручку за край. Колесо мыши меняет настройку на одно деление. | Возьмите щуп за рукоятку и подведите его к контакту. |
 
 ## Как установить игру
 
@@ -42,30 +36,13 @@
 
 **Portable ZIP** подходит для запуска без установки. Распакуйте архив целиком в отдельную папку и запустите **ZeroSpan.exe**.
 
-## Первый сигнал
+## Первая смена
 
-1. Выберите **Сюжет**. Чтобы рассмотреть экран, щёлкните по бумажке **F10** на рамке монитора.
-2. Подключите **Эталон** и включите выход клавишей **F8**. Нажмите **Вся полоса**. Если пик обрезан, поднимите верх шкалы. Нажмите **Найти пик** и запишите замер в блокнот.
-3. Откройте блокнот клавишей **F2**. После повторного замера выберите следующее задание в **F12**.
+1. Выберите **Сюжет**. Данные для входа лежат у монитора. Нажмите **F10**, чтобы приблизить экран.
+2. Откройте почту KZC и прочитайте письмо Касанэ.
+3. Включите выход генератора клавишей **F8**. Найдите вершину маркером M1 и запишите точку.
 
-В эту версию входят **11 готовых заданий** и **свободная игра**. Номера заданий сохранены. При загрузке прежнего профиля игра пропустит снятые задания. Если вы хотите возвращаться к прежней версии, заранее сделайте копию сохранений.
-
-<details>
-<summary><strong>Клавиши и сохранения</strong></summary>
-
-| Клавиша | Действие в сюжете |
-| --- | --- |
-| <kbd>F2</kbd> | Открыть блокнот |
-| <kbd>F5</kbd> | Попросить подсказку |
-| <kbd>F8</kbd> | Включить или выключить выход генератора |
-| <kbd>F10</kbd> | Приблизить монитор или вернуться к общему виду |
-| <kbd>F11</kbd> | Перейти в полноэкранный режим |
-| <kbd>F12</kbd> | Открыть список заданий |
-| <kbd>Ctrl</kbd> + <kbd>S</kbd> | Открыть сохранения |
-
-Игра запоминает, где вы остановились. Автосохранение видно в разделе **Сохранения → Сюжет**. Чтобы пройти знакомство со столом ещё раз, нажмите **Начать заново** и подтвердите сброс. Ручные записи сохранятся.
-
-</details>
+Если вы уже играли, откройте журнал по **F12**. Перед обновлением сохраните копию старых записей, если хотите вернуться к прежней версии.
 
 ---
 

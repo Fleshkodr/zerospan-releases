@@ -96,9 +96,9 @@ document.addEventListener('visibilitychange', update);
 window.addEventListener('pageshow', update);
 
 const gallery = [
-  ['shift', 'Рабочее место инженера'],
-  ['signal', 'Первый замер'],
-  ['notebook', 'Сравнение записей в блокноте']
+  ['desktop', 'Рабочий стол KZC'],
+  ['bench', 'Первый замер'],
+  ['probes', 'Щупы мультиметра DM–04']
 ];
 const modal = document.querySelector('dialog');
 let index = 0;
