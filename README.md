@@ -8,12 +8,12 @@
 
 **[Открыть сайт](https://fleshkodr.github.io/zerospan-releases/)** · [Видео из игры · 24 с](https://fleshkodr.github.io/zerospan-releases/assets/ws06.mp4) · [Кадры из игры](https://fleshkodr.github.io/zerospan-releases/#shots) · [Ночная смена](https://fleshkodr.github.io/zerospan-releases/night-shift.html)
 
-Игровой прототип v0.1.4 для Windows x64. Язык игры — русский. Игра бесплатная.
+Игровой прототип v0.1.5 для Windows x64. Язык игры — русский. Игра бесплатная.
 
 | Загрузка | Как запустить | Проверка |
 | --- | --- | --- |
-| [Скачать установщик MSI](https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.4-win-x64.msi) | Запусти установщик. Открой «Пуск». Выбери «ZERO SPAN · Частота». | [SHA-256](https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.4-win-x64.msi.sha256) |
-| [Скачать архив ZIP](https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.4-win-x64.zip) | Распакуй архив целиком. Запусти `proba-chastota.exe`. Оставь папку `assets` рядом с игрой. | [SHA-256](https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.4-win-x64.zip.sha256) |
+| [Скачать установщик MSI](https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.5-win-x64.msi) | Запусти установщик. Открой «Пуск». Выбери «ZERO SPAN · Частота». | [SHA-256](https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.5-win-x64.msi.sha256) |
+| [Скачать архив ZIP](https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.5-win-x64.zip) | Распакуй архив целиком. Запусти `proba-chastota.exe`. Оставь папку `assets` рядом с игрой. | [SHA-256](https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.5-win-x64.zip.sha256) |
 
 ## Первый опыт
 
@@ -35,6 +35,16 @@
 Красное кольцо означает, что поле повреждает ядро. Отпусти ПКМ. Уточни частоту.
 
 Первое целое ядро открывает вторую частоту. Две частоты нужны, чтобы снять сплав полем. Первые два образца не атакуют.
+
+## Модули
+
+Первое целое ядро открывает вторую частоту. Каждое следующее даёт модуль до конца опыта. Цвет ядра называет модуль заранее. Разбитое ядро не даёт модуля.
+
+| Цвет ядра | Модуль | Что меняется |
+| --- | --- | --- |
+| Розовый | **Захват** | Поле захватывает шире. |
+| Оранжевый | **Бросок** | Бросок заряжается быстрее. |
+| Голубой | **Линза** | Ядра меньше повреждаются при неточной частоте. |
 
 ## Мини-игра «Осадок»
 
