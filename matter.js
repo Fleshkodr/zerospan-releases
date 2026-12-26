@@ -9,6 +9,11 @@ function applyRelease(release) {
   if (release.draft || release.prerelease || release.tag_name !== 'release' || !Array.isArray(release.assets)) return;
   const version = /<!--\s*zerospan-matter\s+v(\d+\.\d+\.\d+)\s*-->/.exec(release.body || '')?.[1];
   if (!version) return;
+  // Копия ответа API может устареть после обновления страницы.
+  const current = one('[data-version]').textContent.slice(1).split('.').map(Number);
+  const next = version.split('.').map(Number);
+  const part = next.findIndex((v, i) => v !== current[i]);
+  if (part !== -1 && next[part] < current[part]) return;
   const stem = 'ZeroSpan-Matter-v' + version + '-win-x64.';
   const files = {};
   for (const ext of ['msi', 'zip', 'msi.sha256', 'zip.sha256']) {
@@ -40,9 +45,27 @@ const list = all('.scene-list a');
 const scene = one('#scene');
 const modal = one('dialog');
 const large = one('dialog img');
+const movie = one('dialog video');
+const playFilm = one('[data-film]');
 const reel = one('.reel a');
+const bench = one('.instrument .frame');
+const benchImage = one('#bench-image');
+const views = all('.bench-views a');
+let view = 0;
+const caption = one('dialog .film-title');
+const prev = one('dialog [data-prev]');
+const next = one('dialog [data-next]');
 let selected = 0;
 let from;
+function updateFrame() {
+  const gallery = from === reel;
+  prev.hidden = next.hidden = !gallery && from !== bench;
+  large.alt = from.querySelector('img')?.alt || 'Десять форм оболочки';
+  large.src = from.href;
+  caption.textContent = gallery
+    ? (selected + 1) + ' / ' + list.length + '  ' + list[selected].querySelector('strong').textContent
+    : from === bench ? 'WS-06 · ' + views[view].textContent : 'Десять форм оболочки';
+}
 function select(index) {
   selected = (index + list.length) % list.length;
   const link = list[selected];
@@ -50,11 +73,22 @@ function select(index) {
   link.setAttribute('aria-current', 'true');
   reel.href = scene.src = link.href;
   scene.alt = link.dataset.alt;
-  if (modal.open && from === reel) {
-    large.src = scene.src;
-    large.alt = scene.alt;
-  }
+  if (modal.open && from === reel) updateFrame();
 }
+function setView(index) {
+  view = (index + views.length) % views.length;
+  const link = views[view];
+  views.forEach(item => item.removeAttribute('aria-current'));
+  link.setAttribute('aria-current', 'true');
+  benchImage.alt = link.dataset.alt;
+  bench.href = benchImage.src = link.href;
+  if (modal.open && from === bench) updateFrame();
+}
+views.forEach((link, index) => link.addEventListener('click', event => {
+  if (!normal(event)) return;
+  event.preventDefault();
+  setView(index);
+}));
 function normal(event) {
   return !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
 }
@@ -66,21 +100,58 @@ list.forEach((link, index) => link.addEventListener('click', event => {
   if (top < 0 || top > window.innerHeight * .74) reel.scrollIntoView({block:'center'});
 }));
 document.addEventListener('keydown', event => {
-  if (modal.open ? from !== reel : !one('.viewer').contains(document.activeElement)) return;
+  if (!normal(event) || event.defaultPrevented) return;
+  const active = document.activeElement;
   if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  const step = event.key === 'ArrowLeft' ? -1 : 1;
+  if (modal.open ? from === bench : active === bench || views.includes(active)) {
+    event.preventDefault();
+    setView((!modal.open && views.includes(active) ? views.indexOf(active) : view) + step);
+    if (!modal.open) views[view].focus({preventScroll:true});
+    return;
+  }
+  if (modal.open ? from !== reel : active !== reel && !list.includes(active)) return;
   event.preventDefault();
-  select(selected + (event.key === 'ArrowLeft' ? -1 : 1));
+  select((!modal.open && list.includes(active) ? list.indexOf(active) : selected) + step);
   if (!modal.open) list[selected].focus({preventScroll:true});
 });
 all('[data-view]').forEach(a => a.addEventListener('click', event => {
   if (!normal(event) || !modal.showModal) return;
   event.preventDefault();
   from = a;
-  large.alt = a.querySelector('img')?.alt || 'Десять форм оболочки';
-  large.src = a.href;
+  modal.setAttribute('aria-label','Кадр из игры');
+  large.hidden = false;
+  movie.hidden = true;
+  updateFrame();
   modal.showModal();
 }));
-modal.addEventListener('click', event => { if (event.target !== large) modal.close(); });
+playFilm.addEventListener('click', event => {
+  if (!normal(event) || !modal.showModal || !movie.canPlayType('video/mp4')) return;
+  event.preventDefault();
+  from = playFilm;
+  prev.hidden = next.hidden = large.hidden = true;
+  movie.hidden = false;
+  modal.setAttribute('aria-label','Видео из игры');
+  caption.textContent = 'Частота · Игровой процесс';
+  movie.src = playFilm.href;
+  modal.showModal();
+  movie.play().catch(() => { /* Запуск доступен через кнопку видеоплеера. */ });
+});
+modal.addEventListener('close', () => {
+  if (!movie.hasAttribute('src')) return;
+  movie.pause();
+  movie.removeAttribute('src');
+  movie.load();
+  movie.hidden = true;
+});
+function changeFrame(delta) {
+  if (from === bench) setView(view + delta);
+  if (from === reel) select(selected + delta);
+}
+prev.addEventListener('click', () => changeFrame(-1));
+next.addEventListener('click', () => changeFrame(1));
+one('dialog [data-close]').addEventListener('click', () => modal.close());
+modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
 
 // Декоративная осциллограмма вдоль нижней кромки стенда.
 const line = one('#wave path');
