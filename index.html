@@ -2,110 +2,114 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a1119">
-  <title>ZERO SPAN — Ночная смена</title>
-  <meta name="description" content="Инженерный психологический хоррор о работе в радиорубке шагающего города. Бесплатная игра для Windows, кадры из игры и ход разработки.">
-  <meta property="og:title" content="ZERO SPAN — Ночная смена">
-  <meta property="og:description" content="Заступите на ночную смену в радиорубке шагающего города. Бесплатная игра для Windows x64.">
-  <meta property="og:image" content="https://fleshkodr.github.io/zerospan-releases/assets/cover.png">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Частота — ZERO SPAN · MATTER</title>
+  <meta name="description" content="Исследуй неизвестную материю. Настрой поле и извлеки светящееся ядро целым. Скачай «Частоту» для Windows x64.">
+  <meta name="theme-color" content="#090e12">
+  <meta property="og:title" content="Частота — ZERO SPAN · MATTER">
+  <meta property="og:description" content="Настрой поле на частоту каждого слоя. Сравни отклик двух образцов. Извлеки ядро целым.">
+  <meta property="og:image" content="https://fleshkodr.github.io/zerospan-releases/assets/workbench.webp">
   <meta property="og:url" content="https://fleshkodr.github.io/zerospan-releases/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="pulse.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script src="site.js?v=0.5.13" defer></script>
+  <link rel="stylesheet" href="matter.css?v=1">
+  <script defer src="matter.js?v=1"></script>
 </head>
 <body>
+  <a class="skip" href="#main">К игре</a>
   <header>
     <div class="wrap top">
-      <a class="brand" href="#start"><svg viewBox="0 0 52 28" aria-hidden="true"><path d="M1 15h11l4-8 6 18L29 2l6 19 4-6h12"/></svg>ZERO SPAN</a>
-      <nav aria-label="Разделы"><a href="#about">Об игре</a><a href="#shots">Кадры</a><a href="#status">Разработка</a></nav>
-      <a class="out" href="https://github.com/Fleshkodr/zerospan-releases">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="brand" href="#main" aria-label="ZERO SPAN">
+        <svg viewBox="0 0 56 32" width="50" height="30" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" aria-hidden="true"><path d="M0 17H12L18 8L24 29L31 2L38 23L44 17H56"/></svg>
+        ZERO SPAN
+      </a>
+      <nav aria-label="Разделы"><a href="#experiment">Первый опыт</a><a href="#shots">Кадры</a><a href="#download">Загрузка</a></nav>
+      <a class="night-link" href="night-shift.html">Ночная смена <span aria-hidden="true">↗</span></a>
     </div>
   </header>
-  <main id="start">
-    <section class="hero" aria-label="Скачать ZERO SPAN">
-      <div class="art"><img src="assets/cover.png" width="2060" height="763" alt="Булавка на связи за приборным столом. За окном под дождём светится город." fetchpriority="high"></div>
-      <div class="wrap lead">
-        <h1><span>ZERO SPAN — </span>Ночная смена в шагающем городе</h1>
-        <div class="format">
-          <span>Windows x64 · Бесплатно · RU / EN</span>
-          <a id="notes" href="https://github.com/Fleshkodr/zerospan-releases/releases/latest">Релиз <span class="version">v0.5.13</span> ↗</a>
-        </div>
-        <div class="actions">
-          <div class="package">
-            <a class="get" id="download" href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.13-win-x64.msi">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>
-              <span id="download-name">Установщик MSI</span>
+  <main id="main">
+    <section class="hero" aria-label="Частота">
+      <div class="grid"></div>
+      <div class="wrap intro">
+        <div class="copy">
+          <div class="kicker"><i></i> MATTER <span>/</span> Игровой прототип</div>
+          <h1><span class="sr">Частота</span><svg viewBox="0 0 642 100" fill="currentColor" aria-hidden="true">
+<path d="M0 0H22V40L27 45H61V0H83V100H61V65H14L0 51Z"/>
+<path id="letter-a" fill-rule="evenodd" d="M92 100L125 0H156L190 100H166L160 79H121L115 100ZM127 60H154L141 17Z"/>
+<path d="M211 0H266L281 15V33H259V24L255 20H221L216 25V75L221 80H255L259 76V67H281V85L266 100H211L194 83V17Z"/>
+<path id="letter-t" d="M288 0H372V20H341V100H319V20H288Z"/>
+<path fill-rule="evenodd" d="M396 0H451L468 17V83L451 100H396L379 83V17ZM406 20L401 25V75L406 80H441L446 75V25L441 20Z"/>
+<use href="#letter-t" x="187"/><use href="#letter-a" x="451"/></svg></h1>
+          <p>У каждого слоя материи своя частота. Настрой поле по отклику и извлеки светящееся ядро целым.</p>
+          <div class="actions">
+            <a class="primary" data-file="msi" href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.0-win-x64.msi">
+              <svg width="21" height="21" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 3.5 8.5 2.4V9H1ZM10 2.2l9-1.3V9h-9ZM1 10.5h7.5v6.9L1 16.3ZM10 10.5h9v8.4l-9-1.3Z"/></svg>Скачать для Windows
             </a>
-            <div class="links">
-              <span id="size">144 МБ</span>
-              <a id="checksum" aria-label="SHA-256 установщика MSI" href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.13-win-x64.msi.sha256">SHA-256</a>
-            </div>
+            <a class="secondary" href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.0-win-x64.zip" data-file="zip">ZIP без установки <span aria-hidden="true">↓</span></a>
           </div>
-          <div class="package" id="portable-package">
-            <a class="get portable" id="portable" href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.13-win-x64.zip">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v13H3zM2 3h20v5H2zM9 12h6"/></svg>
-              Portable ZIP
-            </a>
-            <div class="links">
-              <span id="portable-size">156 МБ</span>
-              <a id="portable-checksum" aria-label="SHA-256 архива ZIP" href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.13-win-x64.zip.sha256">SHA-256</a>
-            </div>
+          <div class="meta"><span data-version>v0.1.0</span><em></em>Windows x64<em></em>Русский<em></em>Бесплатно</div>
+        </div>
+        <figure class="specimen">
+          <img width="1380" height="1380" src="assets/c001.webp" alt="Разноцветная оболочка образца C-001. В центре светятся золотые зёрна ядра." fetchpriority="high">
+          <div class="measure" aria-hidden="true"></div>
+          <figcaption><span>Образец</span> C-001</figcaption>
+        </figure>
+      </div>
+      <div class="wrap readout" aria-hidden="true">
+        <span class="led"></span> Стенд 07
+        <svg id="wave" viewBox="0 0 1000 50" preserveAspectRatio="none"><path fill="none" stroke="currentColor" stroke-width="1.3" vector-effect="non-scaling-stroke" d="M0 25H1000"/></svg>
+        <span>WS–06</span>
+      </div>
+    </section>
+    <section class="wrap instrument" id="experiment">
+      <div class="label"><b>01</b> Первый опыт</div>
+      <h2>Как найти частоту слоя</h2>
+      <a class="frame" data-view href="assets/workbench.webp"><img src="assets/workbench.webp" width="2100" height="900" alt="Рабочее место WS-06. На мониторе открыто меню «Частоты». Слева два прибора." loading="lazy"><span aria-hidden="true">⤢</span></a>
+      <ol class="steps">
+        <li><h3>Включи поле</h3><p>Выбери «Новый опыт». Наведи прицел на образец. Удерживай правую кнопку мыши (ПКМ).</p></li>
+        <li><h3>Найди пик</h3><p>Медленно крути колесо мыши. Следи за графиком слева внизу. Пик — самый сильный отклик слоя. На этой частоте поле снимает слой.</p></li>
+        <li><h3>Извлеки ядро</h3><p>Настрой частоту на пик ядра. Удерживай ПКМ на ядре. Поле втянет зёрна в ствол. Выстрел может разбить ядро.</p></li>
+      </ol>
+    </section>
+    <section class="gallery" id="shots">
+      <div class="wrap">
+        <div class="label"><b>02</b> Кадры из игры</div>
+        <h2>Что меняется от образца к образцу</h2>
+        <div class="viewer">
+          <div class="reel">
+            <a href="assets/comparison.webp" class="frame" data-view><img id="scene" src="assets/comparison.webp" alt="Второй образец. Прибор показывает текущий отклик и точки предыдущего замера." width="1600" height="900" loading="lazy"><span aria-hidden="true">⤢</span></a>
+          </div>
+          <div class="scene-list">
+            <a href="assets/comparison.webp" aria-current="true"><small>01</small><span><strong>Два измерения</strong>Сравни соседние образцы. Столбцы показывают текущий отклик. Точки показывают предыдущий.</span></a>
+            <a href="assets/field.webp"><small>02</small><span><strong>Извлечение</strong>Сохрани первое ядро целым. Прибор откроет вторую частоту. Она нужна, чтобы снять сплав.</span></a>
+            <a href="assets/chimera.webp"><small>03</small><span><strong>Защита стекла</strong>Первые два образца не атакуют. С третьего следи за раздражением. При 100% образец атакует стекло.</span></a>
+            <a href="assets/forms.webp"><small>04</small><span><strong>Структура зёрен</strong>Рассмотри спирали, лепестки, пластины и чешуйки. Найди светящиеся ядра.</span></a>
           </div>
         </div>
+        <a href="assets/samples.webp" data-view class="atlas"><span>Рассмотри десять новых форм</span><span aria-hidden="true">↗</span></a>
       </div>
     </section>
-
-    <section id="status">
-      <div class="wrap status">
-        <div>
-          <h2 class="eyebrow"><i></i>В разработке</h2>
-          <h3>Этап <span id="stage">05</span><span id="title"> · Жилое пространство</span></h3>
-        </div>
-        <div class="scale" aria-label="Этапы разработки с 0 по 8">
-          <ol aria-label="Текущий этап">
-            <li>00</li><li>01</li><li>02</li><li>03</li><li>04</li><li aria-current="step">05</li><li>06</li><li>07</li><li>08</li>
-          </ol>
-        </div>
-        <p id="focus">Обновили письма обеих глав и рисунки Булавки. Уменьшили блики на стекле, чтобы было легче читать шкалы.</p>
+    <section class="wrap install" id="download">
+      <div class="label" id="status"><b>03</b> Загрузка</div>
+      <div class="versionline"><h2>Частота <span data-version>v0.1.0</span></h2><a href="https://github.com/Fleshkodr/zerospan-releases/releases/latest">Что нового ↗</a></div>
+      <p>Выбери один вариант для Windows x64. «Частота» запускается отдельно от «Ночной смены».</p>
+      <div class="package">
+        <div><h3>Установщик MSI</h3><p>Запусти установщик. Открой «Пуск». Выбери «ZERO SPAN · Частота».</p></div>
+        <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.0-win-x64.msi.sha256" data-file="msi.sha256" aria-label="Скачать SHA-256 для MSI">SHA-256</a>
+        <a class="get" href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.0-win-x64.msi" data-file="msi">Скачать MSI <span data-size="msi">74 МБ</span> ↓</a>
       </div>
-    </section>
-
-    <section class="wrap story" id="about">
-      <div class="copy">
-        <div class="eyebrow"><b>01</b> Об игре</div>
-        <h2>Город идёт.<br>Ваша смена началась.</h2>
-        <p>На шестом стенде уже подключили генератор. Откройте почту KZC и прочитайте письмо Касанэ. Какой замер ей нужен к концу смены?</p>
-        <p>Булавка поможет с первым замером. Вращайте ручки генератора, ищите пики сигнала и сравнивайте записи.</p>
-        <p class="available">Это полная версия игры на текущем этапе разработки. Доступны <strong id="cases">200 заданий</strong> и свободная игра.</p>
+      <div class="package">
+        <div><h3>Архив ZIP</h3><p>Распакуй весь архив. Запусти <code>proba-chastota.exe</code>. Оставь папку <code>assets</code> рядом с игрой.</p></div>
+        <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.0-win-x64.zip.sha256" data-file="zip.sha256" aria-label="Скачать SHA-256 для ZIP">SHA-256</a>
+        <a class="get" href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.0-win-x64.zip" data-file="zip">Скачать ZIP <span data-size="zip">76 МБ</span> ↓</a>
       </div>
-      <div id="shots">
-        <div class="eyebrow"><b>02</b> Кадры из игры <span id="counter">01 / 03</span></div>
-        <a id="enlarge" href="assets/desktop.png" aria-label="Увеличить кадр"><img id="frame" src="assets/desktop.png" alt="Рабочий стол KZC" width="1600" height="900" loading="lazy"><span aria-hidden="true">⤢</span></a>
-        <div class="controls">
-          <button type="button" aria-label="Предыдущий кадр" id="prev">←</button>
-          <span id="caption" aria-live="polite">Рабочий стол KZC</span>
-          <button type="button" aria-label="Следующий кадр" id="next">→</button>
-        </div>
-      </div>
-    </section>
-    <section class="wrap help">
-      <h2 class="eyebrow"><b>03</b> Перед запуском</h2>
-      <details>
-        <summary>Как запустить игру?</summary>
-        <p class="installer-info"><strong>Установщик MSI.</strong> Запустите скачанный файл. Игра установится для вашей учётной записи в <code>%LOCALAPPDATA%\Programs\ZeroSpan</code>. Ярлык появится в меню «Пуск». Ярлык на рабочем столе можно выбрать при установке.</p>
-        <p id="portable-info"><strong>Portable ZIP.</strong> Распакуйте архив целиком в отдельную папку и запустите <strong>ZeroSpan.exe</strong>.</p>
-        <p>В главном меню выберите «Сюжет». Чтобы приблизить монитор, нажмите <kbd>F10</kbd>.</p>
-      </details>
-      <details><summary>Нужно ли разбираться в электронике?</summary><p>Нет. Булавка покажет, куда нажать и как снять первый замер. Журнал заданий открывается по F12.</p></details>
-      <details><summary>Как продолжить игру?</summary><p>Выберите «Сюжет» в главном меню. Игра продолжится с автосохранения. Отдельную запись можно сделать по Ctrl+S. Если хотите играть и в прежнюю версию, заранее сделайте копию сохранений.</p></details>
-      <details class="installer-info"><summary>Что будет с записями при удалении игры?</summary><p>Установленную игру можно удалить в разделе «Приложения» параметров Windows. Ваши сохранения останутся на компьютере.</p></details>
+      <a href="night-shift.html" class="legacy">
+        <img src="assets/night.webp" alt="" width="1020" height="378" loading="lazy">
+        <div><span>ZERO SPAN · Кампания</span><h3>Ночная смена ↗</h3><p>Заступи на смену в радиорубке шагающего города.</p></div>
+      </a>
     </section>
   </main>
-  <footer>
-    <div class="wrap foot"><span>© 2026 Fleshkodr · Все права защищены</span><a href="https://github.com/Fleshkodr/zerospan-releases/blob/main/LICENSE">Условия использования ↗</a><a href="#start">Наверх ↑</a></div>
-  </footer>
-  <dialog aria-label="Кадр из игры"><button type="button" aria-label="Закрыть" id="close">×</button><img id="full" alt=""></dialog>
+  <footer><div class="wrap"><b>© Fleshkodr</b><a href="https://github.com/Fleshkodr/zerospan-releases/blob/main/LICENSE">Условия использования</a><a href="https://github.com/Fleshkodr/zerospan-releases">GitHub ↗</a></div></footer>
+  <dialog aria-label="Кадр из игры"><button type="button" aria-label="Закрыть">×</button><img alt=""></dialog>
 </body>
 </html>

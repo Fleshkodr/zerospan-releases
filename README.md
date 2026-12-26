@@ -1,51 +1,45 @@
 <p align="center">
-  <a href="https://fleshkodr.github.io/zerospan-releases/"><img src="assets/cover.png" width="100%" alt="ZERO SPAN. Булавка на ночной связи. За окном идёт дождь."></a>
+  <a href="https://fleshkodr.github.io/zerospan-releases/"><img src="assets/workbench.webp" width="100%" alt="Стенд WS-06. На мониторе образец C-001 со светящимся ядром."></a>
 </p>
 
-<h1 align="center">ZERO SPAN · Ночная смена</h1>
-<p align="center"><em>На шестом стенде уже подключили генератор. В почте ждёт письмо Касанэ.</em></p>
+# ZERO SPAN · MATTER — Частота
 
-<p align="center">
-  <a href="https://fleshkodr.github.io/zerospan-releases/"><strong>Сайт игры</strong></a>
-  &nbsp; · &nbsp; <a href="https://fleshkodr.github.io/zerospan-releases/#status">Ход разработки</a>
-  &nbsp; · &nbsp; <a href="https://github.com/Fleshkodr/zerospan-releases/releases/latest">Что нового</a>
-</p>
-<p align="center">v0.5.13 &nbsp; / &nbsp; Windows x64 &nbsp; / &nbsp; Русский и English &nbsp; / &nbsp; Бесплатно</p>
-<p align="center">
-  <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.13-win-x64.msi"><strong>Установщик MSI</strong></a>
-  &nbsp; · &nbsp; <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.13-win-x64.msi.sha256">SHA-256 для MSI</a><br>
-  <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.13-win-x64.zip"><strong>Portable ZIP</strong></a>
-  &nbsp; · &nbsp; <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.13-win-x64.zip.sha256">SHA-256 для ZIP</a>
-</p>
+Исследуй неизвестную материю. Настрой поле на частоту каждого слоя. Извлеки светящееся ядро целым.
 
-**Этап 05 · Жилое пространство**
+**[Открыть сайт](https://fleshkodr.github.io/zerospan-releases/)** · [Кадры из игры](https://fleshkodr.github.io/zerospan-releases/#shots) · [Ночная смена](https://fleshkodr.github.io/zerospan-releases/night-shift.html)
 
-Обновили письма обеих глав и рисунки Булавки. Уменьшили блики на стекле, чтобы было легче читать шкалы.
+Игровой прототип v0.1.0 для Windows x64. Язык игры — русский. Игра бесплатная.
 
-**ZERO SPAN** — инженерный психологический хоррор о ночной работе в шагающем городе. Это полная версия игры на текущем этапе разработки. В двух актах 40 дней и 200 заданий. В свободной игре можно настроить приборы по своему вкусу.
+| Загрузка | Как запустить | Проверка |
+| --- | --- | --- |
+| [Скачать установщик MSI](https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.0-win-x64.msi) | Запусти установщик. Открой «Пуск». Выбери «ZERO SPAN · Частота». | [SHA-256](https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.0-win-x64.msi.sha256) |
+| [Скачать архив ZIP](https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.0-win-x64.zip) | Распакуй архив целиком. Запусти `proba-chastota.exe`. Оставь папку `assets` рядом с игрой. | [SHA-256](https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.0-win-x64.zip.sha256) |
 
-[![Рабочий стол KZC](assets/desktop.png)](assets/desktop.png)
+## Первый опыт
 
-| [![Первый замер](assets/bench.png)](assets/bench.png) | [![Мультиметр DM–04](assets/probes.png)](assets/probes.png) |
-| :---: | :---: |
-| Вращайте ручку за край. Колесо мыши меняет настройку на одно деление. | Возьмите щуп за рукоятку и подведите его к контакту. |
+1. Выбери **Новый опыт**.
+2. Наведи прицел на образец.
+3. Удерживай правую кнопку мыши (ПКМ). Она включает поле.
+4. Медленно крути колесо мыши.
+5. Следи за графиком слева внизу. Пик — самый сильный отклик вещества.
+6. Совмести зелёную линию с пиком каждого слоя по очереди. Поле снимет слой.
+7. Настрой частоту на пик ядра.
+8. Удерживай ПКМ на ядре до сообщения **Ядро извлечено**.
 
-## Как установить игру
+Сравни соседние образцы. Столбцы показывают текущий отклик. Точки показывают предыдущий. Первое целое ядро открывает вторую частоту. Она нужна, чтобы снять сплав. Первые два образца не атакуют.
 
-**Установщик MSI** установит игру для вашей учётной записи в `%LOCALAPPDATA%\Programs\ZeroSpan` и добавит ярлык в меню «Пуск». При желании отметьте ярлык на рабочем столе. Удалить игру можно в разделе «Приложения» параметров Windows. Сохранения останутся на компьютере.
-
-**Portable ZIP** подходит для запуска без установки. Распакуйте архив целиком в отдельную папку и запустите **ZeroSpan.exe**.
-
-## Первая смена
-
-1. Выберите **Сюжет**. Данные для входа лежат у монитора. Нажмите **F10**, чтобы приблизить экран.
-2. Откройте почту KZC и прочитайте письмо Касанэ.
-3. Включите выход генератора клавишей **F8**. Найдите вершину маркером M1 и запишите точку.
-
-Если вы уже играли, откройте журнал по **F12**. Перед обновлением сохраните копию старых записей, если хотите вернуться к прежней версии.
+![Образцы и светящиеся ядра](assets/forms.webp)
 
 ---
 
-<p align="center"><strong>© 2026 Fleshkodr · Все права защищены</strong><br>
-Игра бесплатна для личного некоммерческого использования. Для повторного использования авторских материалов требуется письменное разрешение Fleshkodr.<br>
-<a href="LICENSE">Условия использования · Terms of use</a></p>
+## ZERO SPAN · Ночная смена
+
+[Открыть страницу кампании](https://fleshkodr.github.io/zerospan-releases/night-shift.html) · [Скачать установщик MSI](https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.13-win-x64.msi) · [Скачать архив ZIP](https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-v0.5.13-win-x64.zip)
+
+Версия 0.5.13 для Windows x64. Языки игры — русский и английский. Это полная версия игры на текущем этапе разработки. В двух актах 40 дней и 200 заданий.
+
+Запусти **ZeroSpan.exe**. Выбери **Сюжет**. Данные для входа лежат у монитора. Открой почту KZC. Прочитай письмо Касанэ.
+
+«Частота» и «Ночная смена» используют разные папки и сохранения.
+
+[Все файлы и контрольные суммы](https://github.com/Fleshkodr/zerospan-releases/releases/latest) · [Условия использования](LICENSE)
