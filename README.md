@@ -8,12 +8,12 @@
 
 **[Открыть сайт](https://fleshkodr.github.io/zerospan-releases/)** · [Кадры из игры](https://fleshkodr.github.io/zerospan-releases/#shots) · [Ночная смена](https://fleshkodr.github.io/zerospan-releases/night-shift.html)
 
-Игровой прототип v0.1.0 для Windows x64. Язык игры — русский. Игра бесплатная.
+Игровой прототип v0.1.1 для Windows x64. Язык игры — русский. Игра бесплатная.
 
 | Загрузка | Как запустить | Проверка |
 | --- | --- | --- |
-| [Скачать установщик MSI](https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.0-win-x64.msi) | Запусти установщик. Открой «Пуск». Выбери «ZERO SPAN · Частота». | [SHA-256](https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.0-win-x64.msi.sha256) |
-| [Скачать архив ZIP](https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.0-win-x64.zip) | Распакуй архив целиком. Запусти `proba-chastota.exe`. Оставь папку `assets` рядом с игрой. | [SHA-256](https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.0-win-x64.zip.sha256) |
+| [Скачать установщик MSI](https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.1-win-x64.msi) | Запусти установщик. Открой «Пуск». Выбери «ZERO SPAN · Частота». | [SHA-256](https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.1-win-x64.msi.sha256) |
+| [Скачать архив ZIP](https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.1-win-x64.zip) | Распакуй архив целиком. Запусти `proba-chastota.exe`. Оставь папку `assets` рядом с игрой. | [SHA-256](https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.1-win-x64.zip.sha256) |
 
 ## Первый опыт
 
@@ -27,6 +27,33 @@
 8. Удерживай ПКМ на ядре до сообщения **Ядро извлечено**.
 
 Сравни соседние образцы. Столбцы показывают текущий отклик. Точки показывают предыдущий. Первое целое ядро открывает вторую частоту. Она нужна, чтобы снять сплав. Первые два образца не атакуют.
+
+## Исследовательский журнал
+
+Игра автоматически записывает ход опыта. Нажми **F2**, чтобы сохранить отдельный замер. Нажми **F12**, чтобы открыть или закрыть журнал.
+
+![Исследовательский журнал. Снимок образца и график отклика.](assets/journal.webp)
+
+### Как сравнить два замера
+
+1. Выбери первый замер в журнале.
+2. Нажми **C**, чтобы закрепить запись A.
+3. Выбери второй замер в списке. Журнал сравнит записи A и B.
+4. Нажми **C** ещё раз, чтобы закончить сравнение.
+
+### Как проверить прогноз
+
+1. Открой первый замер в журнале.
+2. Выбери точку на графике.
+3. Нажми **M**, чтобы отметить частоту.
+4. Выбери прогноз для отклика после снятия слоя. Нажми **H** один раз для «выше» или два раза для «ниже». Журнал закрепит запись A.
+5. Нажми **F12**, чтобы вернуться к опыту.
+6. Сними слой полем.
+7. Измерь отклик того же образца на отмеченной частоте.
+8. Нажми **F2**, чтобы сохранить второй замер как запись B.
+9. Открой журнал клавишей **F12**. Журнал покажет результат проверки.
+
+## Образцы
 
 ![Образцы и светящиеся ядра](assets/forms.webp)
 

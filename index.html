@@ -12,8 +12,8 @@
   <meta property="og:url" content="https://fleshkodr.github.io/zerospan-releases/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="pulse.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="matter.css?v=1">
-  <script defer src="matter.js?v=1"></script>
+  <link rel="stylesheet" href="matter.css?v=0.1.1">
+  <script defer src="matter.js?v=0.1.1"></script>
 </head>
 <body>
   <a class="skip" href="#main">К игре</a>
@@ -42,12 +42,12 @@
 <use href="#letter-t" x="187"/><use href="#letter-a" x="451"/></svg></h1>
           <p>У каждого слоя материи своя частота. Настрой поле по отклику и извлеки светящееся ядро целым.</p>
           <div class="actions">
-            <a class="primary" data-file="msi" href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.0-win-x64.msi">
+            <a class="primary" data-file="msi" href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.1-win-x64.msi">
               <svg width="21" height="21" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 3.5 8.5 2.4V9H1ZM10 2.2l9-1.3V9h-9ZM1 10.5h7.5v6.9L1 16.3ZM10 10.5h9v8.4l-9-1.3Z"/></svg>Скачать для Windows
             </a>
-            <a class="secondary" href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.0-win-x64.zip" data-file="zip">ZIP без установки <span aria-hidden="true">↓</span></a>
+            <a class="secondary" href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.1-win-x64.zip" data-file="zip">ZIP без установки <span aria-hidden="true">↓</span></a>
           </div>
-          <div class="meta"><span data-version>v0.1.0</span><em></em>Windows x64<em></em>Русский<em></em>Бесплатно</div>
+          <div class="meta"><span data-version>v0.1.1</span><em></em>Windows x64<em></em>Русский<em></em>Бесплатно</div>
         </div>
         <figure class="specimen">
           <img width="1380" height="1380" src="assets/c001.webp" alt="Разноцветная оболочка образца C-001. В центре светятся золотые зёрна ядра." fetchpriority="high">
@@ -77,13 +77,32 @@
         <h2>Что меняется от образца к образцу</h2>
         <div class="viewer">
           <div class="reel">
-            <a href="assets/comparison.webp" class="frame" data-view><img id="scene" src="assets/comparison.webp" alt="Второй образец. Прибор показывает текущий отклик и точки предыдущего замера." width="1600" height="900" loading="lazy"><span aria-hidden="true">⤢</span></a>
+            <a href="assets/journal.webp" class="frame" data-view><img id="scene" src="assets/journal.webp" alt="Исследовательский журнал. Снимок образца и график отклика." width="1600" height="900" loading="lazy"><span aria-hidden="true">⤢</span></a>
+            <div class="journal-guide">
+              <h3>Как сравнить два замера</h3>
+              <p>Сохрани каждый замер клавишей <kbd>F2</kbd>. Открой журнал клавишей <kbd>F12</kbd>. Выбери первый замер. Нажми <kbd>C</kbd>, чтобы закрепить запись A. Выбери второй замер в списке. Журнал сравнит записи A и B. Нажми <kbd>C</kbd> ещё раз, чтобы закончить сравнение.</p>
+              <details>
+                <summary>Как проверить прогноз</summary>
+                <ol>
+                  <li>Открой первый замер в журнале.</li>
+                  <li>Выбери точку на графике.</li>
+                  <li>Нажми <kbd>M</kbd>, чтобы отметить частоту.</li>
+                  <li>Выбери прогноз для отклика после снятия слоя. Нажми <kbd>H</kbd> один раз для «выше» или два раза для «ниже».</li>
+                  <li>Нажми <kbd>F12</kbd>, чтобы вернуться к опыту.</li>
+                  <li>Сними слой полем.</li>
+                  <li>Измерь отклик того же образца на отмеченной частоте.</li>
+                  <li>Сохрани замер клавишей <kbd>F2</kbd>.</li>
+                  <li>Открой журнал клавишей <kbd>F12</kbd>. Журнал покажет результат проверки.</li>
+                </ol>
+              </details>
+            </div>
           </div>
           <div class="scene-list">
-            <a href="assets/comparison.webp" aria-current="true"><small>01</small><span><strong>Два измерения</strong>Сравни соседние образцы. Столбцы показывают текущий отклик. Точки показывают предыдущий.</span></a>
-            <a href="assets/field.webp"><small>02</small><span><strong>Извлечение</strong>Сохрани первое ядро целым. Прибор откроет вторую частоту. Она нужна, чтобы снять сплав.</span></a>
-            <a href="assets/chimera.webp"><small>03</small><span><strong>Защита стекла</strong>Первые два образца не атакуют. С третьего следи за раздражением. При 100% образец атакует стекло.</span></a>
-            <a href="assets/forms.webp"><small>04</small><span><strong>Структура зёрен</strong>Рассмотри спирали, лепестки, пластины и чешуйки. Найди светящиеся ядра.</span></a>
+            <a href="assets/journal.webp" data-alt="Исследовательский журнал. Снимок образца и график отклика." aria-current="true"><small>01</small><span><strong>Исследовательский журнал</strong>Сравни отклик до и после снятия слоя. Проверь свой прогноз.</span></a>
+            <a href="assets/comparison.webp" data-alt="Второй образец. Прибор показывает текущий отклик и точки предыдущего замера."><small>02</small><span><strong>Два измерения</strong>Сравни соседние образцы. Столбцы показывают текущий отклик. Точки показывают предыдущий.</span></a>
+            <a href="assets/field.webp" data-alt="Поле извлекает ядро из образца."><small>03</small><span><strong>Извлечение</strong>Сохрани первое ядро целым. Прибор откроет вторую частоту. Она нужна, чтобы снять сплав.</span></a>
+            <a href="assets/chimera.webp" data-alt="Образец в камере за защитным стеклом."><small>04</small><span><strong>Защита стекла</strong>Первые два образца не атакуют. С третьего следи за раздражением. При 100% образец атакует стекло.</span></a>
+            <a href="assets/forms.webp" data-alt="Образцы с разной структурой зёрен и светящимися ядрами."><small>05</small><span><strong>Структура зёрен</strong>Рассмотри спирали, лепестки, пластины и чешуйки. Найди светящиеся ядра.</span></a>
           </div>
         </div>
         <a href="assets/samples.webp" data-view class="atlas"><span>Рассмотри десять новых форм</span><span aria-hidden="true">↗</span></a>
@@ -91,17 +110,17 @@
     </section>
     <section class="wrap install" id="download">
       <div class="label" id="status"><b>03</b> Загрузка</div>
-      <div class="versionline"><h2>Частота <span data-version>v0.1.0</span></h2><a href="https://github.com/Fleshkodr/zerospan-releases/releases/latest">Что нового ↗</a></div>
+      <div class="versionline"><h2>Частота <span data-version>v0.1.1</span></h2><a href="https://github.com/Fleshkodr/zerospan-releases/releases/latest">Что нового ↗</a></div>
       <p>Выбери один вариант для Windows x64. «Частота» запускается отдельно от «Ночной смены».</p>
       <div class="package">
         <div><h3>Установщик MSI</h3><p>Запусти установщик. Открой «Пуск». Выбери «ZERO SPAN · Частота».</p></div>
-        <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.0-win-x64.msi.sha256" data-file="msi.sha256" aria-label="Скачать SHA-256 для MSI">SHA-256</a>
-        <a class="get" href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.0-win-x64.msi" data-file="msi">Скачать MSI <span data-size="msi">74 МБ</span> ↓</a>
+        <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.1-win-x64.msi.sha256" data-file="msi.sha256" aria-label="Скачать SHA-256 для MSI">SHA-256</a>
+        <a class="get" href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.1-win-x64.msi" data-file="msi">Скачать MSI <span data-size="msi">74 МБ</span> ↓</a>
       </div>
       <div class="package">
         <div><h3>Архив ZIP</h3><p>Распакуй весь архив. Запусти <code>proba-chastota.exe</code>. Оставь папку <code>assets</code> рядом с игрой.</p></div>
-        <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.0-win-x64.zip.sha256" data-file="zip.sha256" aria-label="Скачать SHA-256 для ZIP">SHA-256</a>
-        <a class="get" href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.0-win-x64.zip" data-file="zip">Скачать ZIP <span data-size="zip">76 МБ</span> ↓</a>
+        <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.1-win-x64.zip.sha256" data-file="zip.sha256" aria-label="Скачать SHA-256 для ZIP">SHA-256</a>
+        <a class="get" href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.1-win-x64.zip" data-file="zip">Скачать ZIP <span data-size="zip">76 МБ</span> ↓</a>
       </div>
       <a href="night-shift.html" class="legacy">
         <img src="assets/night.webp" alt="" width="1020" height="378" loading="lazy">

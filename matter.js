@@ -49,7 +49,7 @@ function select(index) {
   list.forEach(item => item.removeAttribute('aria-current'));
   link.setAttribute('aria-current', 'true');
   reel.href = scene.src = link.href;
-  scene.alt = link.querySelector('strong').textContent + '. ' + link.querySelector('span').lastChild.textContent;
+  scene.alt = link.dataset.alt;
   if (modal.open && from === reel) {
     large.src = scene.src;
     large.alt = scene.alt;
