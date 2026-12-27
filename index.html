@@ -2,18 +2,19 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+  <!-- zerospan-matter v0.1.7 -->
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Частота — ZERO SPAN · MATTER</title>
-  <meta name="description" content="Исследуй неизвестную материю. Настрой поле и извлеки светящееся ядро целым. Скачай «Частоту» для Windows x64.">
+  <title>Частота 0.1.7 — ZERO SPAN · MATTER</title>
+  <meta name="description" content="Пройди урок с Булавкой. Испытай три насадки на полигоне. Исследуй 12 семейств материи. Послушай музыку «Частоты». Игра для Windows x64.">
   <meta name="theme-color" content="#090e12">
-  <meta property="og:title" content="Частота — ZERO SPAN · MATTER">
-  <meta property="og:description" content="Настрой поле на частоту каждого слоя. Сравни отклик двух образцов. Извлеки ядро целым.">
-  <meta property="og:image" content="https://fleshkodr.github.io/zerospan-releases/assets/workbench.webp">
+  <meta property="og:title" content="Частота 0.1.7 — ZERO SPAN · MATTER">
+  <meta property="og:description" content="Извлеки ядро целым. Испытай огонь, лёд и разряд на полигоне. Защити ядро в «Осадке».">
+  <meta property="og:image" content="https://fleshkodr.github.io/zerospan-releases/assets/matter/menu.webp">
   <meta property="og:url" content="https://fleshkodr.github.io/zerospan-releases/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="pulse.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="matter.css?v=0.1.6">
-  <script defer src="matter.js?v=0.1.6"></script>
+  <link rel="stylesheet" href="matter.css?v=0.1.7">
+  <script defer src="matter.js?v=0.1.7"></script>
 </head>
 <body>
   <a class="skip" href="#main">К игре</a>
@@ -23,7 +24,7 @@
         <svg viewBox="0 0 56 32" width="50" height="30" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" aria-hidden="true"><path d="M0 17H12L18 8L24 29L31 2L38 23L44 17H56"/></svg>
         ZERO SPAN
       </a>
-      <nav aria-label="Разделы"><a href="#experiment">Первый опыт</a><a href="#shots">Кадры</a><a href="#download">Загрузка</a></nav>
+      <nav aria-label="Разделы"><a href="#experiment">Обучение</a><a href="#fusion">Ядра</a><a href="#range">Полигон</a><a href="#shots">Образцы</a><a href="#waves">Осадок</a><a href="#music">Музыка</a><a href="#download">Загрузка</a></nav>
       <a class="night-link" href="night-shift.html">Ночная смена <span aria-hidden="true">↗</span></a>
     </div>
   </header>
@@ -32,7 +33,7 @@
       <div class="grid"></div>
       <div class="wrap intro">
         <div class="copy">
-          <div class="kicker"><i></i> MATTER <span>/</span> Игровой прототип</div>
+          <div class="kicker"><i></i> MATTER <span>/</span> <span class="release-id" data-version>v0.1.7</span></div>
           <h1><span class="sr">Частота</span><svg viewBox="0 0 642 100" fill="currentColor" aria-hidden="true">
 <path d="M0 0H22V40L27 45H61V0H83V100H61V65H14L0 51Z"/>
 <path id="letter-a" fill-rule="evenodd" d="M92 100L125 0H156L190 100H166L160 79H121L115 100ZM127 60H154L141 17Z"/>
@@ -40,152 +41,371 @@
 <path id="letter-t" d="M288 0H372V20H341V100H319V20H288Z"/>
 <path fill-rule="evenodd" d="M396 0H451L468 17V83L451 100H396L379 83V17ZM406 20L401 25V75L406 80H441L446 75V25L441 20Z"/>
 <use href="#letter-t" x="187"/><use href="#letter-a" x="451"/></svg></h1>
-          <p>У каждого слоя материи своя частота. Настрой поле по отклику и извлеки светящееся ядро целым.</p>
+          <p>Настрой поле с Булавкой. Извлеки ядро целым. Соединяй ядра в модули для пушки. Испытай насадки на полигоне.</p>
           <div class="actions">
-            <a class="primary" data-file="msi" href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.6-win-x64.msi">
+            <a class="primary" data-file="msi" href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.7-win-x64.msi">
               <svg width="21" height="21" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 3.5 8.5 2.4V9H1ZM10 2.2l9-1.3V9h-9ZM1 10.5h7.5v6.9L1 16.3ZM10 10.5h9v8.4l-9-1.3Z"/></svg>Скачать для Windows
             </a>
-            <a class="secondary" href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.6-win-x64.zip" data-file="zip">ZIP без установки <span aria-hidden="true">↓</span></a>
+            <a class="secondary" href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.7-win-x64.zip" data-file="zip">ZIP без установки <span aria-hidden="true">↓</span></a>
           </div>
-          <div class="meta"><span data-version>v0.1.6</span><em></em>Windows x64<em></em>Русский<em></em>Бесплатно</div>
+          <div class="meta">
+            <a class="listen" href="#music">Послушать музыку ↓</a>
+            <span class="platform">Windows x64<em></em>Русский<em></em>Бесплатно</span>
+          </div>
         </div>
         <figure class="specimen">
           <img width="1380" height="1380" src="assets/c001.webp" alt="Разноцветная оболочка образца C-001. В центре светятся золотые зёрна ядра." fetchpriority="high">
           <div class="measure" aria-hidden="true"></div>
-          <a class="play-film" href="assets/ws06.mp4" data-film aria-label="Смотреть видео из игры. 24 секунды"><svg aria-hidden="true" width="12" height="14" viewBox="0 0 12 14" fill="currentColor"><path d="M1 1L11 7L1 13Z"/></svg>Видео <span>0:24</span></a>
+          <a class="play-film" href="assets/ws06.mp4" data-film aria-label="Смотреть видео из игры"><svg aria-hidden="true" width="12" height="14" viewBox="0 0 12 14" fill="currentColor"><path d="M1 1L11 7L1 13Z"/></svg>Видео из игры</a>
           <figcaption><span>Образец</span> C-001</figcaption>
         </figure>
       </div>
       <div class="wrap readout" aria-hidden="true">
-        <span class="led"></span> Стенд 07
+        <span class="led"></span> Стенд
         <svg id="wave" viewBox="0 0 1000 50" preserveAspectRatio="none"><path fill="none" stroke="currentColor" stroke-width="1.3" vector-effect="non-scaling-stroke" d="M0 25H1000"/></svg>
-        <span>WS–06</span>
+        <span>WS-06</span>
       </div>
     </section>
     <section class="wrap instrument" id="experiment">
-      <div class="label"><b>01</b> Первый опыт</div>
-      <h2>Как найти частоту слоя</h2>
-      <a class="frame" data-view href="assets/workbench.webp"><img id="bench-image" src="assets/workbench.webp" width="2100" height="900" alt="Главное меню на мониторе WS-06. Справа вращается образец C-001 со светящимся ядром." loading="lazy"><span aria-hidden="true">⤢</span></a>
-      <div class="bench-views" role="group" aria-label="Виды стенда WS-06">
-        <a href="assets/workbench.webp" aria-controls="bench-image" aria-current="true" data-alt="Главное меню на мониторе WS-06. Справа вращается образец C-001 со светящимся ядром.">Меню</a>
-        <a href="assets/desk.webp" aria-controls="bench-image" data-alt="Общий вид. Слева от монитора видны осциллограф и анализатор. Под образцом стоит пульт.">Общий</a>
-        <a href="assets/close.webp" aria-controls="bench-image" data-alt="Крупный вид. На экране видны зёрна образца и ядро. Пульт остаётся под образцом.">Крупный <kbd>F10</kbd></a>
-        <a href="assets/observe.webp" aria-controls="bench-image" data-alt="Тот же образец без приборов. Видны оболочка, ядро и ствол излучателя.">Без приборов <kbd>F4</kbd></a>
-      </div>
-      <ol class="steps">
-        <li><h3>Включи поле</h3><p>Выбери «Новый опыт». Наведи прицел на образец. Удерживай правую кнопку мыши (ПКМ).</p></li>
-        <li><h3>Сними оболочку</h3><p>Вращай колесо мыши. Следи за кольцом вокруг прицела. Зелёное кольцо означает, что поле снимает слой. Удерживай ПКМ. Повтори для металла.</p></li>
-        <li><h3>Извлеки ядро</h3><p>Наведи прицел на открытое ядро. Настрой поле на частоту ядра. Чистый тон означает, что ядро поймано. Удерживай ПКМ. Кольцо покажет ход извлечения. Если кольцо красное, отпусти ПКМ.</p></li>
-      </ol>
-      <p class="journal-guide">Нажми <kbd>F4</kbd> во время опыта, чтобы скрыть приборы. Нажми <kbd>F4</kbd> ещё раз или <kbd>F10</kbd>, чтобы вернуть прежний вид. В меню паузы выбери «Скрыть приборы» или «Показать приборы».</p>
-    </section>
-    <section class="gallery" id="shots">
-      <div class="wrap">
-        <div class="label"><b>02</b> Кадры из игры</div>
-        <h2>Что покажут твои опыты</h2>
-        <div class="viewer">
-          <div class="reel">
-            <a href="assets/understanding.webp" class="frame" data-view><img id="scene" src="assets/understanding.webp" alt="Экран «Открытия». Девять карточек с рисунками и бонусами. Справа крупно открыта карточка «Резонанс»." width="1600" height="900" loading="lazy"><span aria-hidden="true">⤢</span></a>
-            <div class="journal-guide">
-              <h3>Как получить открытие</h3>
-              <p>Во время опыта нажми <kbd>F7</kbd>. Выбери карточку стрелками. Нажми <kbd>Пробел</kbd> для команды «Показать в опыте». Вернись к образцу клавишей <kbd>F12</kbd>.</p>
-              <details>
-                <summary>Как открыть карточку</summary>
-                <ol>
-                  <li>Нажми <kbd>F7</kbd>. Закрытая карточка называет действие, которое её откроет.</li>
-                  <li>Выполни это действие в опыте.</li>
-                  <li>Открытая карточка сразу даёт постоянный бонус.</li>
-                  <li>Нажми <kbd>Enter</kbd>, чтобы увидеть запись опыта.</li>
-                </ol>
-              </details>
-              <details>
-                <summary>Какие модули дают ядра</summary>
-                <ol>
-                  <li>Извлеки первое ядро целым. Оно откроет вторую частоту.</li>
-                  <li>Розовое ядро даёт модуль «Захват». Поле захватывает шире.</li>
-                  <li>Оранжевое ядро даёт модуль «Бросок». Бросок заряжается быстрее.</li>
-                  <li>Голубое ядро даёт модуль «Линза». Ядра меньше повреждаются.</li>
-                </ol>
-              </details>
-              <details>
-                <summary>Как играть в мини-игру</summary>
-                <ol>
-                  <li>Выбери «Мини-игра» в меню.</li>
-                  <li>Перемещай ядро клавишами <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>. Избегай врагов.</li>
-                  <li>Удерживай ЛКМ до полного заряда. Отпусти, чтобы взорвать зёрна у курсора.</li>
-                  <li>Удерживай <kbd>Shift</kbd>. Зёрна образуют кольцо вокруг ядра.</li>
-                  <li>Нажми <kbd>Пробел</kbd>. Поток зёрен полетит к курсору.</li>
-                  <li>Уничтожь всех врагов. Выбери одно улучшение из трёх.</li>
-                </ol>
-              </details>
-              <details>
-                <summary>Как сохранить и продолжить опыт</summary>
-                <ol>
-                  <li>Нажми <kbd>F8</kbd> во время опыта. Выбери одну из трёх ячеек.</li>
-                  <li>Нажми <kbd>F9</kbd>, чтобы открыть список для загрузки. Выбери автосохранение или ячейку.</li>
-                  <li>Выбери «Продолжить» в главном меню, чтобы открыть последний сохранённый опыт.</li>
-                  <li>Нажми <kbd>Delete</kbd> в списке, чтобы удалить сохранение. Подтверди команду «Удалить». Удаление нельзя отменить.</li>
-                </ol>
-              </details>
-              <details>
-                <summary>Как снять слой быстрее</summary>
-                <ol>
-                  <li>Наведи прицел на слой в стороне от ядра.</li>
-                  <li>Нажми ЛКМ. Удар оставит трещину на 4 секунды.</li>
-                  <li>Удерживай ПКМ на трещине. Поле снимет слой почти вдвое быстрее.</li>
-                  <li>Не бей рядом с ядром. Удар снижает его прочность.</li>
-                </ol>
-              </details>
-              <details>
-                <summary>Как сравнить два замера</summary>
-                <ol>
-                  <li>Сохрани каждый замер клавишей <kbd>F2</kbd>.</li>
-                  <li>Нажми <kbd>F7</kbd> два раза, чтобы открыть записи.</li>
-                  <li>Выбери первый замер. Нажми <kbd>E</kbd>, затем <kbd>C</kbd>.</li>
-                  <li>Выбери второй замер. Игра сравнит записи A и B.</li>
-                  <li>Нажми <kbd>C</kbd> ещё раз, чтобы закончить сравнение.</li>
-                </ol>
-              </details>
-              <details>
-                <summary>Как проверить прогноз</summary>
-                <ol>
-                  <li>Удерживай ПКМ на образце. Сохрани замер клавишей <kbd>F2</kbd>.</li>
-                  <li>Нажми <kbd>F7</kbd> два раза, чтобы открыть записи.</li>
-                  <li>Выбери точку на графике. Нажми <kbd>E</kbd>.</li>
-                  <li>Нажми <kbd>H</kbd> для прогноза роста. Для снижения нажми <kbd>H</kbd> ещё раз.</li>
-                  <li>Нажми <kbd>F12</kbd>, чтобы вернуться к опыту. Сними слой полем.</li>
-                  <li>Удерживай ПКМ на той же частоте. Нажми <kbd>F2</kbd>. Игра проверит прогноз.</li>
-                </ol>
-              </details>
-            </div>
-          </div>
-          <div class="scene-list">
-            <a href="assets/understanding.webp" data-alt="Экран «Открытия». Девять карточек с рисунками и бонусами. Справа крупно открыта карточка «Резонанс»." aria-current="true"><small>01</small><span><strong>Открытия</strong>Девять карточек. Каждая называет правило и даёт бонус.</span></a>
-            <a href="assets/dive.webp" data-alt="Мини-игра «Осадок». Вид сверху. Взрыв зёрен уничтожает группу врагов."><small>02</small><span><strong>Мини-игра «Осадок»</strong>Вид сверху. Защити ядро зёрнами. Взрывай врагов и выбирай улучшения.</span></a>
-            <a href="assets/saves.webp" data-alt="Меню «Загрузить». В списке автосохранение и три ячейки."><small>03</small><span><strong>Сохранения</strong>Сохрани опыт в одной из трёх ячеек. Продолжи с того же места.</span></a>
-            <a href="assets/journal.webp" data-alt="Записи опытов. Снимок образца и график отклика."><small>04</small><span><strong>Записи опытов</strong>Рассмотри снимок и график отклика. Сравни два замера.</span></a>
-            <a href="assets/comparison.webp" data-alt="На частоте 39,4 отклик образца C-001 снизился с 99% до 34%."><small>05</small><span><strong>Проверка прогноза</strong>На частоте 39,4 ожидалось снижение. Отклик упал с 99% до 34%. Прогноз совпал.</span></a>
-            <a href="assets/field.webp" data-alt="Булавка показывает, как настроить частоту. Ядро образца C-001 поймано полем."><small>06</small><span><strong>Обучение с Булавкой</strong>Булавка показывает кнопку и цель. Чистый тон означает, что ядро поймано.</span></a>
-            <a href="assets/chimera.webp" data-alt="«Химера». Целое ядро дало модуль. Справа вверху видны шкалы раздражения и прочности стекла."><small>07</small><span><strong>Защита стекла</strong>Первые два образца не атакуют. При раздражении 100% образец готовит атаку. Бей в красный круг.</span></a>
-            <a href="assets/forms.webp" data-alt="Образцы с разной структурой зёрен и светящимися ядрами."><small>08</small><span><strong>Структура зёрен</strong>Рассмотри спирали, лепестки, пластины и чешуйки. Найди светящиеся ядра.</span></a>
+      <div class="label"><b>01</b> Обучение</div>
+      <h2>Первый опыт с Булавкой</h2>
+      <div class="training">
+        <div>
+          <a class="frame" data-view href="assets/matter/core.webp"><img id="bench-image" src="assets/matter/core.webp" width="1600" height="900" alt="Булавка показывает результат выстрела. Справа на оболочке горят зёрна." loading="lazy"><span aria-hidden="true">⤢</span></a>
+          <div class="bench-views" role="group" aria-label="Кадры обучения">
+            <a href="assets/matter/core.webp" aria-controls="bench-image" aria-current="true" data-alt="Булавка показывает результат выстрела. Справа на оболочке горят зёрна.">Поджог</a>
+            <a href="assets/matter/school.webp" aria-controls="bench-image" data-alt="Меню «Обучение». Слева четыре урока, справа образец C-001.">Уроки</a>
+            <a href="assets/matter/shot.webp" aria-controls="bench-image" data-alt="Булавка показывает команду «Соединить». Розовое и оранжевое ядра дадут «Поджог».">Соединение</a>
+            <a href="assets/matter/alloy.webp" aria-controls="bench-image" data-alt="Урок «Две частоты». Булавка предлагает найти частоту кристалла. Частота металла уже закреплена.">Сплав</a>
           </div>
         </div>
-        <a href="assets/samples.webp" data-view class="atlas"><span>Рассмотри десять новых форм</span><span aria-hidden="true">↗</span></a>
+        <div class="guide">
+          <h3>Выбери «Обучение»</h3>
+          <p>Пройди любой из четырёх уроков. Булавка подсветит цель. Выполни действие, чтобы перейти к следующему шагу.</p>
+          <ul class="lessons">
+            <li><b>Извлечение ядра</b>Сними защиту полем.</li>
+            <li><b>Соединение ядер</b>Собери «Поджог» из учебных ядер.</li>
+            <li><b>Две частоты</b>Настрой поле на сплав.</li>
+            <li><b>Осадок</b>Защити ядро от первой волны.</li>
+          </ul>
+          <p>В уроке твой запас ядер сохранится. Для постоянного бонуса собери модуль в своём опыте.</p>
+        </div>
+      </div>
+      <ol class="steps">
+        <li><h3>Включи поле</h3><p>Выбери «Новый опыт». Наведи прицел на образец. Удерживай правую кнопку мыши (ПКМ). Поле притянет зёрна.</p></li>
+        <li><h3>Найди пик слоя</h3><p>Вращай колесо мыши. Найди вершину графика «Спектр». Это пик. На нужной частоте кольцо позеленеет. Сними плоть. Затем сними металл.</p></li>
+        <li><h3>Извлеки ядро</h3><p>Наведи прицел на открытое ядро. Найди частоту ядра. При верной настройке прозвучит чистый тон. Удерживай ПКМ до 100%. Если прочность падает, отпусти ПКМ.</p></li>
+      </ol>
+      <div class="alloy guide" id="alloy">
+        <div>
+          <h3>Как снять сплав</h3>
+          <p>Первое целое ядро навсегда открывает вторую частоту. Во втором образце сплав закрывает ядро. Наведи прицел на сплав. Удерживай ПКМ.</p>
+        </div>
+        <fieldset>
+          <legend>Какой пик ты нашёл первым?</legend>
+          <input type="radio" name="first-peak" id="first-metal" checked><label for="first-metal">Металл</label>
+          <input type="radio" name="first-peak" id="first-crystal"><label for="first-crystal">Кристалл</label>
+          <ol class="pair" aria-live="polite" aria-atomic="true">
+            <li><strong><span class="metal">Металл</span><span class="crystal">Кристалл</span></strong>Нажми <kbd>Пробел</kbd> на пике. Жёлтая линия отметит закреплённую частоту.</li>
+            <li><strong><span class="metal">Кристалл</span><span class="crystal">Металл</span></strong>Перемести зелёную линию на второй пик колесом мыши. Поле снимет сплав.</li>
+          </ol>
+        </fieldset>
+        <details>
+          <summary>Что делать, если первое ядро разбилось</summary>
+          <p>Бей по краю сплава левой кнопкой мыши (ЛКМ). При запасе от 60 зёрен ЛКМ готовит бросок. Остановись, когда увидишь ядро. Извлеки его полем.</p>
+        </details>
       </div>
     </section>
+    <section class="fusion band" id="fusion">
+      <div class="wrap guide">
+        <div class="label"><b>02</b> Постоянные модули</div>
+        <h2>Что дадут два ядра?</h2>
+        <p class="lead">Нажми <kbd>F2</kbd> «Ядра». Выбери модуль. Нажми <kbd>Enter</kbd> «Соединить». Игра потратит нужные ядра. Модуль останется во всех опытах.</p>
+        <div class="mixer">
+          <div class="picks" hidden>
+            <fieldset>
+              <legend>Первое ядро</legend>
+              <label class="orb-0"><input type="radio" name="core-0" value="0" checked><span>Розовое</span></label>
+              <label class="orb-1"><input type="radio" name="core-0" value="1"><span>Оранжевое</span></label>
+              <label class="orb-2"><input type="radio" name="core-0" value="2"><span>Голубое</span></label>
+            </fieldset>
+            <fieldset>
+              <legend>Второе ядро</legend>
+              <label class="orb-0"><input type="radio" name="core-1" value="0"><span>Розовое</span></label>
+              <label class="orb-1"><input type="radio" name="core-1" value="1" checked><span>Оранжевое</span></label>
+              <label class="orb-2"><input type="radio" name="core-1" value="2"><span>Голубое</span></label>
+            </fieldset>
+          </div>
+          <div class="recipes" aria-live="polite" aria-atomic="true">
+            <article data-mixture="01">
+              <small>Розовое + оранжевое</small>
+              <h3><kbd>1</kbd> Поджог</h3>
+              <p>Огонь ослабляет слой на 4 с. Удерживай ПКМ на горящих зёрнах.</p>
+              <p>Постоянный бонус усиливает поле на обычных зёрнах на 10%.</p>
+            </article>
+            <article data-mixture="02">
+              <small>Розовое + голубое</small>
+              <h3><kbd>2</kbd> Заморозка</h3>
+              <p>Иней усиливает поле на 50% на 5 с. Сними зёрна до таяния льда.</p>
+              <p>Постоянный бонус снижает урон ядру от поля на 25%.</p>
+            </article>
+            <article data-mixture="12">
+              <small>Оранжевое + голубое</small>
+              <h3><kbd>3</kbd> Разряд</h3>
+              <p>Дуга разрывает связи зёрен сплава. Собери их полем.</p>
+              <p>Постоянный бонус усиливает поле на сплаве на 15%.</p>
+            </article>
+            <article data-mixture="00">
+              <small>Два розовых ядра</small>
+              <h3>Захват</h3>
+              <p>Радиус поля растёт на 14%. Связи зёрен слабеют на 8%.</p>
+              <p>Наведи прицел между группами зёрен. Поле захватит больше зёрен по краям.</p>
+            </article>
+            <article data-mixture="11">
+              <small>Два оранжевых ядра</small>
+              <h3>Бросок</h3>
+              <p>Скорость заряда растёт на 24%. Сила удара растёт на 15%.</p>
+              <p>Накопи 60 зёрен. Удерживай ЛКМ для заряда. Отпусти ЛКМ для броска.</p>
+            </article>
+            <article data-mixture="22">
+              <small>Два голубых ядра</small>
+              <h3>Линза</h3>
+              <p>Поле наносит ядру на 34% меньше урона. Порог извлечения снижается с 40% до 32%.</p>
+              <p>Удерживай ПКМ на открытом ядре при отклике ядра выше 32%.</p>
+            </article>
+          </div>
+        </div>
+        <div class="tools">
+          <h3>Три насадки</h3>
+          <p>Наведи прицел на зёрна оболочки. Нажми клавишу насадки. Импульс действует только на зёрна оболочки.</p>
+          <p>В основном опыте каждая насадка заряжается отдельно за 8 с. Другую насадку можно применить через 1,2 с.</p>
+          <ul class="tool-pairs">
+            <li><kbd>1</kbd> <b>Поджог</b><span>Розовое + оранжевое</span></li>
+            <li><kbd>2</kbd> <b>Заморозка</b><span>Розовое + голубое</span></li>
+            <li><kbd>3</kbd> <b>Разряд</b><span>Оранжевое + голубое</span></li>
+          </ul>
+        </div>
+        <details>
+          <summary>Как собрать ещё три модуля</summary>
+          <p>Собери первый модуль из двух ядер одного цвета. Затем соедини ещё три ядра того же цвета. Проверь действие всех девяти модулей на экране <kbd>F7</kbd> «Бонусы».</p>
+          <ul>
+            <li><b>После «Захвата» соедини три розовых ядра.</b> «Подавитель» снижает частоту восстановления слоя на 30%.</li>
+            <li><b>После «Броска» соедини три оранжевых ядра.</b> «Ускоритель» повышает скорость зёрен при броске на 10%.</li>
+            <li><b>После «Линзы» соедини три голубых ядра.</b> «Стабилизатор» даёт 1,6 с на возврат к ядру вместо 0,8 с.</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+    <section class="wrap range guide" id="range">
+      <div class="label"><b>03</b> Полигон</div>
+      <h2>Три выстрела по одному участку</h2>
+      <p class="lead">Выбери «Полигон». Здесь сразу доступны все три насадки и обе частоты. Ядра и стекло защищены. Испытания не меняют прогресс.</p>
+      <div class="range-stage">
+        <figure>
+          <a class="frame" data-view href="assets/matter/burn.webp"><img id="range-photo" width="1600" height="900" src="assets/matter/burn.webp" loading="lazy" alt="Выстрел «Поджог». Вокруг голубого ядра Химеры горят зёрна оболочки."><span aria-hidden="true">⤢</span></a>
+          <div class="frame-controls" hidden>
+            <button type="button" aria-controls="range-photo" aria-label="Предыдущий кадр">←</button>
+            <span></span>
+            <button type="button" aria-controls="range-photo" aria-label="Следующий кадр">→</button>
+          </div>
+          <div class="range-views" role="group" aria-label="Виды образцов на полигоне">
+            <a href="assets/matter/hive.webp" aria-controls="range-photo" data-alt="Полигон. В трёх ячейках Сот видны ядра. Слева команды, справа три насадки.">Соты</a>
+            <a href="assets/matter/inspect.webp" aria-controls="range-photo" data-alt="Соты крупным планом. Вокруг пустой ячейки видны отдельные зёрна.">Соты вблизи</a>
+            <a href="assets/matter/rim.webp" aria-controls="range-photo" data-alt="Синий обод Кольца с золотыми полосами. На ободе светятся три ядра.">Кольцо</a>
+          </div>
+          <figcaption class="range-footer">
+            <a href="assets/matter/console.webp" data-view data-title="Полигон · Движение пульта" data-alt="После выбора «Полигон» снизу поднимается пульт со спектром и шкалой отклика.">
+              <svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1L11 7L1 13Z"/></svg>Показать движение пульта
+            </a>
+            <span>Удерживай <kbd>Ctrl</kbd> для приближения.</span>
+          </figcaption>
+        </figure>
+        <div class="sequence" role="group" aria-labelledby="trials">
+          <h3 id="trials">Испытай насадки на Химере</h3>
+          <p>На полигоне каждая насадка заряжается за 1,2 с. Проверь счётчик «Задето зёрен».</p>
+          <a href="assets/matter/burn.webp" aria-current="true" aria-controls="range-photo" data-alt="Выстрел «Поджог». Вокруг голубого ядра Химеры горят зёрна оболочки.">
+            <kbd>1</kbd><span><strong>Поджог</strong>Наведи прицел на оболочку. Нажми 1. Огонь ослабит связи зёрен на 4 с.</span>
+          </a>
+          <a href="assets/matter/chill.webp" aria-controls="range-photo" data-alt="Выстрел «Заморозка» по горячей оболочке Химеры. В месте попадания появился иней.">
+            <kbd>2</kbd><span><strong>Заморозка</strong>Нажми 2, пока зёрна горячие. «Охлаждение» оставит трещины на 4 с.</span>
+          </a>
+          <a href="assets/matter/arc.webp" aria-controls="range-photo" data-alt="Выстрел «Разряд». Сиреневая дуга попадает в замёрзший участок Химеры.">
+            <kbd>3</kbd><span><strong>Разряд</strong>Нажми 3 до таяния льда. «Разряд по льду» оторвёт больше зёрен. Собери их полем.</span>
+          </a>
+        </div>
+      </div>
+      <div class="range-controls">
+        <div>
+          <h3>Сравни действие насадок</h3>
+          <p>Выбери одно из 12 семейств. В образце примерно от 39 до 61 тыс. зёрен. Нажми <kbd>R</kbd>, чтобы повторить опыт на целом образце.</p>
+        </div>
+        <dl>
+          <div><dt><kbd>R</kbd></dt><dd>Восстановить</dd></div>
+          <div><dt><kbd>N</kbd></dt><dd>Сменить</dd></div>
+          <div><dt><kbd>Shift</kbd> + <kbd>N</kbd></dt><dd>Предыдущий образец</dd></div>
+          <div><dt><kbd>F10</kbd></dt><dd>Сменить вид</dd></div>
+          <div><dt><kbd>F4</kbd></dt><dd>Скрыть приборы</dd></div>
+          <div><dt><kbd>Esc</kbd></dt><dd>Вернуться</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="wrap gallery" id="shots">
+      <div class="label"><b>04</b> Кадры из игры</div>
+      <h2>12 семейств материи</h2>
+      <p class="lead">С 3-го по 14-й образец ты встретишь все 12 семейств. В каждом образце от одного до трёх ядер. В следующем круге изменятся форма образцов и порядок семейств.</p>
+      <div class="viewer">
+        <div class="reel">
+          <a href="assets/matter/sector.webp" class="frame" data-view><img id="scene" src="assets/matter/sector.webp" alt="Химера с тремя ядрами. Справа на оболочке горит зелёный сектор." width="1600" height="900" loading="lazy"><span aria-hidden="true">⤢</span></a>
+          <div class="frame-controls" hidden>
+            <button type="button" aria-controls="scene" aria-label="Предыдущий кадр">←</button>
+            <span></span>
+            <button type="button" aria-controls="scene" aria-label="Следующий кадр">→</button>
+          </div>
+        </div>
+        <div class="scene-list" role="group" aria-label="Особые свойства образцов">
+          <a href="assets/matter/sector.webp" aria-controls="scene" data-alt="Химера с тремя ядрами. Справа на оболочке горит зелёный сектор." aria-current="true"><small>01</small><span><strong>Химера · Сектор</strong>Настрой поле на пик. В зелёном секторе радиус поля растёт на 40%.</span></a>
+          <a href="assets/matter/frost.webp" aria-controls="scene" data-alt="Кольцо со свойством «Иней». Три ядра лежат на ободе."><small>02</small><span><strong>Кольцо · Иней</strong>Сними голубые зёрна до таяния льда. Поле тянет их на 50% сильнее.</span></a>
+          <a href="assets/matter/heat.webp" aria-controls="scene" data-alt="Розовый Монолит. Справа внизу оранжевым светятся нагретые зёрна."><small>03</small><span><strong>Монолит · Жар</strong>Бей по оранжевой полосе. Зёрна получают на 65% больше импульса от удара.</span></a>
+          <a href="assets/matter/assembly.webp" aria-controls="scene" data-alt="Кольцо на образце 57. Фиолетовая волна проходит по защите трёх ядер."><small>04</small><span><strong>Кольцо · Сбор</strong>Удерживай ПКМ у фиолетовой волны. Поле притянет свободные зёрна с удвоенного расстояния.</span></a>
+          <a href="assets/matter/seam.webp" aria-controls="scene" data-alt="Раковина со свойством «Шов». Золотая полоса пересекает центр оболочки."><small>05</small><span><strong>Раковина · Шов</strong>Веди прицел по золотой полосе. На частоте слоя поле потянет зёрна на 65% сильнее.</span></a>
+        </div>
+      </div>
+      <div class="layers guide">
+        <div>
+          <h3>Как растёт образец</h3>
+          <p>С 3-го по 51-й образец масштаб растёт на каждом шаге. К 51-му образцу исходная форма увеличится в 1,42 раза по всем осям. Пропорции сохранятся.</p>
+          <p>С 15-го образца у каждого ядра появляются дополнительные слои. С 27-го образца сзади их меньше. Поверни образец клавишами <kbd>WASD</kbd>. Начни со стороны, где меньше слоёв.</p>
+        </div>
+        <table>
+          <caption class="sr">Дополнительные слои у каждого ядра</caption>
+          <thead><tr><th scope="col">Образец</th><th scope="col">Спереди</th><th scope="col">Сзади</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">15–26</th><td>+1</td><td>+1</td></tr>
+            <tr><th scope="row">27–38</th><td>+2</td><td>+1</td></tr>
+            <tr><th scope="row">39–50</th><td>+3</td><td>+2</td></tr>
+            <tr><th scope="row">С 51-го</th><td>+4</td><td>+2</td></tr>
+          </tbody>
+        </table>
+        <details>
+          <summary>Посмотри все 12 семейств и найди ядра</summary>
+          <p>Выбери кадр для просмотра. На этих снимках приборы скрыты клавишей <kbd>F4</kbd>.</p>
+          <ul class="families">
+            <li><a href="assets/matter/type-polyp.webp" data-view data-title="Полип">
+              <img src="assets/matter/type-polyp.webp" width="1280" height="720" loading="lazy" alt="Три ядра среди зелёных долей. Розовое вверху, оранжевое и голубое внизу.">
+              <span><b>Полип</b>Проверь каждую долю. Сними сплав на двух частотах.</span>
+            </a></li>
+            <li><a href="assets/matter/type-monolith.webp" data-view data-title="Монолит">
+              <img src="assets/matter/type-monolith.webp" width="1280" height="720" loading="lazy" alt="Между розовыми гранями видны три ядра. Каждое окружено голубым слоем.">
+              <span><b>Монолит</b>Найди пик кристалла у грани.</span>
+            </a></li>
+            <li><a href="assets/matter/type-chimera.webp" data-view data-title="Химера">
+              <img src="assets/matter/type-chimera.webp" width="1280" height="720" loading="lazy" alt="Три разноцветных ядра в центре. По краям выступают изогнутые шипы.">
+              <span><b>Химера</b>Проверь защиту каждой доли отдельно.</span>
+            </a></li>
+            <li><a href="assets/matter/type-spindle.webp" data-view data-title="Веретено">
+              <img src="assets/matter/type-spindle.webp" width="1280" height="720" loading="lazy" alt="Золотая спираль окружает розовое ядро.">
+              <span><b>Веретено</b>Сними кристалл в середине.</span>
+            </a></li>
+            <li><a href="assets/matter/type-moth.webp" data-view data-title="Мотылёк">
+              <img src="assets/matter/type-moth.webp" width="1280" height="720" loading="lazy" alt="Голубые крылья. В левом крыле розовое ядро, в правом оранжевое.">
+              <span><b>Мотылёк</b>Сними металл с одного крыла. Сними кристалл с другого.</span>
+            </a></li>
+            <li><a href="assets/matter/type-ring.webp" data-view data-title="Кольцо">
+              <img src="assets/matter/type-ring.webp" width="1280" height="720" loading="lazy" alt="Три ядра на синем ободе с золотыми полосами.">
+              <span><b>Кольцо</b>Найди три ядра на ободе. Сними сплав у третьего ядра.</span>
+            </a></li>
+            <li><a href="assets/matter/type-fork.webp" data-view data-title="Камертон">
+              <img src="assets/matter/type-fork.webp" width="1280" height="720" loading="lazy" alt="Два красных зубца. На левом розовое ядро, на правом оранжевое.">
+              <span><b>Камертон</b>Используй одну частоту для обоих зубцов.</span>
+            </a></li>
+            <li><a href="assets/matter/type-hive.webp" data-view data-title="Соты">
+              <img src="assets/matter/type-hive.webp" width="1280" height="720" loading="lazy" alt="Семь золотых ячеек. Голубое ядро слева вверху, оранжевое справа, розовое внизу.">
+              <span><b>Соты</b>Целься в заполненные ячейки.</span>
+            </a></li>
+            <li><a href="assets/matter/type-nautilus.webp" data-view data-title="Раковина">
+              <img src="assets/matter/type-nautilus.webp" width="1280" height="720" loading="lazy" alt="Розовое ядро в центре светлой ребристой спирали.">
+              <span><b>Раковина</b>Сними металл в центре. Затем сними кристалл.</span>
+            </a></li>
+            <li><a href="assets/matter/type-medusa.webp" data-view data-title="Медуза">
+              <img src="assets/matter/type-medusa.webp" width="1280" height="720" loading="lazy" alt="В сиреневом куполе розовое ядро. Под куполом на нитях висит оранжевое ядро.">
+              <span><b>Медуза</b>Проверь купол. Веди прицел за концами нитей.</span>
+            </a></li>
+            <li><a href="assets/matter/type-rotor.webp" data-view data-title="Ротор">
+              <img src="assets/matter/type-rotor.webp" width="1280" height="720" loading="lazy" alt="Две зелёные лопасти. На концах светятся оранжевое и розовое ядра.">
+              <span><b>Ротор</b>Веди прицел за лопастью. В каждой лопасти есть ядро.</span>
+            </a></li>
+            <li><a href="assets/matter/type-cage.webp" data-view data-title="Клетка">
+              <img src="assets/matter/type-cage.webp" width="1280" height="720" loading="lazy" alt="За розовой решёткой виден голубой шар с одним ядром.">
+              <span><b>Клетка</b>Сними кристалл в просвете решётки.</span>
+            </a></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Когда появляются особые свойства</summary>
+          <p>Первое свойство появится на образце с 8-го по 11-й. Затем свойство получит каждый четвёртый образец. После пятой встречи свойство получит каждый третий образец.</p>
+          <p>Для «Шва» и «Сектора» нужен отклик от 50%. На сплаве проверь обе частоты.</p>
+        </details>
+      </div>
+    </section>
+    <section class="waves band" id="waves">
+      <div class="wrap">
+        <div class="guide">
+          <div class="label"><b>05</b> Осадок</div>
+          <h2>Вернись к началу волны</h2>
+          <p>Выбери «Осадок». Двигай ядро клавишами <kbd>WASD</kbd>. Удерживай <kbd>Shift</kbd> для защиты. Нажми <kbd>Пробел</kbd>, чтобы направить поток зёрен к прицелу.</p>
+          <p>После победы выбери одно улучшение из трёх. Игра сохранит начало следующей волны, запас зёрен и мутации.</p>
+          <p>Открой «Осадок». Выбери «Продолжить», чтобы вернуться к сохранённой волне. Выбери «С первой волны», чтобы начать без мутаций.</p>
+        </div>
+        <a class="frame" data-view data-title="Осадок · Выбор волны" href="assets/matter/waves.webp"><img src="assets/matter/waves.webp" width="1600" height="900" alt="Пример меню «Осадок». Можно продолжить с седьмой волны или начать с первой." loading="lazy"><span aria-hidden="true">⤢</span></a>
+      </div>
+    </section>
+    <section class="wrap soundtrack" id="music">
+      <div class="label"><b>06</b> Музыка</div>
+      <h2>Как звучит «Частота»</h2>
+      <div class="tracks">
+        <article class="track">
+          <div class="track-id"><span>01</span> 01:12</div>
+          <h3 id="demo-title">Частота · 12 тем</h3>
+          <p>Послушай переходы между темами. В демонстрации тема меняется каждые 6 секунд. В игре она зависит от твоих действий.</p>
+          <audio id="adaptive" controls preload="none" src="assets/matter/adaptive.mp3" aria-labelledby="demo-title"><a href="assets/matter/adaptive.mp3">Послушать 12 тем в MP3</a></audio>
+        </article>
+        <article class="track">
+          <div class="track-id"><span>02</span> 01:36</div>
+          <h3 id="dark-title">Тёмный ток</h3>
+          <p>Полная тема главного меню и первого образца без урока. При наведении в игре вступает партия образца. При захвате ядра добавляется ещё одна партия.</p>
+          <audio id="dark-current" controls preload="none" src="assets/matter/dark-current.mp3" aria-labelledby="dark-title"><a href="assets/matter/dark-current.mp3">Послушать «Тёмный ток» в MP3</a></audio>
+        </article>
+      </div>
+      <div class="cue-head"><h3 id="cues">Выбери тему в демонстрации</h3><button type="button" aria-controls="adaptive" hidden>Пауза</button></div>
+      <ol class="chapters" aria-labelledby="cues">
+        <li><a href="assets/matter/adaptive.mp3#t=0" data-at="0" aria-controls="adaptive"><time datetime="PT0S">0:00</time><span><b>Тёмный ток</b>Главное меню</span></a></li>
+        <li><a href="assets/matter/adaptive.mp3#t=6" data-at="6" aria-controls="adaptive"><time datetime="PT6S">0:06</time><span><b>Ночная смена</b>Обычные образцы 2–8</span></a></li>
+        <li><a href="assets/matter/adaptive.mp3#t=12" data-at="12" aria-controls="adaptive"><time datetime="PT12S">0:12</time><span><b>Медленный свет</b>Уроки Булавки</span></a></li>
+        <li><a href="assets/matter/adaptive.mp3#t=18" data-at="18" aria-controls="adaptive"><time datetime="PT18S">0:18</time><span><b>Дождь по стеклу</b>«Ядра» и «Бонусы»</span></a></li>
+        <li><a href="assets/matter/adaptive.mp3#t=24" data-at="24" aria-controls="adaptive"><time datetime="PT24S">0:24</time><span><b>Дрейф</b>Приборы скрыты</span></a></li>
+        <li><a href="assets/matter/adaptive.mp3#t=30" data-at="30" aria-controls="adaptive"><time datetime="PT30S">0:30</time><span><b>Подо льдом</b>Веретено, Мотылёк</span></a></li>
+        <li><a href="assets/matter/adaptive.mp3#t=36" data-at="36" aria-controls="adaptive"><time datetime="PT36S">0:36</time><span><b>Кавитация</b>Химера перед атакой</span></a></li>
+        <li><a href="assets/matter/adaptive.mp3#t=42" data-at="42" aria-controls="adaptive"><time datetime="PT42S">0:42</time><span><b>Перегрев</b>Обычные волны 1–28</span></a></li>
+        <li><a href="assets/matter/adaptive.mp3#t=48" data-at="48" aria-controls="adaptive"><time datetime="PT48S">0:48</time><span><b>Обратная тяга</b>Обычные волны с 29-й</span></a></li>
+        <li><a href="assets/matter/adaptive.mp3#t=54" data-at="54" aria-controls="adaptive"><time datetime="PT54S">0:54</time><span><b>Ртуть</b>Ротор</span></a></li>
+        <li><a href="assets/matter/adaptive.mp3#t=60" data-at="60" aria-controls="adaptive"><time datetime="PT60S">1:00</time><span><b>Слепая зона</b>Атака образца</span></a></li>
+        <li><a href="assets/matter/adaptive.mp3#t=66" data-at="66" aria-controls="adaptive"><time datetime="PT66S">1:06</time><span><b>Послесвечение</b>Обычные образцы с 9-го</span></a></li>
+      </ol>
+      <p class="play-error" role="status"></p>
+    </section>
     <section class="wrap install" id="download">
-      <div class="label" id="status"><b>03</b> Загрузка</div>
-      <div class="versionline"><h2>Частота <span data-version>v0.1.6</span></h2><a href="https://github.com/Fleshkodr/zerospan-releases/releases/latest">Что нового ↗</a></div>
+      <div class="label" id="status"><b>07</b> Загрузка</div>
+      <div class="versionline"><h2>Частота <span data-version>v0.1.7</span></h2><a href="https://github.com/Fleshkodr/zerospan-releases/releases/latest">Что нового ↗</a></div>
       <p>Выбери один вариант для Windows x64. «Частота» запускается отдельно от «Ночной смены».</p>
       <div class="package">
-        <div><h3>Установщик MSI</h3><p>Запусти установщик. Открой «Пуск». Выбери «ZERO SPAN · Частота».</p></div>
-        <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.6-win-x64.msi.sha256" data-file="msi.sha256" aria-label="Скачать SHA-256 для MSI">SHA-256</a>
-        <a class="get" href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.6-win-x64.msi" data-file="msi">Скачать MSI <span data-size="msi">97 МБ</span> ↓</a>
+        <div><h3>Установщик MSI</h3><p>Выбери папку кнопкой «Обзор...». Отметь нужные ярлыки «В меню „Пуск“» и «На рабочем столе». Можно снять оба флажка.</p></div>
+        <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.7-win-x64.msi.sha256" data-file="msi.sha256" aria-label="Скачать SHA-256 для MSI">SHA-256</a>
+        <a class="get" href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.7-win-x64.msi" data-file="msi">Скачать MSI <span data-size="msi"></span> ↓</a>
       </div>
       <div class="package">
         <div><h3>Архив ZIP</h3><p>Распакуй весь архив. Запусти <code>proba-chastota.exe</code>. Оставь папку <code>assets</code> рядом с игрой.</p></div>
-        <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.6-win-x64.zip.sha256" data-file="zip.sha256" aria-label="Скачать SHA-256 для ZIP">SHA-256</a>
-        <a class="get" href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.6-win-x64.zip" data-file="zip">Скачать ZIP <span data-size="zip">98 МБ</span> ↓</a>
+        <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.7-win-x64.zip.sha256" data-file="zip.sha256" aria-label="Скачать SHA-256 для ZIP">SHA-256</a>
+        <a class="get" href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.7-win-x64.zip" data-file="zip">Скачать ZIP <span data-size="zip"></span> ↓</a>
       </div>
       <a href="night-shift.html" class="legacy">
         <img src="assets/night.webp" alt="" width="1020" height="378" loading="lazy">
@@ -199,7 +419,7 @@
     <video hidden preload="none" controls playsinline width="1600" height="900" aria-label="Игровой процесс в «Частоте»" aria-describedby="movie-description">
       <track kind="captions" src="assets/ws06.ru.vtt" srclang="ru" label="Русский">
     </video>
-    <p class="sr" id="movie-description">Булавка показывает первые шаги. Поле ловит ядро, звучит чистый тон. Удар оставляет трещину, и ядро выходит целым. В мини-игре взрыв уничтожает группу врагов, и время замедляется. Поле извлекает первое ядро «Химеры». В видео звучат музыка игры и сигналы приборов.</p>
+    <p class="sr" id="movie-description">Игровой процесс «Частоты». В ролике звучат музыка игры и сигналы приборов.</p>
     <div class="filmbar">
       <button type="button" data-prev aria-label="Предыдущий кадр">←</button>
       <span class="film-title" aria-live="polite" aria-atomic="true"></span>

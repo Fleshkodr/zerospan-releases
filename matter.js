@@ -6,10 +6,12 @@ const all = selector => Array.from(document.querySelectorAll(selector));
 const repo = 'Fleshkodr/zerospan-releases';
 const prefix = 'https://github.com/' + repo + '/releases/download/release/';
 function applyRelease(release) {
-  if (release.draft || release.prerelease || release.tag_name !== 'release' || !Array.isArray(release.assets)) return;
-  const version = /<!--\s*zerospan-matter\s+v(\d+\.\d+\.\d+)\s*-->/.exec(release.body || '')?.[1];
-  if (!version) return;
-  // Копия ответа API может устареть после обновления страницы.
+  if (!release || release.draft || release.prerelease || release.tag_name !== 'release' ||
+      typeof release.body !== 'string' || !Array.isArray(release.assets)) return;
+  // Смешанные и устаревшие ответы не меняют комплект ссылок.
+  if (release.body.match(/<!--\s*zerospan-matter\b/g)?.length !== 1) return;
+  const version = /<!--\s*zerospan-matter\s+v(\d{1,3}\.\d{1,3}\.\d{1,5})\s*-->/.exec(release.body)?.[1];
+  if (!version || version.split('.').some(p => String(Number(p)) !== p)) return;
   const current = one('[data-version]').textContent.slice(1).split('.').map(Number);
   const next = version.split('.').map(Number);
   const part = next.findIndex((v, i) => v !== current[i]);
@@ -17,7 +19,7 @@ function applyRelease(release) {
   const stem = 'ZeroSpan-Matter-v' + version + '-win-x64.';
   const files = {};
   for (const ext of ['msi', 'zip', 'msi.sha256', 'zip.sha256']) {
-    const file = release.assets.find(a => a.name === stem + ext && a.state === 'uploaded' &&
+    const file = release.assets.find(a => a && a.name === stem + ext && a.state === 'uploaded' &&
       a.browser_download_url === prefix + stem + ext && Number.isSafeInteger(a.size) && a.size > 0);
     if (!file) return;
     files[ext] = file;
@@ -41,85 +43,121 @@ update();
 setInterval(update, 300000);
 document.addEventListener('visibilitychange', update);
 
-const list = all('.scene-list a');
-const scene = one('#scene');
 const modal = one('dialog');
 const large = one('dialog img');
 const movie = one('dialog video');
 const playFilm = one('[data-film]');
-const reel = one('.reel a');
-const bench = one('.instrument .frame');
-const benchImage = one('#bench-image');
-const views = all('.bench-views a');
-let view = 0;
 const caption = one('dialog .film-title');
 const prev = one('dialog [data-prev]');
 const next = one('dialog [data-next]');
-let selected = 0;
 let from;
-function updateFrame() {
-  const gallery = from === reel;
-  prev.hidden = next.hidden = !gallery && from !== bench;
-  large.alt = from.querySelector('img')?.alt || 'Десять форм оболочки';
-  large.src = from.href;
-  caption.textContent = gallery
-    ? (selected + 1) + ' / ' + list.length + '  ' + list[selected].querySelector('strong').textContent
-    : from === bench ? 'WS-06 · ' + views[view].textContent : 'Десять форм оболочки';
-}
-function select(index) {
-  selected = (index + list.length) % list.length;
-  const link = list[selected];
-  list.forEach(item => item.removeAttribute('aria-current'));
-  link.setAttribute('aria-current', 'true');
-  reel.href = scene.src = link.href;
-  scene.alt = link.dataset.alt;
-  if (modal.open && from === reel) updateFrame();
-}
-function setView(index) {
-  view = (index + views.length) % views.length;
-  const link = views[view];
-  views.forEach(item => item.removeAttribute('aria-current'));
-  link.setAttribute('aria-current', 'true');
-  benchImage.alt = link.dataset.alt;
-  bench.href = benchImage.src = link.href;
-  if (modal.open && from === bench) updateFrame();
-}
-views.forEach((link, index) => link.addEventListener('click', event => {
-  if (!normal(event)) return;
-  event.preventDefault();
-  setView(index);
-}));
+
 function normal(event) {
   return !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
 }
-list.forEach((link, index) => link.addEventListener('click', event => {
-  if (!normal(event)) return;
-  event.preventDefault();
-  select(index);
-  const top = reel.getBoundingClientRect().top;
-  if (top < 0 || top > window.innerHeight * .74) reel.scrollIntoView({block:'center'});
-}));
+
+// Одна группа кадров может иметь кнопки под снимком и в соседней колонке.
+// Без сценариев каждая кнопка открывает сам снимок.
+function gallery(id, label) {
+  const image = document.getElementById(id);
+  const frame = image.closest('[data-view]');
+  const choices = all('a[aria-controls="' + id + '"]');
+  const controls = frame.parentElement.querySelector('.frame-controls');
+  const status = document.createElement('span');
+  status.className = 'sr';
+  status.setAttribute('role','status');
+  frame.after(status);
+  const first = Math.max(0, choices.findIndex(link => link.hasAttribute('aria-current')));
+  let selected = first;
+  function title(prefix = label) {
+    const link = choices[selected];
+    const name = (link.querySelector('strong') || link).textContent.trim();
+    const number = (selected - first + choices.length) % choices.length + 1;
+    return (prefix ? prefix + ' · ' : '') + number + ' / ' + choices.length + '  ' + name;
+  }
+  function select(index, focus) {
+    selected = (index + choices.length) % choices.length;
+    const link = choices[selected];
+    choices.forEach(item => item.removeAttribute('aria-current'));
+    link.setAttribute('aria-current', 'true');
+    image.alt = link.dataset.alt;
+    frame.href = image.src = link.href;
+    if (controls) controls.querySelector('span').textContent = title('');
+    if (modal.open) {
+      updateFrame();
+      return;
+    }
+    status.textContent = image.alt;
+    if (focus) {
+      link.focus();
+    } else {
+      const area = frame.getBoundingClientRect();
+      if (area.bottom < innerHeight * .18 || area.top > innerHeight * .74) {
+        frame.scrollIntoView({block:'center'});
+      }
+    }
+  }
+  choices.forEach((link, index) => link.addEventListener('click', event => {
+    if (!normal(event)) return;
+    event.preventDefault();
+    select(index, false);
+  }));
+  function move(delta, active) {
+    const index = choices.indexOf(active);
+    select((index < 0 ? selected : index) + delta, index >= 0);
+  }
+  if (controls) {
+    controls.querySelector('span').textContent = title('');
+    controls.querySelectorAll('button').forEach((button,index) => {
+      button.addEventListener('click', () => move(index ? 1 : -1));
+    });
+    controls.hidden = false;
+  }
+  return {frame, choices, controls, title, move};
+}
+
+const galleries = [
+  gallery('bench-image','Обучение'),
+  gallery('range-photo','Полигон'),
+  gallery('scene','')
+];
+const families = all('.families [data-view]');
+function updateFrame() {
+  const group = galleries.find(group => group.frame === from);
+  const family = families.indexOf(from);
+  prev.hidden = next.hidden = !group && family < 0;
+  large.alt = from.querySelector('img')?.alt || from.dataset.alt || '';
+  large.src = from.href;
+  const counter = family < 0 ? '' : (family + 1) + ' / ' + families.length + '  ';
+  caption.textContent = group ? group.title() : counter + from.dataset.title;
+}
 document.addEventListener('keydown', event => {
   if (!normal(event) || event.defaultPrevented) return;
-  const active = document.activeElement;
   if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-  const step = event.key === 'ArrowLeft' ? -1 : 1;
-  if (modal.open ? from === bench : active === bench || views.includes(active)) {
-    event.preventDefault();
-    setView((!modal.open && views.includes(active) ? views.indexOf(active) : view) + step);
-    if (!modal.open) views[view].focus({preventScroll:true});
+  const delta = event.key === 'ArrowLeft' ? -1 : 1;
+  if (modal.open) {
+    if (!prev.hidden) {
+      event.preventDefault();
+      changeFrame(delta);
+    }
     return;
   }
-  if (modal.open ? from !== reel : active !== reel && !list.includes(active)) return;
+  const active = document.activeElement;
+  const group = galleries.find(group =>
+    group.frame === active || group.choices.includes(active) || group.controls?.contains(active)
+  );
+  if (!group) return;
   event.preventDefault();
-  select((!modal.open && list.includes(active) ? list.indexOf(active) : selected) + step);
-  if (!modal.open) list[selected].focus({preventScroll:true});
+  group.move(delta, active);
 });
+if (modal.showModal) {
+  all('[data-view], [data-film]').forEach(a => a.setAttribute('aria-haspopup','dialog'));
+}
 all('[data-view]').forEach(a => a.addEventListener('click', event => {
   if (!normal(event) || !modal.showModal) return;
   event.preventDefault();
   from = a;
-  modal.setAttribute('aria-label','Кадр из игры');
+  modal.setAttribute('aria-label', a.querySelector('img') ? 'Кадр из игры' : 'Движение пульта');
   large.hidden = false;
   movie.hidden = true;
   updateFrame();
@@ -138,6 +176,8 @@ playFilm.addEventListener('click', event => {
   movie.play().catch(() => { /* Запуск доступен через кнопку видеоплеера. */ });
 });
 modal.addEventListener('close', () => {
+  large.removeAttribute('src');
+  large.alt = '';
   if (!movie.hasAttribute('src')) return;
   movie.pause();
   movie.removeAttribute('src');
@@ -145,13 +185,85 @@ modal.addEventListener('close', () => {
   movie.hidden = true;
 });
 function changeFrame(delta) {
-  if (from === bench) setView(view + delta);
-  if (from === reel) select(selected + delta);
+  const index = families.indexOf(from);
+  if (index >= 0) {
+    from = families[(index + delta + families.length) % families.length];
+    updateFrame();
+    return;
+  }
+  galleries.find(group => group.frame === from)?.move(delta, from);
 }
 prev.addEventListener('click', () => changeFrame(-1));
 next.addEventListener('click', () => changeFrame(1));
 one('dialog [data-close]').addEventListener('click', () => modal.close());
 modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
+
+// Без JavaScript все шесть пар видны сразу.
+const picks = one('.picks');
+const recipes = all('[data-mixture]');
+function showRecipe() {
+  const pair = all('.picks input:checked').map(input => input.value).sort().join('');
+  for (const recipe of recipes) recipe.hidden = recipe.dataset.mixture !== pair;
+}
+picks.addEventListener('change', showRecipe);
+window.addEventListener('pageshow', showRecipe);
+showRecipe();
+picks.hidden = false;
+
+// Нативные плееры загружают музыку только по команде слушателя.
+const players = all('.soundtrack audio, dialog video');
+const demo = one('#adaptive');
+const chapters = all('.chapters a');
+const problem = one('.play-error');
+for (const player of players) {
+  const track = player.closest('.track');
+  player.addEventListener('play', () => {
+    if (player.paused) return;
+    for (const other of players) if (other !== player && !other.paused) other.pause();
+    track?.classList.add('playing');
+    problem.textContent = '';
+  });
+  player.addEventListener('pause', () => track?.classList.remove('playing'));
+  if (track) player.addEventListener('error', () => {
+    track.classList.remove('playing');
+    problem.textContent = 'Не удалось загрузить музыку. Проверь соединение. Обнови страницу.';
+  });
+}
+// На телефоне при выборе поздней темы основной плеер остаётся за верхним краем.
+const transport = one('.cue-head button');
+function playDemo() {
+  demo.play().catch(error => {
+    if (error.name !== 'AbortError' && !demo.error)
+      problem.textContent = 'Музыка не запустилась. Нажми кнопку воспроизведения под заголовком «Частота · 12 тем».';
+  });
+}
+transport.addEventListener('click', () => demo.paused ? playDemo() : demo.pause());
+demo.addEventListener('play', () => {
+  transport.hidden = false;
+  transport.textContent = 'Пауза';
+});
+demo.addEventListener('pause', () => {
+  transport.textContent = 'Продолжить';
+});
+demo.addEventListener('ended', () => { transport.hidden = true; });
+let current = -1;
+function markChapter() {
+  const index = demo.ended ? -1 : chapters.reduce((last, link, i) =>
+    Number(link.dataset.at) <= demo.currentTime ? i : last, -1);
+  if (index === current) return;
+  chapters[current]?.removeAttribute('aria-current');
+  chapters[index]?.setAttribute('aria-current', 'time');
+  current = index;
+}
+for (const name of ['timeupdate','seeking','seeked','play','ended']) {
+  demo.addEventListener(name, markChapter);
+}
+for (const link of chapters) link.addEventListener('click', event => {
+  if (!normal(event) || !demo.canPlayType('audio/mpeg')) return;
+  event.preventDefault();
+  demo.currentTime = Number(link.dataset.at);
+  playDemo();
+});
 
 // Декоративная осциллограмма вдоль нижней кромки стенда.
 const line = one('#wave path');
