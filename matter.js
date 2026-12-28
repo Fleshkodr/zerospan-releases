@@ -119,7 +119,8 @@ function gallery(id, label) {
 const galleries = [
   gallery('bench-image','Обучение'),
   gallery('range-photo','Полигон'),
-  gallery('scene','')
+  gallery('scene',''),
+  gallery('guest-photo','Осадок')
 ];
 const albums = all('[data-album]').map(album => Array.from(album.querySelectorAll('[data-view]')));
 function updateFrame() {
@@ -212,8 +213,6 @@ picks.hidden = false;
 
 // Нативные плееры загружают музыку только по команде слушателя.
 const players = all('.soundtrack audio, dialog video');
-const demo = one('#adaptive');
-const chapters = all('.chapters a');
 const problem = one('.play-error');
 let activePlayer = null;
 for (const player of players) {
@@ -232,7 +231,7 @@ for (const player of players) {
   });
   if (track) player.addEventListener('error', () => {
     track.classList.remove('playing');
-    problem.textContent = 'Не удалось загрузить музыку. Проверь соединение. Обнови страницу.';
+    problem.textContent = 'Не удалось загрузить запись. Проверь соединение. Обнови страницу.';
   });
 }
 // Время начала каждой волны взято из Short-018.json.
@@ -266,41 +265,74 @@ for (const name of ['play','pause','timeupdate','seeking','seeked','ended','erro
   battle.addEventListener(name, updateBattle);
 }
 
-// На телефоне при выборе поздней темы основной плеер остаётся за верхним краем.
-const transport = one('.cue-head button');
-function playDemo() {
-  demo.play().catch(error => {
-    if (error.name !== 'AbortError' && !demo.error)
-      problem.textContent = 'Музыка не запустилась. Нажми кнопку воспроизведения под заголовком «' + one('#demo-title').textContent + '».';
+// У подборок и звуков свои метки. Без JavaScript доступны оба плеера и ссылки на фрагменты.
+for (const section of all('.mix, .effect')) {
+  const audio = section.querySelector('audio');
+  const links = Array.from(section.querySelectorAll('a[data-at]'));
+  const button = section.querySelector('.cue-head button');
+  const type = section.matches('.effect') ? 'audio/wav' : 'audio/mpeg';
+  const name = section.querySelector('h3').textContent;
+  let current = -1;
+  function refresh() {
+    const index = audio.ended || audio.error ? -1 : links.reduce((last, link, i) =>
+      Number(link.dataset.at) <= audio.currentTime ? i : last, -1);
+    if (index !== current) {
+      links[current]?.removeAttribute('aria-current');
+      links[index]?.setAttribute('aria-current', 'time');
+      current = index;
+    }
+    if (button) {
+      button.hidden = index === -1;
+      const label = audio.paused ? 'Продолжить' : 'Пауза';
+      if (button.textContent !== label) button.textContent = label;
+    }
+  }
+  function play() {
+    audio.play().catch(error => {
+      if (error.name !== 'AbortError' && !audio.error)
+        problem.textContent = 'Запись не запустилась. Нажми кнопку воспроизведения в плеере «' + name + '».';
+    });
+  }
+  for (const event of ['timeupdate','seeking','seeked','play','pause','ended','error'])
+    audio.addEventListener(event, refresh);
+  button?.addEventListener('click', () => audio.paused ? play() : audio.pause());
+  for (const link of links) link.addEventListener('click', event => {
+    if (!normal(event) || !audio.canPlayType(type)) return;
+    event.preventDefault();
+    if (audio.error) audio.load();
+    audio.currentTime = Number(link.dataset.at);
+    play();
   });
 }
-transport.addEventListener('click', () => demo.paused ? playDemo() : demo.pause());
-demo.addEventListener('play', () => {
-  transport.hidden = false;
-  transport.textContent = 'Пауза';
-});
-demo.addEventListener('pause', () => {
-  transport.textContent = 'Продолжить';
-});
-demo.addEventListener('ended', () => { transport.hidden = true; });
-let current = -1;
-function markChapter() {
-  const index = demo.ended ? -1 : chapters.reduce((last, link, i) =>
-    Number(link.dataset.at) <= demo.currentTime ? i : last, -1);
-  if (index === current) return;
-  chapters[current]?.removeAttribute('aria-current');
-  chapters[index]?.setAttribute('aria-current', 'time');
-  current = index;
+
+const mixSwitch = one('.mix-switch');
+const mixButtons = all('.mix-switch button');
+function chooseMix(selected) {
+  for (const button of mixButtons) {
+    const section = document.getElementById(button.getAttribute('aria-controls'));
+    button.setAttribute('aria-pressed', String(button === selected));
+    if (button !== selected) section.querySelector('audio').pause();
+    section.hidden = button !== selected;
+  }
 }
-for (const name of ['timeupdate','seeking','seeked','play','ended']) {
-  demo.addEventListener(name, markChapter);
-}
-for (const link of chapters) link.addEventListener('click', event => {
-  if (!normal(event) || !demo.canPlayType('audio/mpeg')) return;
-  event.preventDefault();
-  demo.currentTime = Number(link.dataset.at);
-  playDemo();
+for (const button of mixButtons) button.addEventListener('click', () => chooseMix(button));
+chooseMix(mixButtons[0]);
+mixSwitch.hidden = false;
+
+const recordings = one('#full-themes');
+recordings.addEventListener('toggle', () => {
+  if (!recordings.open) recordings.querySelectorAll('audio').forEach(audio => audio.pause());
 });
+one('a[href="#full-themes"]').addEventListener('click', event => {
+  if (normal(event)) recordings.open = true;
+});
+function showAudioSection() {
+  if (location.hash === '#full-themes') recordings.open = true;
+  if (location.hash === '#new-mix') chooseMix(mixButtons[1]);
+  if (location.hash === '#all-mix') chooseMix(mixButtons[0]);
+}
+showAudioSection();
+window.addEventListener('hashchange', showAudioSection);
 
 // Декоративная осциллограмма вдоль нижней кромки стенда.
 const line = one('#wave path');
