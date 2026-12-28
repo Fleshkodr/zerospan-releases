@@ -121,14 +121,14 @@ const galleries = [
   gallery('range-photo','Полигон'),
   gallery('scene','')
 ];
-const families = all('.families [data-view]');
+const albums = all('[data-album]').map(album => Array.from(album.querySelectorAll('[data-view]')));
 function updateFrame() {
   const group = galleries.find(group => group.frame === from);
-  const family = families.indexOf(from);
-  prev.hidden = next.hidden = !group && family < 0;
+  const album = albums.find(items => items.includes(from));
+  prev.hidden = next.hidden = !group && !album;
   large.alt = from.querySelector('img')?.alt || from.dataset.alt || '';
   large.src = from.href;
-  const counter = family < 0 ? '' : (family + 1) + ' / ' + families.length + '  ';
+  const counter = album ? (album.indexOf(from) + 1) + ' / ' + album.length + '  ' : '';
   caption.textContent = group ? group.title() : counter + from.dataset.title;
 }
 document.addEventListener('keydown', event => {
@@ -185,9 +185,9 @@ modal.addEventListener('close', () => {
   movie.hidden = true;
 });
 function changeFrame(delta) {
-  const index = families.indexOf(from);
-  if (index >= 0) {
-    from = families[(index + delta + families.length) % families.length];
+  const album = albums.find(items => items.includes(from));
+  if (album) {
+    from = album[(album.indexOf(from) + delta + album.length) % album.length];
     updateFrame();
     return;
   }
@@ -215,26 +215,63 @@ const players = all('.soundtrack audio, dialog video');
 const demo = one('#adaptive');
 const chapters = all('.chapters a');
 const problem = one('.play-error');
+let activePlayer = null;
 for (const player of players) {
   const track = player.closest('.track');
   player.addEventListener('play', () => {
     if (player.paused) return;
-    for (const other of players) if (other !== player && !other.paused) other.pause();
+    // У следующей записи событие play уже может ждать в очереди.
+    if (activePlayer && activePlayer !== player) activePlayer.pause();
+    activePlayer = player;
     track?.classList.add('playing');
     problem.textContent = '';
   });
-  player.addEventListener('pause', () => track?.classList.remove('playing'));
+  player.addEventListener('pause', () => {
+    if (activePlayer === player) activePlayer = null;
+    track?.classList.remove('playing');
+  });
   if (track) player.addEventListener('error', () => {
     track.classList.remove('playing');
     problem.textContent = 'Не удалось загрузить музыку. Проверь соединение. Обнови страницу.';
   });
 }
+// Время начала каждой волны взято из Short-018.json.
+const battle = one('#battle-audio');
+const battleButton = one('button[aria-controls="battle-audio"]');
+const battleTitle = one('#battle-title');
+const battleIdle = battleTitle.textContent;
+const battleStart = battleButton.textContent;
+const waves = [
+  [0, '04 · Исполин'], [4.8, '10 · Маяки'], [10.8, '12 · Близнецы'],
+  [15.6, '14 · Разряд'], [20.4, '16 · Резак'], [25.2, '24 · Улей']
+];
+function updateBattle() {
+  const idle = battle.ended || battle.error || (battle.paused && battle.currentTime === 0);
+  const wave = waves.reduce((active, cue) => cue[0] <= battle.currentTime ? cue : active);
+  const title = idle ? battleIdle : 'Волна ' + wave[1];
+  const label = idle ? battleStart : battle.paused ? 'Продолжить запись' : 'Пауза';
+  if (battleTitle.textContent !== title) battleTitle.textContent = title;
+  if (battleButton.textContent !== label) battleButton.textContent = label;
+}
+battleButton.hidden = false;
+battleButton.addEventListener('click', () => {
+  if (!battle.paused) return battle.pause();
+  if (battle.error) battle.load();
+  battle.play().catch(error => {
+    if (error.name !== 'AbortError' && !battle.error)
+      problem.textContent = 'Запись боя не запустилась. Нажми кнопку воспроизведения в плеере «Осадок».';
+  });
+});
+for (const name of ['play','pause','timeupdate','seeking','seeked','ended','error']) {
+  battle.addEventListener(name, updateBattle);
+}
+
 // На телефоне при выборе поздней темы основной плеер остаётся за верхним краем.
 const transport = one('.cue-head button');
 function playDemo() {
   demo.play().catch(error => {
     if (error.name !== 'AbortError' && !demo.error)
-      problem.textContent = 'Музыка не запустилась. Нажми кнопку воспроизведения под заголовком «Частота · 12 тем».';
+      problem.textContent = 'Музыка не запустилась. Нажми кнопку воспроизведения под заголовком «' + one('#demo-title').textContent + '».';
   });
 }
 transport.addEventListener('click', () => demo.paused ? playDemo() : demo.pause());
