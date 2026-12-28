@@ -13,8 +13,8 @@
   <meta property="og:url" content="https://fleshkodr.github.io/zerospan-releases/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="pulse.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="matter.css?v=0.1.9">
-  <script defer src="matter.js?v=0.1.9"></script>
+  <link rel="stylesheet" href="matter.css?v=0.1.9-portable">
+  <script defer src="matter.js?v=0.1.9-portable"></script>
 </head>
 <body>
   <a class="skip" href="#main">К игре</a>
@@ -43,10 +43,10 @@
 <use href="#letter-t" x="187"/><use href="#letter-a" x="451"/></svg></h1>
           <p>Настрой поле на частоту ядра. Разбери <a href="#shots">«Арку» и «Венец»</a>. Защити своё ядро от <a href="#waves">трёх гостей</a> в «Осадке».</p>
           <div class="actions">
-            <a class="primary" data-file="msi" href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.9-win-x64.msi">
-              <svg width="21" height="21" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 3.5 8.5 2.4V9H1ZM10 2.2l9-1.3V9h-9ZM1 10.5h7.5v6.9L1 16.3ZM10 10.5h9v8.4l-9-1.3Z"/></svg>Скачать для Windows
+            <a class="primary" data-file="zip" href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.9-win-x64.zip">
+              <svg width="21" height="21" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 3.5 8.5 2.4V9H1ZM10 2.2l9-1.3V9h-9ZM1 10.5h7.5v6.9L1 16.3ZM10 10.5h9v8.4l-9-1.3Z"/></svg>Скачать Portable ZIP
             </a>
-            <a class="secondary" href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.9-win-x64.zip" data-file="zip">ZIP без установки <span aria-hidden="true">↓</span></a>
+            <a class="secondary" href="#download">Как запустить <span aria-hidden="true">↓</span></a>
           </div>
           <div class="meta">
             <a class="listen" href="#music">Послушать 24 темы ↓</a>
@@ -650,24 +650,19 @@
     <section class="wrap install" id="download">
       <div class="label" id="status"><b>07</b> Загрузка</div>
       <div class="versionline"><h2>Частота <span data-version>v0.1.9</span></h2><a href="https://github.com/Fleshkodr/zerospan-releases/releases/latest">Что нового ↗</a></div>
-      <p>Выбери один вариант для Windows x64. «Частота» запускается отдельно от «Ночной смены».</p>
+      <p>Скачай Portable ZIP для Windows x64. Установка не требуется.</p>
       <div class="package">
-        <div>
-          <h3>Установщик MSI</h3>
-          <p>Выбери папку кнопкой «Обзор...». При первой установке выбраны оба ярлыка — на рабочем столе и в меню «Пуск». Сними ненужные флажки.</p>
-          <p>При обновлении установщик сохранит прежний выбор ярлыков.</p>
-        </div>
-        <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.9-win-x64.msi.sha256" data-file="msi.sha256" aria-label="Скачать SHA-256 для MSI">SHA-256</a>
-        <a class="get" href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.9-win-x64.msi" data-file="msi">Скачать MSI <span data-size="msi"></span> ↓</a>
-      </div>
-      <div class="package">
-        <div><h3>Архив ZIP</h3><p>Распакуй весь архив. Запусти <code>proba-chastota.exe</code>. Оставь папку <code>assets</code> рядом с игрой.</p></div>
+        <div><h3>Portable ZIP</h3><p>Распакуй весь архив в новую папку. Запусти <code>proba-chastota.exe</code>. Оставь папку <code>assets</code> рядом с игрой.</p></div>
         <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.9-win-x64.zip.sha256" data-file="zip.sha256" aria-label="Скачать SHA-256 для ZIP">SHA-256</a>
         <a class="get" href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.1.9-win-x64.zip" data-file="zip">Скачать ZIP <span data-size="zip"></span> ↓</a>
       </div>
+      <div class="installer-paused">
+        <button type="button" disabled aria-describedby="msi-note">MSI недоступен</button>
+        <p id="msi-note">При установке возможна ошибка 2503. Скачай Portable ZIP.</p>
+      </div>
       <div class="guide" id="msi-help">
         <details id="shortcuts">
-          <summary>Как изменить или восстановить ярлыки</summary>
+          <summary>Как восстановить ярлыки установленной игры</summary>
           <ol>
             <li>Открой файл MSI той же версии, что и установленная игра.</li>
             <li>Нажми <b>«Ярлыки...»</b>.</li>
@@ -688,7 +683,7 @@
           <p>Если архива нет, проверь <code>%TMP%\ZeroSpan\Chastota\Crashes</code>. Если папки нет, проверь <code>%TEMP%\ZeroSpan\Chastota\Crashes</code>. Если остались только TXT и DMP, передай их. При отключении питания отчёт может отсутствовать.</p>
         </details>
         <details id="uninstall">
-          <summary>Как удалить игру</summary>
+          <summary>Как удалить игру после установки через MSI</summary>
           <ol>
             <li>Закрой игру.</li>
             <li>Открой файл MSI той же версии, что и установленная игра.</li>

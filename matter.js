@@ -18,15 +18,15 @@ function applyRelease(release) {
   if (part !== -1 && next[part] < current[part]) return;
   const stem = 'ZeroSpan-Matter-v' + version + '-win-x64.';
   const files = {};
-  for (const ext of ['msi', 'zip', 'msi.sha256', 'zip.sha256']) {
+  for (const ext of ['zip', 'zip.sha256']) {
     const file = release.assets.find(a => a && a.name === stem + ext && a.state === 'uploaded' &&
       a.browser_download_url === prefix + stem + ext && Number.isSafeInteger(a.size) && a.size > 0);
     if (!file) return;
     files[ext] = file;
   }
   for (const node of all('[data-version]')) node.textContent = 'v' + version;
-  for (const link of all('[data-file]')) link.href = files[link.dataset.file].browser_download_url;
-  for (const node of all('[data-size]')) node.textContent = Math.ceil(files[node.dataset.size].size / 1048576) + ' МБ';
+  for (const link of all('[data-file="zip"], [data-file="zip.sha256"]')) link.href = files[link.dataset.file].browser_download_url;
+  for (const node of all('[data-size="zip"]')) node.textContent = Math.ceil(files.zip.size / 1048576) + ' МБ';
 }
 let lastCheck = 0;
 async function update() {
