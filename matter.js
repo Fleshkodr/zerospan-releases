@@ -117,8 +117,7 @@ function gallery(id, label) {
 }
 
 const galleries = [
-  gallery('bench-image','Обучение'),
-  gallery('range-photo','Полигон'),
+  gallery('bench-image','Атака'),
   gallery('scene',''),
   gallery('guest-photo','Осадок')
 ];
@@ -198,18 +197,6 @@ prev.addEventListener('click', () => changeFrame(-1));
 next.addEventListener('click', () => changeFrame(1));
 one('dialog [data-close]').addEventListener('click', () => modal.close());
 modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
-
-// Без JavaScript все шесть пар видны сразу.
-const picks = one('.picks');
-const recipes = all('[data-mixture]');
-function showRecipe() {
-  const pair = all('.picks input:checked').map(input => input.value).sort().join('');
-  for (const recipe of recipes) recipe.hidden = recipe.dataset.mixture !== pair;
-}
-picks.addEventListener('change', showRecipe);
-window.addEventListener('pageshow', showRecipe);
-showRecipe();
-picks.hidden = false;
 
 // Нативные плееры загружают музыку только по команде слушателя.
 const players = all('.soundtrack audio, dialog video');

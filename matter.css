@@ -513,3 +513,7 @@ body:has(dialog[open]){overflow:hidden}
   .picks input:checked+span,.chapters a[aria-current],.scene-list a[aria-current],.bench-views a[aria-current],.range-views a[aria-current],.sequence a[aria-current]{outline:2px solid Highlight;outline-offset:-3px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Четыре кадра атаки стоят в одну строку. */
+.training .bench-views{grid-template-columns:repeat(4,1fr)}
+.training .bench-views a:nth-child(n){grid-column:auto}
