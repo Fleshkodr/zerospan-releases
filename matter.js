@@ -25,6 +25,7 @@ function applyRelease(release) {
     files[ext] = file;
   }
   for (const node of all('[data-version]')) node.textContent = 'v' + version;
+  for (const node of all('[data-crash-name]')) node.textContent = 'Chastota-' + version + '-Crash-*.zip';
   for (const link of all('[data-file="zip"], [data-file="zip.sha256"]')) link.href = files[link.dataset.file].browser_download_url;
   for (const node of all('[data-size="zip"]')) node.textContent = Math.ceil(files.zip.size / 1048576) + ' МБ';
 }

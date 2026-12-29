@@ -2,19 +2,19 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <!-- zerospan-matter v0.2.0 -->
+  <!-- zerospan-matter v0.2.1 -->
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Частота 0.2.0 — ZERO SPAN · MATTER</title>
+  <title>Частота 0.2.1 — ZERO SPAN · MATTER</title>
   <meta name="description" content="Разрушай огромные сущности. Сломай оболочку, открой ядро и выбей его. Собери модули для пушки. Бесплатная игра для Windows x64.">
   <meta name="theme-color" content="#090e12">
-  <meta property="og:title" content="Частота 0.2.0 — ZERO SPAN · MATTER">
+  <meta property="og:title" content="Частота 0.2.1 — ZERO SPAN · MATTER">
   <meta property="og:description" content="Каждая сущность состоит из десятков тысяч зёрен. Разрушай её кусок за куском и выбивай ядра.">
   <meta property="og:image" content="https://fleshkodr.github.io/zerospan-releases/assets/matter/attack.jpg">
   <meta property="og:url" content="https://fleshkodr.github.io/zerospan-releases/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="pulse.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="matter.css?v=0.2.0">
-  <script defer src="matter.js?v=0.2.0"></script>
+  <link rel="stylesheet" href="matter.css?v=0.2.1">
+  <script defer src="matter.js?v=0.2.1"></script>
 </head>
 <body>
   <a class="skip" href="#main">К игре</a>
@@ -33,7 +33,7 @@
       <div class="grid"></div>
       <div class="wrap intro">
         <div class="copy">
-          <div class="kicker"><i></i> MATTER <span>/</span> <span class="release-id" data-version>v0.2.0</span></div>
+          <div class="kicker"><i></i> MATTER <span>/</span> <span class="release-id" data-version>v0.2.1</span></div>
           <h1><span class="sr">Частота</span><svg viewBox="0 0 642 100" fill="currentColor" aria-hidden="true">
 <path d="M0 0H22V40L27 45H61V0H83V100H61V65H14L0 51Z"/>
 <path id="letter-a" fill-rule="evenodd" d="M92 100L125 0H156L190 100H166L160 79H121L115 100ZM127 60H154L141 17Z"/>
@@ -43,10 +43,13 @@
 <use href="#letter-t" x="187"/><use href="#letter-a" x="451"/></svg></h1>
           <p>Разрушай огромные <a href="#shots">сущности</a>. Сломай оболочку, открой ядро и выбей его. Каждое ядро делает пушку сильнее.</p>
           <div class="actions">
-            <a class="primary" data-file="zip" href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.2.0-win-x64.zip">
+            <a class="primary" data-file="zip" href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.2.1-win-x64.zip">
               <svg width="21" height="21" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 3.5 8.5 2.4V9H1ZM10 2.2l9-1.3V9h-9ZM1 10.5h7.5v6.9L1 16.3ZM10 10.5h9v8.4l-9-1.3Z"/></svg>Скачать Portable ZIP
             </a>
-            <a class="secondary" href="#download">Как запустить <span aria-hidden="true">↓</span></a>
+            <div class="launch-help">
+              <a class="secondary" href="#download">Как запустить <span aria-hidden="true">↓</span></a>
+              <button type="button" disabled aria-describedby="msi-note">MSI недоступен</button>
+            </div>
           </div>
           <div class="meta">
             <a class="listen" href="#music">Послушать 24 темы ↓</a>
@@ -83,7 +86,7 @@
           <h3>Начни с Булавкой</h3>
           <p>Выбери «Обучение». Булавка подсветит цель. Выполни действие, чтобы перейти к следующему шагу.</p>
           <ul class="lessons">
-            <li><b>Атака</b>Сломай оболочку, сделай бросок и выбей ядро.</li>
+            <li><b>Атака</b>Сломай оболочку. Брось зёрна. Выбей ядро.</li>
             <li><b>Соединение ядер</b>Собери модуль из учебных ядер.</li>
             <li><b>Осадок</b>Пройди 10 шагов. Защити ядро от стаи.</li>
           </ul>
@@ -91,9 +94,9 @@
         </div>
       </div>
       <ol class="steps">
-        <li><h3>Бей сериями</h3><p>Удерживай левую кнопку мыши (ЛКМ). Каждый удар вырывает зёрна. Каждый четвёртый удар подряд тяжёлый.</p></li>
-        <li><h3>Открой ядро</h3><p>Целая оболочка защищает ядро. Сломай её половину. Раздастся треск, и ядро откроется для ударов.</p></li>
-        <li><h3>Брось зёрна</h3><p>Удерживай правую кнопку мыши (ПКМ), чтобы набрать зёрна. Заряди и отпусти ЛКМ. Бросок ранит ядро сильнее удара.</p></li>
+        <li><h3>Бей сериями</h3><p>Удерживай левую кнопку мыши (ЛКМ). Каждый четвёртый удар подряд тяжёлый. Сломай половину оболочки вокруг ядра. После треска бей по открытому ядру.</p></li>
+        <li><h3>Собери зёрна</h3><p>Когда зёрна возвращаются в поле, удары продолжаются. Отпусти ЛКМ после серии. Зёрна останутся в поле. Если их меньше 60, удерживай правую кнопку мыши (ПКМ) над телом.</p></li>
+        <li><h3>Брось зёрна</h3><p>Если выбрана насадка, нажми её цифру ещё раз. При запасе от 60 зёрен снова зажми ЛКМ для заряда. Отпусти ЛКМ над целью. В цель полетит весь запас.</p></li>
       </ol>
     </section>
     <section class="fusion band" id="fusion">
@@ -107,8 +110,12 @@
           <li><b>Голубое</b><span>Точность</span><p>Удар сильнее ранит ядро.</p></li>
         </ul>
         <div class="tools">
+          <h3>«Сломай 60% тела»</h3>
+          <p>С третьей сущности появляются задания и атаки на стекло. Для первого задания разрушь не меньше 60% всего тела. Игра учитывает и удар, которым ты выбил последнее ядро. Автоматический распад тела не засчитывается. Награда за первое задание — прибавка к точности.</p>
+        </div>
+        <div class="tools">
           <h3>12 модулей</h3>
-          <p>Нажми <kbd>F2</kbd> «Ядра». Проверь цвет и число ядер. Нажми <kbd>Enter</kbd> «Соединить». Название и действие модуля ты узнаешь после сборки. Модуль останется во всех опытах.</p>
+          <p>Нажми <kbd>F2</kbd> «Ядра». Выбери модуль с отметкой «Доступен». Проверь цвет и число ядер. Нажми <kbd>Enter</kbd> «Соединить». Название и действие модуля ты узнаешь после сборки. Модуль останется во всех опытах.</p>
         </div>
         <div class="progress-shots" data-album>
           <figure>
@@ -139,9 +146,9 @@
         </details>
         <details id="saves">
           <summary>Как сохранить и загрузить опыт</summary>
-          <p><b>Сохранение.</b> Нажми <kbd>F8</kbd> в обычном опыте. Выбери ячейку. Нажми <kbd>Enter</kbd> «Сохранить». Игра также сохраняет опыт сама.</p>
-          <p><b>Загрузка</b> заменит текущий опыт. Нажми <kbd>F9</kbd>. Проверь номер сущности. Нажми <kbd>Enter</kbd> «Загрузить».</p>
-          <p><b>Совместимость.</b> Опыт из 0.1.8 и 0.1.9 при загрузке перейдёт в новую игру. Номер, счёт и модули останутся. Тело вырастет заново.</p>
+          <p><b>Сохранение.</b> Нажми <kbd>F8</kbd> в обычном опыте. Игра выделит первую пустую ячейку. Если все три ячейки заняты, проверь номер сущности перед заменой записи. Нажми <kbd>Enter</kbd> «Сохранить». Игра также сохраняет опыт сама.</p>
+          <p><b>Загрузка</b> заменит текущий опыт. Нажми <kbd>F9</kbd>. Игра выделит последнюю доступную запись. Проверь номер сущности справа. Нажми <kbd>Enter</kbd> «Загрузить».</p>
+          <p><b>Совместимость.</b> С версии 0.2.0 основной режим — «Атака». При загрузке опыта из 0.1.8 или 0.1.9 тело вырастет заново. Номер сущности, счёт и модули сохранятся.</p>
         </details>
       </div>
     </section>
@@ -167,7 +174,7 @@
     <section class="wrap gallery" id="shots">
       <div class="label"><b>04</b> Сущности</div>
       <h2>До ста тысяч зёрен в одном теле</h2>
-      <p class="lead">Каждое зерно можно оторвать, собрать и бросить обратно. Перебей узкое место, и часть тела отлетит целым куском. С каждым номером сущность крупнее, а ядра крепче.</p>
+      <p class="lead">Каждое зерно можно оторвать, собрать и бросить обратно. Перебей узкое место. Часть тела отлетит целым куском. Чем дальше ты продвигаешься в серии, тем крепче ядра.</p>
       <div class="viewer">
         <div class="reel">
           <a href="assets/matter/spindle.jpg" class="frame" data-view><img id="scene" src="assets/matter/spindle.jpg" alt="Веретено. Золотая спираль закручена вокруг розового ядра." width="1280" height="720" loading="lazy"><span aria-hidden="true">⤢</span></a>
@@ -180,13 +187,13 @@
         <div class="scene-list" role="group" aria-label="Сущности">
           <a href="assets/matter/spindle.jpg" aria-controls="scene" data-alt="Веретено. Золотая спираль закручена вокруг розового ядра." aria-current="true"><small>01</small><span><strong>Веретено</strong>Одно ядро в глубине спирали.</span></a>
           <a href="assets/matter/moth.jpg" aria-controls="scene" data-alt="Мотылёк. В голубых крыльях светятся два ядра."><small>02</small><span><strong>Мотылёк</strong>По ядру в каждом крыле.</span></a>
-          <a href="assets/matter/chimera.jpg" aria-controls="scene" data-alt="Химера. Три ядра разного цвета в изогнутых долях."><small>03</small><span><strong>Химера</strong>Три ядра. С этой сущности начинаются атаки на стекло и задания.</span></a>
+          <a href="assets/matter/chimera.jpg" aria-controls="scene" data-alt="Химера. Три ядра разного цвета в изогнутых долях."><small>03</small><span><strong>Химера</strong>Выбери одно из трёх ядер. Бей по оболочке вокруг него.</span></a>
         </div>
       </div>
       <div class="layers guide">
         <details>
           <summary>Посмотри на 12 семейств</summary>
-          <p>Снимки сделаны на Полигоне прежней версии. В 0.2.0 тела крупнее.</p>
+          <p>Эти снимки сделаны на полигоне прежней версии. С версии 0.2.0 в «Атаке» тела крупнее.</p>
           <ul class="families" data-album>
             <li><a href="assets/matter/type-polyp.webp" data-view data-title="Полип">
               <img src="assets/matter/type-polyp.webp" width="1280" height="720" loading="lazy" alt="Три ядра среди зелёных долей. Розовое вверху, оранжевое и голубое внизу.">
@@ -468,19 +475,20 @@
       </div>
       <p class="play-error" role="status"></p>
       <div class="audio-help guide">
-        <h3>Как настроить звук в игре</h3>
+        <h3>Звук в игре</h3>
+        <p>При быстрой смене экранов музыкальная фраза звучит дольше. Теперь легче отличить звук удара от звука выбитого ядра.</p>
         <p>Открой «Настройки». Выбери «Голос Булавки». Установи громкость голоса. Нажми <kbd>Enter</kbd> для проверки.</p>
         <p>Отключи «Звук движения», чтобы убрать шорох ядра в «Осадке».</p>
       </div>
     </section>
     <section class="wrap install" id="download">
       <div class="label" id="status"><b>07</b> Загрузка</div>
-      <div class="versionline"><h2>Частота <span data-version>v0.2.0</span></h2><a href="https://github.com/Fleshkodr/zerospan-releases/releases/latest">Что нового ↗</a></div>
+      <div class="versionline"><h2>Частота <span data-version>v0.2.1</span></h2><a href="https://github.com/Fleshkodr/zerospan-releases/releases/latest">Что нового ↗</a></div>
       <p>Скачай Portable ZIP для Windows x64. Установка не требуется.</p>
       <div class="package">
-        <div><h3>Portable ZIP</h3><p>Распакуй весь архив в новую папку. Запусти <code>proba-chastota.exe</code>. Оставь папку <code>assets</code> рядом с игрой.</p></div>
-        <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.2.0-win-x64.zip.sha256" data-file="zip.sha256" aria-label="Скачать SHA-256 для ZIP">SHA-256</a>
-        <a class="get" href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.2.0-win-x64.zip" data-file="zip">Скачать ZIP <span data-size="zip"></span> ↓</a>
+        <div><h3>Portable ZIP</h3><p>Распакуй весь архив в новую папку. Оставь папку <code>assets</code> рядом с файлом <code>proba-chastota.exe</code>. Запусти <code>proba-chastota.exe</code>.</p></div>
+        <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.2.1-win-x64.zip.sha256" data-file="zip.sha256" aria-label="Скачать SHA-256 для Portable ZIP">SHA-256</a>
+        <a class="get" href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.2.1-win-x64.zip" data-file="zip">Скачать ZIP <span data-size="zip"></span> ↓</a>
       </div>
       <div class="installer-paused">
         <button type="button" disabled aria-describedby="msi-note">MSI недоступен</button>
@@ -488,7 +496,7 @@
       </div>
       <div class="guide" id="msi-help">
         <details id="shortcuts">
-          <summary>Как восстановить ярлыки установленной игры</summary>
+          <summary>Как восстановить ярлыки ранее установленной версии</summary>
           <ol>
             <li>Открой файл MSI той же версии, что и установленная игра.</li>
             <li>Нажми <b>«Ярлыки...»</b>.</li>
@@ -499,14 +507,15 @@
         <details id="crash-report">
           <summary>Как передать отчёт о сбое</summary>
           <ol>
-            <li>Запусти игру снова. Нажми <b>«Да»</b>, чтобы открыть папку с отчётом.</li>
-            <li>Если окно не появилось, нажми <kbd>Win</kbd> + <kbd>R</kbd>. Введи <code>%LOCALAPPDATA%\ZeroSpan\Chastota\Crashes</code>. Нажми <kbd>Enter</kbd>.</li>
-            <li>Открой папку <code>Игра-…</code> с датой последнего сбоя. У каждой установки своя папка.</li>
-            <li>Выбери последний архив <code>Chastota-0.2.0-Crash-*.zip</code>.</li>
-            <li>Передай архив разработчику лично. Напиши, что делал перед сбоем.</li>
+            <li>Запусти игру снова.</li>
+            <li>Нажми <b>«Да»</b> в окне «Отчёт о сбое». Откроется папка с отчётом.</li>
+            <li>Выбери последний архив <code data-crash-name>Chastota-0.2.1-Crash-*.zip</code>.</li>
+            <li>Передай архив разработчику лично.</li>
+            <li>Укажи, что делал перед сбоем.</li>
           </ol>
+          <p>Если окно не появилось, нажми <kbd>Win</kbd> + <kbd>R</kbd>. Введи <code>%LOCALAPPDATA%\ZeroSpan\Chastota\Crashes</code>. Нажми <kbd>Enter</kbd>. Открой папку <code>Игра-…</code> с датой последнего сбоя.</p>
           <p>В архиве два файла. <code>crash.txt</code> описывает ошибку. <code>crash.dmp</code> содержит минидамп — данные о состоянии игры при сбое. Они могут содержать личные сведения. <b>Не публикуй отчёт.</b> Игра ничего не отправляет автоматически.</p>
-          <p>Если архива нет, проверь <code>%TMP%\ZeroSpan\Chastota\Crashes</code>. Если папки нет, проверь <code>%TEMP%\ZeroSpan\Chastota\Crashes</code>. Если остались только TXT и DMP, передай их. При отключении питания отчёт может отсутствовать.</p>
+          <p>Если архива нет, передай файлы TXT и DMP с одинаковым именем. Если есть только TXT, передай его. Если папки нет, проверь <code>%TMP%\ZeroSpan\Chastota\Crashes</code>, затем <code>%TEMP%\ZeroSpan\Chastota\Crashes</code>. При отключении питания отчёта может не быть.</p>
         </details>
         <details id="uninstall">
           <summary>Как удалить игру после установки через MSI</summary>
