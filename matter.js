@@ -2,6 +2,16 @@
 const one = selector => document.querySelector(selector);
 const all = selector => Array.from(document.querySelectorAll(selector));
 
+// Название остаётся читаемым без PNG, без сценариев и во время загрузки.
+const logo = one('.wordmark img');
+function showLogo() {
+  if (!logo.naturalWidth) return;
+  one('.wordmark span').hidden = true;
+  logo.hidden = false;
+}
+logo.addEventListener('load', showLogo, {once:true});
+if (logo.complete) showLogo();
+
 // Статические ссылки работают без сети API и при неполном наборе файлов.
 const repo = 'Fleshkodr/zerospan-releases';
 const prefix = 'https://github.com/' + repo + '/releases/download/release/';
@@ -27,7 +37,7 @@ function applyRelease(release) {
   for (const node of all('[data-version]')) node.textContent = 'v' + version;
   for (const node of all('[data-crash-name]')) node.textContent = 'Chastota-' + version + '-Crash-*.zip';
   for (const link of all('[data-file="zip"], [data-file="zip.sha256"]')) link.href = files[link.dataset.file].browser_download_url;
-  for (const node of all('[data-size="zip"]')) node.textContent = Math.ceil(files.zip.size / 1048576) + ' МБ';
+  for (const node of all('[data-size="zip"]')) node.textContent = Math.ceil(files.zip.size / 1_000_000) + ' МБ';
 }
 let lastCheck = 0;
 async function update() {
@@ -73,6 +83,8 @@ function gallery(id, label) {
   function title(prefix = label) {
     const link = choices[selected];
     const name = (link.querySelector('strong') || link).textContent.trim();
+    const entity = link.querySelector('[data-entity]');
+    if (entity) return '№ ' + entity.textContent + ' · ' + name;
     const number = (selected - first + choices.length) % choices.length + 1;
     return (prefix ? prefix + ' · ' : '') + number + ' / ' + choices.length + '  ' + name;
   }
@@ -123,7 +135,26 @@ const galleries = [
   gallery('guest-photo','Осадок')
 ];
 const albums = all('[data-album]').map(album => Array.from(album.querySelectorAll('[data-view]')));
+const photo = large.parentElement;
+const scale = one('dialog [data-scale]');
+function setScale(actual) {
+  photo.classList.toggle('original',actual);
+  scale.setAttribute('aria-pressed',String(actual));
+  scale.title = actual ? 'Вписать снимок в экран' : 'Показать в исходном размере';
+  photo.tabIndex = actual ? 0 : -1;
+  photo.scrollTo(0,0);
+  if (actual) photo.focus({preventScroll:true});
+}
+function checkScale() {
+  const fits = large.naturalWidth <= innerWidth * .96 && large.naturalHeight <= innerHeight * .95 - 60;
+  scale.hidden = large.hidden || !large.naturalWidth || fits;
+  if (scale.hidden && photo.classList.contains('original')) setScale(false);
+}
+scale.addEventListener('click', () => setScale(!photo.classList.contains('original')));
+large.addEventListener('load',checkScale);
+window.addEventListener('resize', () => { if (modal.open) checkScale(); });
 function updateFrame() {
+  setScale(false);
   const group = galleries.find(group => group.frame === from);
   const album = albums.find(items => items.includes(from));
   prev.hidden = next.hidden = !group && !album;
@@ -137,6 +168,7 @@ document.addEventListener('keydown', event => {
   if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
   const delta = event.key === 'ArrowLeft' ? -1 : 1;
   if (modal.open) {
+    if (event.target === photo && photo.classList.contains('original')) return;
     if (!prev.hidden) {
       event.preventDefault();
       changeFrame(delta);
@@ -168,15 +200,17 @@ playFilm.addEventListener('click', event => {
   if (!normal(event) || !modal.showModal || !movie.canPlayType('video/mp4')) return;
   event.preventDefault();
   from = playFilm;
-  prev.hidden = next.hidden = large.hidden = true;
+  scale.hidden = prev.hidden = next.hidden = large.hidden = true;
   movie.hidden = false;
   modal.setAttribute('aria-label','Видео из игры');
-  caption.textContent = 'Частота · Игровой процесс';
+  caption.textContent = 'Zero Span · Игровой процесс';
   movie.src = playFilm.href;
   modal.showModal();
-  movie.play().catch(() => { /* Запуск доступен через кнопку видеоплеера. */ });
+  playAlone(movie).catch(() => { /* Запуск доступен через кнопку видеоплеера. */ });
 });
 modal.addEventListener('close', () => {
+  setScale(false);
+  scale.hidden = true;
   large.removeAttribute('src');
   large.alt = '';
   if (!movie.hasAttribute('src')) return;
@@ -199,29 +233,64 @@ next.addEventListener('click', () => changeFrame(1));
 one('dialog [data-close]').addEventListener('click', () => modal.close());
 modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
 
-// Нативные плееры загружают музыку только по команде слушателя.
-const players = all('.soundtrack audio, dialog video');
+// Один источник звука для трейлера, видео из игры, музыки и эффектов.
+const players = all('.soundtrack audio, video');
 const problem = one('.play-error');
-let activePlayer = null;
+function pauseOthers(current) {
+  for (const other of players) {
+    if (other !== current && !other.paused) other.pause();
+  }
+}
+function playAlone(player) {
+  pauseOthers(player);
+  return player.play();
+}
 for (const player of players) {
   const track = player.closest('.track');
   player.addEventListener('play', () => {
+    // Нативные кнопки, клавиши и повторный запуск после паузы.
     if (player.paused) return;
-    // У следующей записи событие play уже может ждать в очереди.
-    if (activePlayer && activePlayer !== player) activePlayer.pause();
-    activePlayer = player;
+    pauseOthers(player);
     track?.classList.add('playing');
     problem.textContent = '';
   });
-  player.addEventListener('pause', () => {
-    if (activePlayer === player) activePlayer = null;
-    track?.classList.remove('playing');
-  });
+  player.addEventListener('pause', () => track?.classList.remove('playing'));
   if (track) player.addEventListener('error', () => {
     track.classList.remove('playing');
     problem.textContent = 'Не удалось загрузить запись. Проверь соединение. Обнови страницу.';
   });
 }
+window.addEventListener('pagehide', () => pauseOthers(null));
+
+// До явного запуска загружается только постер. Без сценариев ссылка ведёт к MP4.
+const trailer = one('#trailer-film');
+const startTrailer = one('.trailer-play');
+const trailerError = one('.trailer-error');
+startTrailer.addEventListener('click', event => {
+  if (!normal(event) || !trailer.canPlayType('video/mp4')) return;
+  event.preventDefault();
+  trailerError.hidden = true;
+  startTrailer.hidden = true;
+  trailer.hidden = false;
+  trailer.src = startTrailer.href;
+  trailer.focus({preventScroll:true});
+  playAlone(trailer).catch(() => { /* При запрете запуска остаётся штатная кнопка плеера. */ });
+});
+startTrailer.addEventListener('keydown', event => {
+  if (event.key === ' ' && normal(event) && !event.repeat) {
+    event.preventDefault();
+    startTrailer.click();
+  }
+});
+trailer.addEventListener('error', () => {
+  const focused = document.activeElement === trailer;
+  trailer.pause();
+  trailer.hidden = true;
+  startTrailer.hidden = false;
+  trailerError.hidden = false;
+  if (focused) startTrailer.focus({preventScroll:true});
+});
+
 // Время начала каждой волны взято из Short-018.json.
 const battle = one('#battle-audio');
 const battleButton = one('button[aria-controls="battle-audio"]');
@@ -244,7 +313,7 @@ battleButton.hidden = false;
 battleButton.addEventListener('click', () => {
   if (!battle.paused) return battle.pause();
   if (battle.error) battle.load();
-  battle.play().catch(error => {
+  playAlone(battle).catch(error => {
     if (error.name !== 'AbortError' && !battle.error)
       problem.textContent = 'Запись боя не запустилась. Нажми кнопку воспроизведения в плеере «Осадок».';
   });
@@ -258,9 +327,24 @@ for (const section of all('.mix, .effect')) {
   const audio = section.querySelector('audio');
   const links = Array.from(section.querySelectorAll('a[data-at]'));
   const button = section.querySelector('.cue-head button');
+  const heading = section.querySelector('.cue-head h3');
+  const locate = button && document.createElement('button');
   const type = section.matches('.effect') ? 'audio/wav' : 'audio/mpeg';
   const name = section.querySelector('h3').textContent;
   let current = -1;
+  // Прокручивай список только по запросу. Смена темы сама страницу не двигает.
+  if (locate) {
+    locate.hidden = true;
+    locate.type = 'button';
+    locate.className = 'cue-jump';
+    locate.addEventListener('click', () => {
+      const row = links[current];
+      if (!row) return;
+      row.focus({preventScroll:true});
+      row.scrollIntoView({block:'center', inline:'nearest'});
+    });
+    button.before(locate);
+  }
   function refresh() {
     const index = audio.ended || audio.error ? -1 : links.reduce((last, link, i) =>
       Number(link.dataset.at) <= audio.currentTime ? i : last, -1);
@@ -268,6 +352,15 @@ for (const section of all('.mix, .effect')) {
       links[current]?.removeAttribute('aria-current');
       links[index]?.setAttribute('aria-current', 'time');
       current = index;
+      if (locate) {
+        heading.classList.toggle('sr', index >= 0);
+        locate.hidden = index < 0;
+        if (index >= 0) {
+          const title = links[index].querySelector('b').textContent;
+          locate.textContent = title;
+          locate.setAttribute('aria-label', 'Перейти к теме «' + title + '» в списке');
+        }
+      }
     }
     if (button) {
       button.hidden = index === -1;
@@ -276,7 +369,7 @@ for (const section of all('.mix, .effect')) {
     }
   }
   function play() {
-    audio.play().catch(error => {
+    playAlone(audio).catch(error => {
       if (error.name !== 'AbortError' && !audio.error)
         problem.textContent = 'Запись не запустилась. Нажми кнопку воспроизведения в плеере «' + name + '».';
     });
@@ -316,8 +409,11 @@ one('a[href="#full-themes"]').addEventListener('click', event => {
 });
 function showAudioSection() {
   if (location.hash === '#full-themes') recordings.open = true;
-  if (location.hash === '#new-mix') chooseMix(mixButtons[1]);
-  if (location.hash === '#all-mix') chooseMix(mixButtons[0]);
+  const selected = mixButtons.find(button => '#' + button.getAttribute('aria-controls') === location.hash);
+  if (!selected) return;
+  chooseMix(selected);
+  // При переходе из README нужная подборка могла быть скрыта.
+  document.getElementById(selected.getAttribute('aria-controls')).scrollIntoView({block:'start'});
 }
 showAudioSection();
 window.addEventListener('hashchange', showAudioSection);
