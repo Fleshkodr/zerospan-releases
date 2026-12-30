@@ -74,9 +74,11 @@ function gallery(id, label) {
   const frame = image.closest('[data-view]');
   const choices = all('a[aria-controls="' + id + '"]');
   const controls = frame.parentElement.querySelector('.frame-controls');
+  const step = frame.parentElement.querySelector('[data-step-text]');
   const status = document.createElement('span');
   status.className = 'sr';
   status.setAttribute('role','status');
+  status.setAttribute('aria-atomic','true');
   frame.after(status);
   const first = Math.max(0, choices.findIndex(link => link.hasAttribute('aria-current')));
   let selected = first;
@@ -94,13 +96,14 @@ function gallery(id, label) {
     choices.forEach(item => item.removeAttribute('aria-current'));
     link.setAttribute('aria-current', 'true');
     image.alt = link.dataset.alt;
+    if (step) step.textContent = link.dataset.step;
     frame.href = image.src = link.href;
     if (controls) controls.querySelector('span').textContent = title('');
     if (modal.open) {
       updateFrame();
       return;
     }
-    status.textContent = image.alt;
+    status.textContent = step ? title() + '. ' + image.alt + ' ' + step.textContent : image.alt;
     if (focus) {
       link.focus();
     } else {
@@ -114,6 +117,14 @@ function gallery(id, label) {
     if (!normal(event)) return;
     event.preventDefault();
     select(index, false);
+  }));
+  // Enter активирует ссылку. Пробел, Home и End меняют кадр без прокрутки страницы.
+  if (step) choices.forEach((link, index) => link.addEventListener('keydown', event => {
+    if (!normal(event) || event.defaultPrevented) return;
+    if (event.key === ' ' || event.key === 'Home' || event.key === 'End') {
+      event.preventDefault();
+      select(event.key === 'Home' ? 0 : event.key === 'End' ? choices.length - 1 : index, true);
+    }
   }));
   function move(delta, active) {
     const index = choices.indexOf(active);
@@ -131,6 +142,7 @@ function gallery(id, label) {
 
 const galleries = [
   gallery('bench-image','Атака'),
+  gallery('gate-image','Створ'),
   gallery('scene',''),
   gallery('guest-photo','Осадок')
 ];
@@ -146,7 +158,11 @@ function setScale(actual) {
   if (actual) photo.focus({preventScroll:true});
 }
 function checkScale() {
-  const fits = large.naturalWidth <= innerWidth * .96 && large.naturalHeight <= innerHeight * .95 - 60;
+  // На узком экране подпись и кнопки занимают две строки.
+  const toolbar = caption.parentElement.getBoundingClientRect().height;
+  const inset = parseFloat(getComputedStyle(modal).getPropertyValue('--film-ui')) || 60;
+  const fits = large.naturalWidth <= innerWidth * .96 &&
+    large.naturalHeight <= innerHeight * .95 - Math.max(toolbar, inset);
   scale.hidden = large.hidden || !large.naturalWidth || fits;
   if (scale.hidden && photo.classList.contains('original')) setScale(false);
 }
@@ -162,6 +178,12 @@ function updateFrame() {
   large.src = from.href;
   const counter = album ? (album.indexOf(from) + 1) + ' / ' + album.length + '  ' : '';
   caption.textContent = group ? group.title() : counter + from.dataset.title;
+  if (group && from.querySelector('#gate-image')) {
+    const description = document.createElement('span');
+    description.className = 'sr';
+    description.textContent = '. ' + large.alt;
+    caption.append(description);
+  }
 }
 document.addEventListener('keydown', event => {
   if (!normal(event) || event.defaultPrevented) return;
@@ -195,6 +217,7 @@ all('[data-view]').forEach(a => a.addEventListener('click', event => {
   movie.hidden = true;
   updateFrame();
   modal.showModal();
+  if (large.complete) checkScale();
 }));
 playFilm.addEventListener('click', event => {
   if (!normal(event) || !modal.showModal || !movie.canPlayType('video/mp4')) return;

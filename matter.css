@@ -145,11 +145,11 @@ h3{font-size:23px;line-height:1.25;font-weight:600;letter-spacing:-.018em}
 .legacy span{color:var(--orange)}.legacy h3{margin-top:10px;font-size:clamp(24px,2.4vw,36px)}
 footer{border-top:1px solid var(--rule)}footer .wrap{padding-block:28px;gap:30px;font-size:14px;color:var(--mute);flex-wrap:wrap}
 footer b{margin-right:auto;font-weight:500}
-dialog{background:#0b141a;overflow:visible;padding:0;border:1px solid #53686e;max-width:98vw;max-height:96dvh}
+dialog{--film-ui:64px;background:#0b141a;overflow:auto;padding:0;border:1px solid #53686e;max-width:98vw;max-height:96dvh}
 dialog::backdrop{background:#02060aeb}
 dialog [hidden]{display:none}
-dialog video{display:block;width:min(96vw,calc((95dvh - 60px)*16/9),1600px);height:auto;max-height:calc(95dvh - 60px);background:#030609}
-dialog img{max-height:calc(95dvh - 60px);max-width:96vw;object-fit:contain;margin:auto}
+dialog video{display:block;width:min(96vw,calc((95dvh - var(--film-ui))*16/9),1600px);height:auto;max-height:calc(95dvh - var(--film-ui));background:#030609}
+dialog img{max-height:calc(95dvh - var(--film-ui));max-width:96vw;object-fit:contain;margin:auto}
 .filmbar{display:flex;align-items:center;gap:8px;padding:4px 6px;border-top:1px solid var(--rule)}
 .film-title{flex:1;min-width:0;text-align:center;line-height:1.2;font-size:clamp(12px,1.15vw,17px)}
 dialog button{width:44px;height:44px;background:transparent;border:0;color:var(--ink);font:26px/1 Arial}
@@ -158,7 +158,7 @@ dialog button:focus-visible{outline-offset:-3px}
 dialog [data-close]{border-left:1px solid var(--rule)}
 dialog [data-scale]{font:600 15px var(--mono);color:var(--aqua)}
 dialog [data-scale][aria-pressed="true"]{background:var(--aqua);color:var(--bg)}
-.photo-view.original{max-width:96vw;max-height:calc(95dvh - 65px);overflow:auto;overscroll-behavior:contain}
+.photo-view.original{max-width:96vw;max-height:calc(95dvh - var(--film-ui));overflow:auto;overscroll-behavior:contain}
 .photo-view.original img{max-width:none;max-height:none}
 .photo-view:focus-visible{outline:2px solid var(--aqua);outline-offset:-2px}
 body:has(dialog[open]){overflow:hidden}
@@ -314,7 +314,7 @@ body:has(dialog[open]){overflow:hidden}
 .guide details .families{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 22px;list-style:none;padding:12px 0 0}
 .guide .families li+li{margin:0}
 .families a{display:block;color:var(--mute);line-height:1.45;cursor:zoom-in}
-.families img{width:100%;aspect-ratio:16/9;outline:1px solid #344047}
+.families img{width:100%;aspect-ratio:16/9;object-fit:contain;outline:1px solid #344047}
 .families a span{display:flex;align-items:baseline;gap:12px;margin-top:10px}
 .families small{font:14px var(--mono);color:var(--orange)}
 .families a b{display:block;margin-bottom:4px;font-size:19px}
@@ -584,3 +584,93 @@ body:has(dialog[open]){overflow:hidden}
 /* Четыре кадра атаки стоят в одну строку. */
 .training .bench-views{grid-template-columns:repeat(4,1fr)}
 .training .bench-views a:nth-child(n){grid-column:auto}
+
+/* Номера уровней и подсказки работают и без сценариев. */
+.instrument>h2{margin-bottom:20px}
+.shot-note{margin-top:12px;color:var(--mute);font-size:14px;line-height:1.55}
+.boss-guide{margin-top:38px;border-top:1px solid var(--rule);padding-top:30px}
+.boss-guide h3{margin:0 0 12px;font-size:clamp(24px,2.1vw,32px)}
+.boss-guide>p,.guest-head>p:not(.lead){max-width:52em;color:var(--mute)}
+.boss-guide fieldset{margin:22px 0 14px;padding:0;border:none;min-inline-size:0}
+.boss-guide legend{padding:0 0 12px;color:var(--aqua);font-size:15px}
+.boss-rail{position:relative;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+.boss-rail label{display:grid;place-items:center;min-height:48px;color:var(--ink);background:#122027;border-bottom:2px solid #425961;cursor:pointer;font:600 clamp(16px,1.35vw,20px)/1.2 var(--mono)}
+.boss-rail label:hover{background:#1b3037;border-color:var(--aqua)}
+.boss-rail input:checked+label{background:var(--orange);border-color:#ffb374;color:var(--bg)}
+.boss-rail input:focus-visible+label{outline:2px solid var(--aqua);outline-offset:2px;z-index:1}
+.boss-hint{display:none;grid-column:1/-1;grid-row:2;grid-template-columns:minmax(14em,30%) 1fr;align-items:center;gap:12px 4%;min-height:8.5em;padding:22px 3%;background:linear-gradient(100deg,#152a32,#101d24);border-left:3px solid var(--orange)}
+.boss-rail input:checked+label+.boss-hint{display:grid}
+.boss-hint h4{margin:0;color:var(--aqua);font-size:clamp(22px,2.2vw,32px);font-weight:600;line-height:1.18;letter-spacing:-.02em;overflow-wrap:anywhere}
+.boss-hint p{max-width:46em;text-wrap:pretty}
+.boss-guide>a,.gate-notes a{display:inline-block;color:var(--aqua);text-decoration:underline;text-underline-offset:.2em;text-decoration-color:#80dfda65}
+.boss-guide>a:hover,.gate-notes a:hover{color:var(--orange)}
+.run-keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%;margin:24px 0 34px}
+.run-keys>div{padding-top:16px;border-top:1px solid var(--rule)}
+.run-keys dd{margin:10px 0 0;color:#c1cdce}
+.run-keys dt kbd{color:var(--aqua);border-color:#487373}
+@media(max-width:800px){
+.boss-hint{grid-template-columns:minmax(0,1fr);align-content:center;min-height:10em;padding:20px}
+.run-keys{grid-template-columns:1fr;gap:12px}
+.run-keys>div{display:grid;grid-template-columns:4em 1fr;gap:8px;padding-top:12px}
+.run-keys dd{margin:0}
+}
+@media(max-width:640px){
+.boss-rail{grid-template-columns:repeat(5,minmax(0,1fr))}
+.boss-hint{grid-row:3;min-height:11em;padding:18px 14px}
+}
+@media(forced-colors:active){
+.boss-rail label{border:1px solid ButtonText}
+.boss-rail input:checked+label{border:3px solid Highlight;text-decoration:underline}
+.boss-rail input:focus-visible+label{outline-color:CanvasText}
+}
+
+/* На широком экране все три состояния затвора занимают одно и то же место. */
+.gate-stage{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);align-items:center;gap:22px 4%;margin:26px 0 34px}
+.gate-stage>*{min-width:0}
+.gate-stage .frame img{aspect-ratio:1720/720;object-fit:contain}
+.gate-views{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gate-views a{padding:10px 4px;gap:8px;min-width:0;min-height:48px;overflow-wrap:anywhere}
+.gate-views a span{color:var(--aqua);font-size:.8em}
+.gate-views a strong{font-weight:500}
+.gate-views a[aria-current] strong{font-weight:700;text-decoration:underline;text-underline-offset:.26em}
+.gate-step{margin-top:12px;color:#c1cdce;font-size:15px;line-height:1.45}
+.gate-notes h4{margin:8px 0 14px;font-size:clamp(28px,3vw,44px);font-weight:650;letter-spacing:-.03em;line-height:1.12}
+.gate-notes p{max-width:42em}
+.gate-notes a{margin-top:16px}
+.special-shot{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center;gap:18px 4%;margin:14px 0;padding-top:30px;border-top:1px solid var(--rule)}
+.special-shot>*{min-width:0}
+.progress-shots .special-shot .frame>span{top:8px;right:8px;color:var(--ink);background:#0a1014db;border:1px solid #606d70}
+.progress-shots .special-shot figcaption{margin:0;line-height:1.55}
+.special-shot h3{color:var(--ink)}
+.special-shot p+p{margin-top:12px}
+.spec-values{margin:16px 0}
+.spec-values>div{display:grid;grid-template-columns:minmax(5em,27%) minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--rule)}
+.spec-values>div:last-child{border-bottom:1px solid var(--rule)}
+.spec-values dt{color:var(--ink);font-weight:600}
+.spec-values dd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0}
+.spec-values span{flex:none;font:600 16px var(--mono);color:var(--aqua)}
+#healing{align-self:start}
+#healing img,.special-shot img{aspect-ratio:16/9;object-fit:contain}
+@media(max-width:900px){
+  .gate-stage,.special-shot{grid-template-columns:minmax(0,1fr)}
+  .gate-notes{grid-row:1}
+  .gate-notes h4{margin-bottom:8px}
+  .gate-notes a{margin-top:10px}
+  .gate-step{min-height:2.9em}
+  .gate-stage{margin-bottom:22px}
+  .special-shot{margin-block:0;padding-top:22px}
+}
+@media(max-width:560px){
+  .gate-views a span{display:none}
+  .gate-stage .frame>span{right:4px;top:50%;transform:translateY(-50%);width:30px;height:30px;font-size:19px}
+  dialog{--film-ui:104px}
+  dialog .filmbar{display:grid;grid-template-columns:44px 44px 1fr 44px 44px;gap:3px 6px}
+  dialog .film-title{grid-area:1/1/2/-1;overflow-wrap:anywhere;padding-block:4px}
+  dialog [data-prev]{grid-area:2/1}
+  dialog [data-next]{grid-area:2/2}
+  dialog [data-scale]{grid-area:2/4}
+  dialog [data-close]{grid-area:2/5}
+}
+@media(max-width:360px){
+  .spec-values>div{grid-template-columns:minmax(0,1fr);gap:3px}
+}

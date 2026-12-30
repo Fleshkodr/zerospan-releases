@@ -2,20 +2,20 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <!-- zerospan-matter v0.2.2 -->
+  <!-- zerospan-matter v0.2.3 -->
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Zero Span 0.2.2 — игра для Windows x64</title>
-  <meta name="description" content="Zero Span — бесплатная игра для Windows x64. Пробей оболочку сущности. Выбей ядро. Усиль пушку. Посмотри трейлер или скачай Portable ZIP.">
+  <title>Zero Span 0.2.3 — игра для Windows x64</title>
+  <meta name="description" content="Zero Span — бесплатная игра для Windows x64. Пробей броню. Выбей скрытые ядра. Победи десять боссов в «Атаке». Скачай Portable ZIP.">
   <meta name="theme-color" content="#090e12">
-  <meta property="og:title" content="Zero Span 0.2.2 — игра для Windows x64">
-  <meta property="og:description" content="Выбивай ядра и усиливай пушку в Zero Span. Посмотри трейлер и скачай Portable ZIP для Windows x64.">
-  <meta property="og:image" content="https://fleshkodr.github.io/zerospan-releases/matter/trailer-022.jpg">
-  <meta property="og:image:alt" content="Трейлер Zero Span. Пушка стреляет в оболочку из бирюзовых зёрен.">
+  <meta property="og:title" content="Zero Span 0.2.3 — игра для Windows x64">
+  <meta property="og:description" content="Пробей защиту «Створа» на десятом уровне. Испытай пушку в «Полигоне». Посмотри трейлер Zero Span и скачай Portable ZIP для Windows x64.">
+  <meta property="og:image" content="https://fleshkodr.github.io/zerospan-releases/matter/trailer-023.jpg">
+  <meta property="og:image:alt" content="Трейлер Zero Span 0.2.3. Бой на арене «Атаки».">
   <meta property="og:url" content="https://fleshkodr.github.io/zerospan-releases/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="pulse.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="matter.css?v=0.2.2">
-  <script defer src="matter.js?v=0.2.2"></script>
+  <link rel="stylesheet" href="matter.css?v=0.2.3">
+  <script defer src="matter.js?v=0.2.3"></script>
 </head>
 <body>
   <a class="skip" href="#main">К игре</a>
@@ -34,37 +34,36 @@
       <div class="grid"></div>
       <div class="wrap intro">
         <div class="copy">
-          <div class="kicker"><i aria-hidden="true"></i><span class="release-id" data-version>v0.2.2</span></div>
+          <div class="kicker"><i aria-hidden="true"></i><span class="release-id" data-version>v0.2.3</span></div>
           <h1 class="wordmark">
             <span id="letter-t">Zero Span</span>
             <img id="letter-a" src="matter/zero-span.png" width="4096" height="513" alt="Zero Span" fetchpriority="high" hidden>
           </h1>
-          <p>Пробей оболочку <a href="#shots">сущности</a>. Выбей ядро. Сорви <a href="#tactics">«Залп»</a> броском в светлое кольцо.</p>
+          <p>Пробей броню <a href="#shots">сущности</a>. Выбей все ядра. На десятом уровне тебя ждёт <a href="#bosses">«Створ»</a>.</p>
         </div>
         <figure class="cinema" id="trailer">
           <div class="screen">
-            <a class="trailer-play" href="matter/trailer-022.mp4" aria-label="Смотреть трейлер Zero Span, 19 секунд" aria-describedby="trailer-description">
-              <img src="matter/trailer-022.jpg" width="1280" height="720" fetchpriority="high" alt="Пушка стреляет в оболочку из бирюзовых зёрен. Сквозь неё видно оранжевое ядро.">
+            <a class="trailer-play" href="matter/trailer-023.mp4" aria-label="Смотреть трейлер Zero Span" aria-describedby="trailer-description">
+              <img src="matter/trailer-023.jpg" width="1280" height="720" fetchpriority="high" alt="Трейлер Zero Span. Бой на арене «Атаки».">
               <span class="trailer-call">
                 <svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="currentColor"/><path d="M22 16 41 28 22 40Z" fill="#09161b"/></svg>
                 <strong>Смотреть трейлер</strong>
-                <time datetime="PT19S">0:19</time>
               </span>
             </a>
-            <video id="trailer-film" controls playsinline preload="none" poster="matter/trailer-022.jpg" width="1280" height="720" tabindex="0" aria-label="Трейлер Zero Span" aria-describedby="trailer-description" hidden></video>
+            <video id="trailer-film" controls playsinline preload="none" poster="matter/trailer-023.jpg" width="1280" height="720" tabindex="0" aria-label="Трейлер Zero Span" aria-describedby="trailer-description" hidden></video>
           </div>
           <figcaption class="cinema-foot">
             <details>
               <summary>Описание трейлера</summary>
-              <p id="trailer-description">Захват ставит светящееся ядро на опоры. Колба закрывается. Створки камеры расходятся. Пушка пробивает оболочку из бирюзовых зёрен. Внутри пульсирует оранжевое ядро. Щит отражает ответный залп. Зёрна разлетаются вокруг ствола. На панели загораются буквы ZERO SPAN.</p>
+              <p id="trailer-description">Сущность состоит из множества зёрен. Пушка пробивает броню. В проломе открывается ядро. При попадании зёрна разлетаются по арене.</p>
             </details>
             <a class="play-film" href="assets/ws06.mp4" data-film><svg aria-hidden="true" width="13" height="14" viewBox="0 0 12 14" fill="currentColor"><path d="M1 1L11 7L1 13Z"/></svg>Видео из игры</a>
-            <p class="trailer-error" role="status" hidden>Трейлер не загрузился. <a href="matter/trailer-022.mp4">Открой файл MP4</a> или повтори попытку.</p>
+            <p class="trailer-error" role="status" hidden>Трейлер не загрузился. <a href="matter/trailer-023.mp4">Открой файл MP4</a> или повтори попытку.</p>
           </figcaption>
         </figure>
         <div class="hero-links">
           <div class="actions">
-            <a class="primary" data-file="zip" href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.2.2-win-x64.zip">
+            <a class="primary" data-file="zip" href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.2.3-win-x64.zip">
               <svg width="21" height="21" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 3.5 8.5 2.4V9H1ZM10 2.2l9-1.3V9h-9ZM1 10.5h7.5v6.9L1 16.3ZM10 10.5h9v8.4l-9-1.3Z"/></svg>Скачать Portable ZIP
             </a>
             <div class="launch-help">
@@ -86,20 +85,21 @@
     </section>
     <section class="wrap instrument" id="experiment">
       <div class="label"><b>01</b> Атака</div>
-      <h2>Сломай оболочку. Выбей ядро</h2>
+      <h2>Пробей броню. Выбей все ядра</h2>
+      <p class="lead">На каждом уровне «Атаки» бой идёт на широкой арене. Ядра скрыты за бронёй. Поворачивай сущность клавишами WASD, чтобы пробить её с разных сторон.</p>
       <div class="training">
         <div>
-          <a class="frame" data-view href="matter/attack.png"><img id="bench-image" src="matter/attack.png" width="1280" height="720" alt="Пушка заряжена. Над пробоиной в боку Химеры летят зёрна." loading="lazy"><span aria-hidden="true">⤢</span></a>
+          <a class="frame" data-view href="matter/attack.png?v=0.2.3"><img id="bench-image" src="matter/attack.png?v=0.2.3" width="1280" height="720" alt="Пушка пробивает броню Химеры на широкой арене «Атаки»." loading="lazy"><span aria-hidden="true">⤢</span></a>
           <div class="bench-views" role="group" aria-label="Кадры атаки">
-            <a href="matter/attack.png" aria-controls="bench-image" aria-current="true" data-alt="Пушка заряжена. Над пробоиной в боку Химеры летят зёрна.">Удар</a>
-            <a href="matter/open.png" aria-controls="bench-image" data-alt="Зелёный прицел отмечает открытое ядро Химеры. В поле вокруг пушки 900 зёрен.">Ядро</a>
-            <a href="matter/finale.png" aria-controls="bench-image" data-alt="Оранжевые зёрна разлетаются. На экране сообщение «Розовое ядро выбито».">Финал</a>
-            <a href="matter/lesson.png" aria-controls="bench-image" data-alt="Урок «Атака», шаг 3 из 10. Булавка объясняет, как пробить оболочку.">Урок</a>
+            <a href="matter/attack.png?v=0.2.3" aria-controls="bench-image" aria-current="true" data-alt="Пушка пробивает броню Химеры на широкой арене «Атаки».">Удар</a>
+            <a href="matter/open.png?v=0.2.3" aria-controls="bench-image" data-alt="В пробоине видно открытое ядро Химеры.">Ядро</a>
+            <a href="matter/finale.png?v=0.2.3" aria-controls="bench-image" data-alt="После последнего удара оболочка распадается на зёрна.">Финал</a>
+            <a href="matter/lesson.png?v=0.2.3" aria-controls="bench-image" data-alt="Урок «Атака». Булавка показывает, как пробить броню.">Урок</a>
           </div>
         </div>
         <div class="guide">
           <h3>Начни с Булавкой</h3>
-          <p>При первом запуске в главном меню шесть кнопок. Во время боя в «Осадке» набор кнопок меняется.</p>
+          <p>При первом запуске нажми «Новый опыт», чтобы начать «Атаку». Если у тебя есть сохранение, нажми «Продолжить».</p>
           <p>Открой «Режимы». Выбери «Обучение». Начни урок. Булавка подсветит цель.</p>
           <ul class="lessons">
             <li><b>Атака</b>Сломай оболочку. Брось зёрна. Выбей ядро.</li>
@@ -110,23 +110,116 @@
         </div>
       </div>
       <ol class="steps">
-        <li><h3>Бей сериями</h3><p>Удерживай левую кнопку мыши (ЛКМ). Каждый четвёртый удар подряд тяжёлый. Ядра скрыты за бронёй. Пробей броню ударами. После треска бей по открытому ядру.</p></li>
+        <li><h3>Бей сериями</h3><p>Удерживай левую кнопку мыши (ЛКМ). Каждый четвёртый удар подряд тяжёлый. После треска брони бей по открытому ядру.</p></li>
         <li><h3>Собери зёрна</h3><p>Когда зёрна возвращаются в поле, удары продолжаются. Отпусти ЛКМ после серии. Зёрна останутся в поле. Если их меньше 60, удерживай правую кнопку мыши (ПКМ) над телом.</p></li>
         <li><h3>Брось зёрна</h3><p>Если выбрана насадка, нажми её цифру ещё раз. При запасе от 60 зёрен снова зажми ЛКМ для заряда. Отпусти ЛКМ над целью. В цель полетит весь запас.</p></li>
       </ol>
       <div class="tools guide" id="tactics">
         <h3>Как сорвать атаку</h3>
-        <p>В 9-м бою появится «Прицел». В 10-м — «Залп». Дальше эти атаки чередуются.</p>
+        <p>С девятого уровня следи за меткой на стекле. Она покажет, где сущность готовит удар.</p>
         <p><b>«Прицел».</b> Поворачивай сущность клавишами <kbd>WASD</kbd>. Уведи метку по красным стрелкам к краю тела.</p>
         <p><b>«Залп».</b> Заряди бросок заранее. Наведи курсор на центр метки. Когда появится светлое кольцо, отпусти ЛКМ внутри него.</p>
-        <p>В боях с крупными сущностями по бокам камеры движутся механизмы. Когда щит блокирует удар, зёрна разлетаются в стороны.</p>
+        <p>Когда щит блокирует удар, зёрна разлетаются в стороны.</p>
+        <h3>Как узнать о попадании</h3>
+        <p>Наведи прицел на корпус. Концы меток станут оранжевыми. Контрастный контур помогает видеть прицел во время вспышки. Если удар повредит ядро, появятся два красных уголка.</p>
       </div>
+      <section class="boss-guide" id="bosses" aria-labelledby="boss-title">
+        <h3 id="boss-title">Каждый десятый уровень — босс</h3>
+        <p>Пропустить бой нельзя. Победи босса, чтобы перейти на следующий уровень. После уровня 100 цикл повторяется. На уровне 110 ты снова встретишь «Створ». У него будет больше ядер.</p>
+        <div class="gate-stage" id="gate" role="group" aria-labelledby="gate-title">
+          <figure>
+            <a class="frame" data-view href="matter/gate.png?v=0.2.3" aria-describedby="gate-help">
+              <img id="gate-image" src="matter/gate.png?v=0.2.3" width="1720" height="720" loading="lazy" alt="Две оранжевые опоры удерживают затвор закрытым.">
+              <span aria-hidden="true">⤢</span>
+            </a>
+            <div class="bench-views gate-views" role="group" aria-label="Состояние затвора">
+              <a href="matter/gate.png?v=0.2.3" aria-controls="gate-image" aria-current="true" data-alt="Две оранжевые опоры удерживают затвор закрытым." data-step="Разбей одну из двух оранжевых опор."><span aria-hidden="true">01</span><strong>Опоры</strong></a>
+              <a href="matter/gate-one.png?v=0.2.3" aria-controls="gate-image" data-alt="Одна опора разрушена. Между створками открылась узкая щель." data-step="Бей в щель, когда створки разойдутся."><span aria-hidden="true">02</span><strong>Щель</strong></a>
+              <a href="matter/gate-two.png?v=0.2.3" aria-controls="gate-image" data-alt="Обе опоры разрушены. Между створками открыт широкий проход." data-step="Бей в центр затвора через широкий проход."><span aria-hidden="true">03</span><strong>Проход</strong></a>
+            </div>
+            <figcaption class="gate-step" data-step-text>Разбей одну из двух оранжевых опор.</figcaption>
+          </figure>
+          <div class="gate-notes">
+            <div class="label">Уровень 10</div>
+            <h4 id="gate-title">Створ</h4>
+            <p>Разбей одну опору. Дождись, пока створки разойдутся. Поверни затвор к пушке клавишами WASD. Бей в щель. Для широкого прохода разбей вторую опору.</p>
+            <p class="shot-note" id="gate-help">Выбери «Опоры», «Щель» или «Проход». Нажми на кадр, чтобы увеличить его.</p>
+            <a href="#range">Потренируйся в «Полигоне» <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <fieldset>
+          <legend>Выбери уровень босса, чтобы узнать тактику</legend>
+          <div class="boss-rail">
+            <input type="radio" name="boss-level" class="sr" id="boss-10" aria-describedby="hint-10" value="10" checked>
+            <label for="boss-10"><span class="sr">Уровень </span>10<span class="sr"> · Створ</span></label>
+            <div class="boss-hint">
+              <h4>Створ</h4>
+              <p id="hint-10">Выбей центральное ядро. Поверни корпус. Выбей четыре ядра в боковых секциях.</p>
+            </div>
+            <input type="radio" name="boss-level" class="sr" id="boss-20" aria-describedby="hint-20" value="20">
+            <label for="boss-20"><span class="sr">Уровень </span>20<span class="sr"> · Колыбель</span></label>
+            <div class="boss-hint">
+              <h4>Колыбель</h4>
+              <p id="hint-20">Ядра восстанавливают броню соседних участков. Добей открытое ядро до восстановления брони.</p>
+            </div>
+            <input type="radio" name="boss-level" class="sr" id="boss-30" aria-describedby="hint-30" value="30">
+            <label for="boss-30"><span class="sr">Уровень </span>30<span class="sr"> · Орбита</span></label>
+            <div class="boss-hint">
+              <h4>Орбита</h4>
+              <p id="hint-30">Дождись совпадения просветов. Бей между лопастями.</p>
+            </div>
+            <input type="radio" name="boss-level" class="sr" id="boss-40" aria-describedby="hint-40" value="40">
+            <label for="boss-40"><span class="sr">Уровень </span>40<span class="sr"> · Ковчег</span></label>
+            <div class="boss-hint">
+              <h4>Ковчег</h4>
+              <p id="hint-40">Разрушь внешние отсеки. Затем пробей защиту корпуса.</p>
+            </div>
+            <input type="radio" name="boss-level" class="sr" id="boss-50" aria-describedby="hint-50" value="50">
+            <label for="boss-50"><span class="sr">Уровень </span>50<span class="sr"> · Левиафан</span></label>
+            <div class="boss-hint">
+              <h4>Левиафан</h4>
+              <p id="hint-50">Разрушай корпус по секциям. После каждой фазы ищи новый проход.</p>
+            </div>
+            <input type="radio" name="boss-level" class="sr" id="boss-60" aria-describedby="hint-60" value="60">
+            <label for="boss-60"><span class="sr">Уровень </span>60<span class="sr"> · Улей</span></label>
+            <div class="boss-hint">
+              <h4>Улей</h4>
+              <p id="hint-60">Из сот летят группы зёрен. Выбивай ядра, чтобы ослабить атаки.</p>
+            </div>
+            <input type="radio" name="boss-level" class="sr" id="boss-70" aria-describedby="hint-70" value="70">
+            <label for="boss-70"><span class="sr">Уровень </span>70<span class="sr"> · Зеркало</span></label>
+            <div class="boss-hint">
+              <h4>Зеркало</h4>
+              <p id="hint-70">Связанные ядра делят урон. Следи за шкалами прочности.</p>
+            </div>
+            <input type="radio" name="boss-level" class="sr" id="boss-80" aria-describedby="hint-80" value="80">
+            <label for="boss-80"><span class="sr">Уровень </span>80<span class="sr"> · Сердце</span></label>
+            <div class="boss-hint">
+              <h4>Сердце</h4>
+              <p id="hint-80">Дождись раскрытия лепестков. Бей в открывшийся проход.</p>
+            </div>
+            <input type="radio" name="boss-level" class="sr" id="boss-90" aria-describedby="hint-90" value="90">
+            <label for="boss-90"><span class="sr">Уровень </span>90<span class="sr"> · Бесконечность</span></label>
+            <div class="boss-hint">
+              <h4>Бесконечность</h4>
+              <p id="hint-90">Разбей обе оранжевые опоры, чтобы остановить восстановление ядер.</p>
+            </div>
+            <input type="radio" name="boss-level" class="sr" id="boss-100" aria-describedby="hint-100" value="100">
+            <label for="boss-100"><span class="sr">Уровень </span>100<span class="sr"> · Сингулярность</span></label>
+            <div class="boss-hint">
+              <h4>Сингулярность</h4>
+              <p id="hint-100">Разрушь внешние секторы. Затем выбей оставшиеся ядра.</p>
+            </div>
+          </div>
+        </fieldset>
+        <a href="#specializations">Улучши пушку за особые ядра <span aria-hidden="true">↓</span></a>
+      </section>
     </section>
     <section class="fusion band" id="fusion">
       <div class="wrap guide">
         <div class="label"><b>02</b> Ядра</div>
         <h2>Каждое ядро делает тебя сильнее</h2>
-        <p class="lead">У первой сущности одно ядро. С № 48 у каждой сущности шесть ядер. Выбитое ядро сразу усиливает пушку до конца опыта. Открой «Развитие» в главном меню. Там находятся «Ядра», «Бонусы», «Шкаф» и «Достижения».</p>
+        <p class="lead">У первой сущности одно ядро. С уровня 35 у каждой обычной сущности по шесть ядер. Выбитое ядро сразу усиливает пушку до конца опыта. Открой «Развитие» в главном меню. Там находятся «Ядра», «Бонусы», «Шкаф» и «Достижения».</p>
         <ul class="tool-pairs">
           <li><b>Розовое</b><span>Размах удара</span><p>Удар вырывает больше зёрен.</p></li>
           <li><b>Оранжевое</b><span>Темп стрельбы</span><p>Пушка бьёт чаще.</p></li>
@@ -147,7 +240,7 @@
               <div><dt>12 заданий</dt><dd>Поле собирает зёрна с большего расстояния.</dd></div>
             </dl>
             <details>
-              <summary>6 новых боевых заданий</summary>
+              <summary>Шесть примеров боевых заданий</summary>
               <ul>
                 <li>Вырви зёрна тяжёлым ударом 3 раза.</li>
                 <li>Попади в ядро полным броском.</li>
@@ -163,17 +256,31 @@
           <h3>15 модулей</h3>
           <p>Нажми <kbd>F2</kbd> «Ядра». Выбери модуль с отметкой «Доступен». Проверь цвет и число ядер. Нажми <kbd>Enter</kbd> «Соединить». Название и действие модуля ты узнаешь после сборки. Модуль останется во всех опытах.</p>
           <h3>Шкаф</h3>
-          <p>Шесть модулей пушки — сменные насадки. Среди них три новые — «Бур», «Вихрь» и «Резак». Нажми <kbd>C</kbd> «Шкаф». На каждой из двух страниц по три ниши. Выбери нишу. Нажми <kbd>Enter</kbd> для перестановки. Нажми <kbd>Пробел</kbd> «Применить».</p>
+          <p>Шесть модулей пушки — сменные насадки. Среди них «Бур», «Вихрь» и «Резак». Открой «Шкаф» клавишей <kbd>C</kbd>. На каждой из двух страниц по три ниши. Выбери первую нишу. Нажми <kbd>Enter</kbd>. Выбери вторую нишу. Нажми <kbd>Enter</kbd>, чтобы поменять насадки местами. Нажми <kbd>Пробел</kbd> «Применить».</p>
           <p><b>В бою.</b> Нажми <kbd>Tab</kbd>, чтобы сменить страницу. Выбери насадку клавишей <kbd>1</kbd>, <kbd>2</kbd> или <kbd>3</kbd>. Чтобы снять насадку, нажми ту же клавишу ещё раз.</p>
         </div>
         <div class="progress-shots" data-album>
           <figure>
-            <a class="frame" data-view data-title="Ядра" href="matter/cores.png"><img src="matter/cores.png" width="1280" height="720" alt="Экран «Ядра». Из 15 рецептов выбран модуль 01. Для него нужны два розовых ядра." loading="lazy"><span aria-hidden="true">⤢</span></a>
-            <figcaption><b>Ядра</b>Для модуля 01 нужны два розовых ядра. Всего 15 рецептов.</figcaption>
+            <a class="frame" data-view data-title="Ядра" href="matter/cores.png?v=0.2.3"><img src="matter/cores.png?v=0.2.3" width="1280" height="720" alt="Экран «Ядра». Для каждого из 15 модулей указан рецепт." loading="lazy"><span aria-hidden="true">⤢</span></a>
+            <figcaption><b>Ядра</b>Выбей ядро Химеры. Выбей любое ядро второй сущности. Из этой пары можно собрать первую насадку.</figcaption>
           </figure>
           <figure id="save-screen">
-            <a class="frame" data-view data-title="Шкаф" href="matter/rack.png"><img src="matter/rack.png" width="1280" height="720" alt="Экран «Шкаф». Две страницы по три ниши. На пушке стоит насадка «Вихрь»." loading="lazy"><span aria-hidden="true">⤢</span></a>
-            <figcaption><b>Шкаф</b>На второй странице выбрана насадка «Вихрь». Она тянет зёрна к пушке.</figcaption>
+            <a class="frame" data-view data-title="Шкаф" href="matter/rack.png?v=0.2.3"><img src="matter/rack.png?v=0.2.3" width="1280" height="720" alt="Экран «Шкаф». Шесть насадок на двух страницах по три ниши." loading="lazy"><span aria-hidden="true">⤢</span></a>
+            <figcaption><b>Шкаф</b>Поставь нужные насадки на одну страницу. В бою выбирай их клавишами <kbd>1</kbd>, <kbd>2</kbd> и <kbd>3</kbd>.</figcaption>
+          </figure>
+          <figure id="specializations" class="special-shot">
+            <a class="frame" data-view data-title="Специализации пушки" href="matter/special.png?v=0.2.3"><img src="matter/special.png?v=0.2.3" width="1280" height="720" loading="lazy" alt="Экран «Специализации». Показаны запас особых ядер и уровни «Размаха», «Заряда» и «Сбора»."><span aria-hidden="true">⤢</span></a>
+            <figcaption>
+              <h3>Три специализации пушки</h3>
+              <p>За первую победу над боссом каждой десятки ты получишь одно особое ядро. Повторная победа на том же уровне не даст второго ядра.</p>
+              <p>Нажми <kbd>F2</kbd> «Ядра». Нажми <kbd>R</kbd> «Специализации». Выбери строку стрелками. Нажми <kbd>Enter</kbd> «Улучшить».</p>
+              <dl class="spec-values" aria-label="Прибавка за один уровень">
+                <div><dt>Размах</dt><dd>Радиус удара <span>+3&#8239;%</span></dd></div>
+                <div><dt>Заряд</dt><dd>Скорость заряда <span>+5&#8239;%</span></dd></div>
+                <div><dt>Сбор</dt><dd>Радиус сбора <span>+4&#8239;%</span></dd></div>
+              </dl>
+              <p>У каждой специализации 10 уровней. Один уровень стоит одно особое ядро. Улучшения сохраняются между опытами.</p>
+            </figcaption>
           </figure>
         </div>
         <div class="tools">
@@ -182,28 +289,37 @@
         </div>
         <details>
           <summary>Как проверить прочность ядер</summary>
-          <p>Посмотри на панель слева. Для каждого ядра есть отдельная шкала прочности. Цветные пики справа показывают, сколько плоти, металла и кристалла осталось.</p>
+          <p>Посмотри на прибор слева. Если ядер больше шести, наведи прицел на открытое ядро. Прибор покажет его номер и соседние строки. Цветные пики справа показывают, сколько плоти, металла и кристалла осталось.</p>
         </details>
         <details id="saves">
           <summary>Как сохранить и загрузить опыт</summary>
           <p><b>Сохранение.</b> Нажми <kbd>F8</kbd> в обычном опыте. Игра выделит первую пустую ячейку. Если все три ячейки заняты, проверь номер сущности перед заменой записи. Нажми <kbd>Enter</kbd> «Сохранить». Игра также сохраняет опыт сама.</p>
           <p><b>Загрузка</b> заменит текущий опыт. Нажми <kbd>F9</kbd>. Игра выделит последнюю доступную запись. Проверь номер сущности справа. Нажми <kbd>Enter</kbd> «Загрузить».</p>
-          <p><b>Совместимость.</b> С версии 0.2.0 основной режим — «Атака». При загрузке опыта из 0.1.8 или 0.1.9 тело вырастет заново. Номер сущности, счёт и модули сохранятся.</p>
+          <p><b>Совместимость.</b> Игра читает сохранения версий 0.1.8–0.2.2. В начатом бою «Атаки» прежняя форма сохранится до победы. При переходе из старого режима тело вырастет заново. Номер встречи, счёт, прочность стекла и модули сохранятся.</p>
+        </details>
+        <details id="progress">
+          <summary>Как удалить запись или вернуть прогресс из архива</summary>
+          <p><b>Одна запись.</b> Открой «Сохранения». Выбери ячейку. Нажми <kbd>Delete</kbd>. Проверь номер сущности. Нажми «Удалить». Игра удалит запись и её резервную копию. Ядра, модули и достижения останутся.</p>
+          <p><b>Весь прогресс.</b> Закрой другие окна игры. Если опыт уже начат, перезапусти игру. В главном меню открой «Сохранения». Выбери «Весь прогресс».</p>
+          <p>Сброс затронет все записи, включая автоматические и резервные, запас ядер, специализации, улучшения, награды, «Шкаф», достижения, рекорды и «Осадок». Настройки и журнал сохранятся.</p>
+          <p>Игра хранит только последний архив. Нажми «Сбросить всё». Проверь список. Нажми «Сбросить всё» ещё раз. Игра перенесёт прогресс в архив.</p>
+          <p><b>Восстановление.</b> В разделе «Весь прогресс» выбери «Вернуть из архива». Проверь список. Нажми «Вернуть из архива» ещё раз. Если появился новый прогресс, игра перенесёт его в архив. Иначе архив станет пустым.</p>
         </details>
       </div>
     </section>
     <section class="wrap range guide" id="range">
       <div class="label"><b>03</b> Полигон</div>
-      <h2>Стреляй сколько хочешь</h2>
-      <p class="lead">Открой «Режимы». Выбери «Полигон». Ядра и стекло защищены. Время не ограничено. Испытания не меняют прогресс. Все шесть насадок доступны сразу.</p>
+      <h2>Испытай пушку на «Створе»</h2>
+      <p class="lead">Открой «Режимы». Выбери «Полигон». В списке сущностей нажми <kbd>B</kbd> <b>Босс «Створ»</b>. Разбей одну из двух оранжевых опор. Выбей все ядра до разрушения стекла. Нажми <kbd>R</kbd> для повтора. Тренировка не даёт наград. Основной опыт не изменится.</p>
       <div class="range-stage">
         <figure>
-          <a class="frame" data-view data-title="Полигон · Выбери сущность" href="matter/catalog.png"><img src="matter/catalog.png" width="1280" height="720" alt="Полигон. На экране «Выбери сущность» 14 карточек. Выбран «Мотылёк»." loading="lazy"><span aria-hidden="true">⤢<span>Увеличить</span></span></a>
+          <a class="frame" data-view data-title="Полигон · Выбери сущность" href="matter/catalog.png?v=0.2.3"><img src="matter/catalog.png?v=0.2.3" width="1280" height="720" alt="Полигон. В списке 14 карточек. Отдельная кнопка B запускает бой со «Створом»." loading="lazy"><span aria-hidden="true">⤢<span>Увеличить</span></span></a>
+          <figcaption class="shot-note">Нажми <kbd>Esc</kbd>, чтобы выйти из боя со «Створом».</figcaption>
         </figure>
         <div class="range-controls">
           <div>
-            <h3>Выбери одну из 14 сущностей</h3>
-            <p>Выбери карточку мышью или стрелками. Нажми <kbd>Enter</kbd> «Испытать».</p>
+            <h3>14 образцов для тренировки</h3>
+            <p>Выбери карточку мышью или стрелками. Нажми <kbd>Enter</kbd> «Испытать». В этих испытаниях ядра и стекло защищены. Все шесть насадок доступны сразу.</p>
             <p>Нажми <kbd>V</kbd> «Выбрать сущность», чтобы вернуться к списку. Нажми <kbd>Shift</kbd> + <kbd>N</kbd> для перехода назад.</p>
           </div>
           <dl>
@@ -219,11 +335,11 @@
     </section>
     <section class="wrap gallery" id="shots">
       <div class="label"><b>04</b> Сущности</div>
-      <h2>До 130 000 зёрен в одном теле</h2>
-      <p class="lead">Сравни три этапа серии. Силуэт сущности не зависит от расположения ядер. Поворачивай тело, чтобы пробить броню с разных сторон.</p>
+      <h2>12 семейств сущностей</h2>
+      <p class="lead">У каждого семейства свой силуэт. Он не выдаёт расположение ядер. После каждого босса обычные сущности становятся крупнее и прочнее. Выбей ядро, чтобы оно перестало восстанавливать броню своего участка.</p>
       <div class="viewer">
         <div class="reel">
-          <a class="frame" data-view href="matter/early.png"><img id="scene" src="matter/early.png" width="1280" height="720" alt="Сущность № 01. Фиолетовая Химера с одним скрытым ядром." loading="lazy"><span aria-hidden="true">⤢</span></a>
+          <a class="frame" data-view href="matter/early.png?v=0.2.3"><img id="scene" src="matter/early.png?v=0.2.3" width="1280" height="720" alt="Уровень 01. Химера с одним скрытым ядром." loading="lazy"><span aria-hidden="true">⤢</span></a>
           <div class="frame-controls" hidden>
             <button type="button" aria-controls="scene" aria-label="Предыдущий кадр">←</button>
             <span></span>
@@ -231,84 +347,85 @@
           </div>
         </div>
         <div class="scene-list" role="group" aria-label="Сущности в серии">
-          <a href="matter/early.png" aria-controls="scene" aria-current="true" data-alt="Сущность № 01. Фиолетовая Химера с одним скрытым ядром."><small data-entity>01</small><span><strong>Химера</strong>Броня скрывает единственное ядро.</span></a>
-          <a href="matter/giga12.png" aria-controls="scene" data-alt="Сущность № 12. Бирюзовые и серые полосы на куполе Медузы. По бокам камеры видны механизмы."><small data-entity>12</small><span><strong>Медуза</strong>Первая гигаструктура в серии. Три ядра.</span></a>
-          <a href="matter/giga48.png" aria-controls="scene" data-alt="Сущность № 48. У Ротора длинные голубые лопасти. На панели шесть шкал прочности."><small data-entity>48</small><span><strong>Ротор</strong>Шесть ядер. У каждого своя шкала прочности.</span></a>
+          <a href="matter/early.png?v=0.2.3" aria-controls="scene" aria-current="true" data-alt="Уровень 01. Химера с одним скрытым ядром."><small data-entity>01</small><span><strong>Химера</strong>Броня скрывает единственное ядро.</span></a>
+          <a href="matter/giga12.png?v=0.2.3" aria-controls="scene" data-alt="Уровень 12. Обычная сущность после «Створа». Три ядра."><small data-entity>12</small><span><strong>Три ядра</strong>Обычная сущность после «Створа».</span></a>
+          <a href="matter/giga48.png?v=0.2.3" aria-controls="scene" data-alt="Уровень 48. Обычная сущность после «Ковчега». Шесть ядер."><small data-entity>48</small><span><strong>Шесть ядер</strong>Обычная сущность после «Ковчега».</span></a>
         </div>
       </div>
       <div class="layers guide">
         <details class="core-counts">
-          <summary>Сколько ядер у сущности</summary>
+          <summary>Сколько ядер у обычной сущности</summary>
+          <p>На каждом десятом уровне появляется босс. В таблице указаны только обычные сущности.</p>
           <table>
-            <thead><tr><th scope="col">Номер в серии</th><th scope="col">Число ядер</th></tr></thead>
+            <thead><tr><th scope="col">Уровень</th><th scope="col">Число ядер</th></tr></thead>
             <tbody>
               <tr><th scope="row">01</th><td>1</td></tr>
               <tr><th scope="row">02–05</th><td>2</td></tr>
-              <tr><th scope="row">06–23</th><td>3</td></tr>
-              <tr><th scope="row">24–35</th><td>4</td></tr>
-              <tr><th scope="row">36–47</th><td>5</td></tr>
-              <tr><th scope="row">С 48</th><td>6</td></tr>
+              <tr><th scope="row">06–09, 11–14</th><td>3</td></tr>
+              <tr><th scope="row">15–19, 21–24</th><td>4</td></tr>
+              <tr><th scope="row">25–29, 31–34</th><td>5</td></tr>
+              <tr><th scope="row">С 35, кроме боссов</th><td>6</td></tr>
             </tbody>
           </table>
         </details>
         <details>
-          <summary>Посмотри все 14 семейств</summary>
-          <p>Открой кадр из «Полигона». Номера соответствуют карточкам в списке.</p>
+          <summary>Посмотри 14 образцов «Полигона»</summary>
+          <p>Первые 12 карточек показывают обычные семейства. «Арка» и «Венец» — два дополнительных образца.</p>
           <ul class="families" data-album>
-            <li><a href="matter/type-chimera.png" data-view data-title="Химера">
-              <img src="matter/type-chimera.png" width="1280" height="720" loading="lazy" alt="Из фиолетового тела выступают изогнутые шипы с бирюзовыми прожилками.">
+            <li><a href="matter/type-chimera.png?v=0.2.3" data-view data-title="Химера">
+              <img src="matter/type-chimera.png?v=0.2.3" width="1280" height="720" loading="lazy" alt="Круглое тело с загнутыми отростками по краям.">
               <span><small>01</small><b>Химера</b></span>
             </a></li>
-            <li><a href="matter/type-hive.png" data-view data-title="Соты">
-              <img src="matter/type-hive.png" width="1280" height="720" loading="lazy" alt="Семь золотистых ячеек с толстыми янтарными стенками.">
+            <li><a href="matter/type-hive.png?v=0.2.3" data-view data-title="Соты">
+              <img src="matter/type-hive.png?v=0.2.3" width="1280" height="720" loading="lazy" alt="Решётка из полых ячеек со стенками разной высоты.">
               <span><small>02</small><b>Соты</b></span>
             </a></li>
-            <li><a href="matter/type-ring.png" data-view data-title="Кольцо">
-              <img src="matter/type-ring.png" width="1280" height="720" loading="lazy" alt="Широкий синий обод с золотыми полосами.">
+            <li><a href="matter/type-ring.png?v=0.2.3" data-view data-title="Кольцо">
+              <img src="matter/type-ring.png?v=0.2.3" width="1280" height="720" loading="lazy" alt="По ободу кольца переплетаются ленты.">
               <span><small>03</small><b>Кольцо</b></span>
             </a></li>
-            <li><a href="matter/type-rotor.png" data-view data-title="Ротор">
-              <img src="matter/type-rotor.png" width="1280" height="720" loading="lazy" alt="Зелёные лопасти с жёлтыми краями изогнуты вокруг оси.">
+            <li><a href="matter/type-rotor.png?v=0.2.3" data-view data-title="Ротор">
+              <img src="matter/type-rotor.png?v=0.2.3" width="1280" height="720" loading="lazy" alt="От центрального вала отходят изогнутые лопасти.">
               <span><small>04</small><b>Ротор</b></span>
             </a></li>
-            <li><a href="matter/type-nautilus.png" data-view data-title="Раковина">
-              <img src="matter/type-nautilus.png" width="1280" height="720" loading="lazy" alt="На ребристой спирали чередуются коралловые и светлые полосы.">
+            <li><a href="matter/type-nautilus.png?v=0.2.3" data-view data-title="Раковина">
+              <img src="matter/type-nautilus.png?v=0.2.3" width="1280" height="720" loading="lazy" alt="Спираль из камер, которые расширяются к краю раковины.">
               <span><small>05</small><b>Раковина</b></span>
             </a></li>
-            <li><a href="matter/type-moth.png" data-view data-title="Мотылёк">
-              <img src="matter/type-moth.png" width="1280" height="720" loading="lazy" alt="На бирюзовых крыльях видны светлые прожилки.">
+            <li><a href="matter/type-moth.png?v=0.2.3" data-view data-title="Мотылёк">
+              <img src="matter/type-moth.png?v=0.2.3" width="1280" height="720" loading="lazy" alt="Вытянутые крылья со складками и тонкими нитями.">
               <span><small>06</small><b>Мотылёк</b></span>
             </a></li>
-            <li><a href="matter/type-fork.png" data-view data-title="Камертон">
-              <img src="matter/type-fork.png" width="1280" height="720" loading="lazy" alt="На двух зубцах чередуются красные и кремовые полосы.">
+            <li><a href="matter/type-fork.png?v=0.2.3" data-view data-title="Камертон">
+              <img src="matter/type-fork.png?v=0.2.3" width="1280" height="720" loading="lazy" alt="Два длинных зубца соединены у основания.">
               <span><small>07</small><b>Камертон</b></span>
             </a></li>
-            <li><a href="matter/type-medusa.png" data-view data-title="Медуза">
-              <img src="matter/type-medusa.png" width="1280" height="720" loading="lazy" alt="Из-под сиреневого купола спускаются нити с голубыми полосами.">
+            <li><a href="matter/type-medusa.png?v=0.2.3" data-view data-title="Медуза">
+              <img src="matter/type-medusa.png?v=0.2.3" width="1280" height="720" loading="lazy" alt="Из-под широкого купола тянутся нити.">
               <span><small>08</small><b>Медуза</b></span>
             </a></li>
-            <li><a href="matter/type-cage.png" data-view data-title="Клетка">
-              <img src="matter/type-cage.png" width="1280" height="720" loading="lazy" alt="Малиновая решётка со светлыми углами окружает шар из розовых зёрен.">
+            <li><a href="matter/type-cage.png?v=0.2.3" data-view data-title="Клетка">
+              <img src="matter/type-cage.png?v=0.2.3" width="1280" height="720" loading="lazy" alt="Сквозь внешний каркас видна внутренняя решётка.">
               <span><small>09</small><b>Клетка</b></span>
             </a></li>
-            <li><a href="matter/type-spindle.png" data-view data-title="Веретено">
-              <img src="matter/type-spindle.png" width="1280" height="720" loading="lazy" alt="Золотая спираль обвивает вытянутое тело медного цвета.">
+            <li><a href="matter/type-spindle.png?v=0.2.3" data-view data-title="Веретено">
+              <img src="matter/type-spindle.png?v=0.2.3" width="1280" height="720" loading="lazy" alt="Удлинённое тело с закрученными вокруг оси рёбрами.">
               <span><small>10</small><b>Веретено</b></span>
             </a></li>
-            <li><a href="matter/type-polyp.png" data-view data-title="Полип">
-              <img src="matter/type-polyp.png" width="1280" height="720" loading="lazy" alt="Зелёные доли покрыты круглыми и гранёными зёрнами.">
+            <li><a href="matter/type-polyp.png?v=0.2.3" data-view data-title="Полип">
+              <img src="matter/type-polyp.png?v=0.2.3" width="1280" height="720" loading="lazy" alt="Округлое тело с глубокими волнистыми складками.">
               <span><small>11</small><b>Полип</b></span>
             </a></li>
-            <li><a href="matter/type-monolith.png" data-view data-title="Монолит">
-              <img src="matter/type-monolith.png" width="1280" height="720" loading="lazy" alt="Из медно-коричневых граней выступают острые шипы.">
+            <li><a href="matter/type-monolith.png?v=0.2.3" data-view data-title="Монолит">
+              <img src="matter/type-monolith.png?v=0.2.3" width="1280" height="720" loading="lazy" alt="Массивная глыба с выступами по углам.">
               <span><small>12</small><b>Монолит</b></span>
             </a></li>
-            <li><a href="matter/type-arch.png" data-view data-title="Арка">
-              <img src="matter/type-arch.png" width="1280" height="720" loading="lazy" alt="На синих опорах видны бирюзовые полосы. Верх дуги оранжевый.">
+            <li><a href="matter/type-arch.png?v=0.2.3" data-view data-title="Арка">
+              <img src="matter/type-arch.png?v=0.2.3" width="1280" height="720" loading="lazy" alt="Две опоры и дуга над широким проёмом.">
               <span><small>13</small><b>Арка</b></span>
             </a></li>
-            <li><a href="matter/type-crown.png" data-view data-title="Венец">
-              <img src="matter/type-crown.png" width="1280" height="720" loading="lazy" alt="Между янтарными и фиолетовыми гранями выступают оранжевые зубцы.">
+            <li><a href="matter/type-crown.png?v=0.2.3" data-view data-title="Венец">
+              <img src="matter/type-crown.png?v=0.2.3" width="1280" height="720" loading="lazy" alt="Кольцо с выступающими зубцами по краю.">
               <span><small>14</small><b>Венец</b></span>
             </a></li>
           </ul>
@@ -319,12 +436,19 @@
       <div class="wrap guests guide">
         <div class="guest-head">
           <div class="label"><b>05</b> Осадок</div>
-          <h2>Три гостя и их дары</h2>
-          <p class="lead">Гость — крупный враг с особым способом защиты. На победу есть 100 с. За первую победу над каждым гостем ты получишь дар. Он действует до конца партии. Каждый гость возвращается через 20 волн.</p>
+          <h2>Проведи ядро через восемь волн</h2>
+          <p class="lead">Открой «Режимы». Выбери «Осадок». Защити ядро до конца каждой волны. В первом забеге 8 волн. В каждом следующем — 20. Номера волн в каждом забеге начинаются с 01.</p>
+          <dl class="run-keys">
+            <div><dt><kbd>WASD</kbd></dt><dd>Двигай ядро по полю. У поля нет границ.</dd></div>
+            <div><dt><kbd>ЛКМ</kbd></dt><dd>Удерживай левую кнопку мыши. Направь зёрна сквозь стаю. Отпусти кнопку. Зёрна останутся на поле.</dd></div>
+            <div><dt><kbd>ПКМ</kbd></dt><dd>Удерживай правую кнопку мыши. Зёрна вернутся к ядру. На обратном пути они снова ударят врагов.</dd></div>
+          </dl>
+          <h3>Три гостя и их дары</h3>
+          <p>Со второго забега ты встретишь трёх гостей. Гость — крупный враг с особой защитой. Победи его за 100 секунд. За первую победу над каждым гостем ты получишь дар до конца серии.</p>
         </div>
         <figure>
-          <a class="frame" data-view href="matter/shield.png">
-            <img id="guest-photo" src="matter/shield.png" width="1280" height="720" loading="lazy" alt="Щит, волна 11. Белое ядро игрока ниже и левее Щита. Справа за Щитом — розовый сгусток зёрен. Подсказка «Отпусти ЛКМ. Зёрна ударят сзади».">
+          <a class="frame" data-view href="matter/shield.png?v=0.2.3">
+            <img id="guest-photo" src="matter/shield.png?v=0.2.3" width="1280" height="720" loading="lazy" alt="Щит, волна 03. Жёлтая грань защищает ядро от прямого удара.">
             <span aria-hidden="true">⤢</span>
           </a>
           <div class="frame-controls" hidden>
@@ -332,62 +456,71 @@
             <span></span>
             <button type="button" aria-controls="guest-photo" aria-label="Следующий гость">→</button>
           </div>
-          <figcaption>Удерживай левую кнопку мыши (ЛКМ). Зёрна полетят к прицелу. Отпусти ЛКМ. На обратном пути зёрна ударят врага.</figcaption>
+          <figcaption class="shot-note">Выбери гостя, чтобы рассмотреть его защиту. Нажми на кадр, чтобы увеличить его.</figcaption>
         </figure>
         <div class="guest-list" role="group" aria-label="Выбери гостя">
-          <a href="matter/shield.png" aria-current="true" aria-controls="guest-photo" data-alt="Щит, волна 11. Белое ядро игрока ниже и левее Щита. Справа за Щитом — розовый сгусток зёрен. Подсказка «Отпусти ЛКМ. Зёрна ударят сзади».">
+          <a href="matter/shield.png?v=0.2.3" aria-current="true" aria-controls="guest-photo" data-alt="Щит, волна 03. Жёлтая грань защищает ядро от прямого удара.">
             <svg viewBox="0 0 42 42" aria-hidden="true"><path d="M5 21 31 5v32zM13 21l13-8v16z"/><circle cx="34" cy="21" r="3"/></svg>
-            <span><strong>Щит</strong><small>Волна 11</small>
-              <span>Обойди Щит сбоку. Заведи зёрна за красное ядро до бирюзовой метки. Отпусти ЛКМ.</span>
+            <span><strong>Щит</strong><small>Волна 03</small>
+              <span>Направь зёрна за жёлтую грань. Удерживай ПКМ, чтобы вернуть их через открытое ядро.</span>
               <span><b>Дар Щита.</b> Верни зёрна к ядру. Когда они соберутся, Щит отразит один удар.</span>
             </span>
           </a>
-          <a href="matter/pair.png" aria-controls="guest-photo" data-alt="Пара, волна 17. Две иглы стоят по диагонали. У нижней иглы видны вспышка и радужное кольцо.">
+          <a href="matter/pair.png?v=0.2.3" aria-controls="guest-photo" data-alt="Пара, волна 09. Две иглы нужно сбить почти одновременно.">
             <svg viewBox="0 0 42 42" aria-hidden="true"><path d="m11 10 6 15-6 14-6-14zM31 3l6 14-6 15-6-15zM17 25l8-8"/><circle cx="11" cy="25" r="2"/><circle cx="31" cy="17" r="2"/></svg>
-            <span><strong>Пара</strong><small>Волна 17</small>
-              <span>Поставь ядро на линию игл. Прицелься за парой. Верни зёрна через обе иглы. Сбитая игла поднимется через 3 с.</span>
+            <span><strong>Пара</strong><small>Волна 09</small>
+              <span>Верни зёрна через обе иглы. Сбей вторую иглу за три секунды, иначе первая поднимется.</span>
               <span><b>Дар Пары.</b> Удерживай ЛКМ вдали от ядра. Нить разрежет врагов.</span>
             </span>
           </a>
-          <a href="matter/beam.png" aria-controls="guest-photo" data-alt="Луч, волна 21. Кольцо с открытым панцирем стреляет по диагонали. Ядро игрока выше красной полосы.">
+          <a href="matter/beam.png?v=0.2.3" aria-controls="guest-photo" data-alt="Луч, волна 13. Красная линия показывает направление выстрела.">
             <svg viewBox="0 0 42 42" aria-hidden="true"><ellipse cx="25" cy="16" rx="14" ry="11"/><circle cx="25" cy="16" r="4"/><path d="m21 19-18 17m19-13L7 38"/></svg>
-            <span><strong>Луч</strong><small>Волна 21</small>
-              <span>Удерживай ЛКМ за кольцом. Отпусти ЛКМ при открытии панциря. Уйди с красной линии.</span>
-              <span><b>Дар Луча.</b> Отпусти ЛКМ после дальнего броска. Луч ударит на обратном пути.</span>
+            <span><strong>Луч</strong><small>Волна 13</small>
+              <span>Дождись остановки красной линии. Уйди с линии. Когда панцирь откроется, верни зёрна через ядро.</span>
+              <span><b>Дар Луча.</b> Верни зёрна после дальнего броска. Луч ударит на обратном пути.</span>
             </span>
           </a>
         </div>
       </div>
       <div class="wrap">
         <div class="guide">
-          <h3 class="subhead">Отрази цепочку атак</h3>
-          <p>Открой «Режимы». Выбери «Осадок». Защити ядро до конца волны. В начале волны у тебя 100 единиц здоровья. В первых семи волнах по две атаки. С восьмой волны в обычной цепочке три атаки. На волне гостя одно сражение.</p>
-          <p>Найди жёлтые стрелки. Там появится следующая стая. Удерживай левую кнопку мыши (ЛКМ) у стрелок. Отпусти ЛКМ при появлении врагов. Заряд взорвётся.</p>
-          <p>Удерживай <kbd>Shift</kbd>, чтобы защитить ядро. Кольцо действует до 2,4 с. После полного разряда отпусти <kbd>Shift</kbd> на 1,5 с.</p>
-          <p>Нажми <kbd>H</kbd>, чтобы восстановить до 35 единиц здоровья. Лечение доступно один раз за волну.</p>
-          <p>После последней атаки выбери одно улучшение из трёх. Игра сохранит начало следующей волны.</p>
+          <h3 class="subhead">Как защитить ядро</h3>
+          <p><b>Лечение.</b> После гибели врага на поле может остаться лечебное зерно с белым плюсом. Подведи к нему ядро. Зерно восстановит до 20 единиц здоровья из 100.</p>
+          <p><b>Захват.</b> Наведи прицел на крупного врага. Удерживай <kbd>Пробел</kbd>. Перетащи врага прицелом.</p>
+          <p><b>Кольцо.</b> Удерживай <kbd>Shift</kbd>. Кольцо защищает ядро до 2,4 с. После полного разряда отпусти <kbd>Shift</kbd> на 1,5 с.</p>
+          <p>После волны выбери награду мышью или клавишей <kbd>1</kbd>, <kbd>2</kbd> или <kbd>3</kbd>. Постоянные улучшения называют мутациями.</p>
+          <p>В начале забега игра заново собирает рой и обнуляет счёт. Мутации и дары сохраняются до конца серии. Рекорд учитывает все волны серии.</p>
           <details id="waves-lesson">
             <summary>Урок «Осадок» · 10 шагов</summary>
             <p>Открой «Режимы». Выбери «Обучение». Начни урок «Осадок». Дождись подсказки Булавки перед каждым действием.</p>
             <ol>
               <li>Двигай ядро клавишами <kbd>WASD</kbd>.</li>
               <li>Наведи прицел на стаю.</li>
-              <li>Удерживай ЛКМ на стае. Зёрна соберутся у прицела.</li>
-              <li>Отпусти ЛКМ. Взрыв отбросит врагов.</li>
-              <li>Удерживай <kbd>Shift</kbd> до появления кольца. Кольцо защитит ядро.</li>
+              <li>Удерживай ЛКМ на стае. Зёрна полетят сквозь стаю.</li>
+              <li>Отпусти ЛКМ. Зёрна останутся на поле.</li>
+              <li>Удерживай ПКМ. Зёрна вернутся к ядру через врагов.</li>
+              <li>Удерживай <kbd>Shift</kbd> до появления кольца.</li>
               <li>Наведи прицел на крупного врага.</li>
-              <li>Удерживай правую кнопку мыши (ПКМ) на враге. Появится светлая нить.</li>
-              <li>Тяни зёрна к метке с нажатой ПКМ.</li>
-              <li>Нажми <kbd>Пробел</kbd>. Поток зёрен ударит по стае.</li>
+              <li>Удерживай <kbd>Пробел</kbd> на враге. Появится светлая нить.</li>
+              <li>Веди прицел к метке, не отпуская <kbd>Пробел</kbd>.</li>
               <li>Нажми <kbd>Enter</kbd>. Начнётся первая волна. При повторном прохождении урока ты вернёшься к выбору урока.</li>
             </ol>
           </details>
           <details>
-            <summary>Как вернуться к сохранённой волне</summary>
-            <p>Открой «Режимы». Выбери «Осадок». Нажми «Продолжить». Игра восстановит запас зёрен, мутации и дары. Для новой партии без мутаций и даров выбери «С первой волны».</p>
+            <summary>Как продолжить серию или повторить забег</summary>
+            <p>Открой «Режимы». Выбери «Осадок».</p>
+            <ul>
+              <li>Выбери «Продолжить», чтобы вернуться к сохранённой волне.</li>
+              <li>Выбери «Повторить забег», чтобы начать указанный забег с волны 01. Повтор не заменит сохранённую волну.</li>
+              <li>Выбери «С первой волны», чтобы начать новую серию без мутаций и даров. Первая награда заменит прежнюю точку продолжения.</li>
+            </ul>
+            <p>В «Осадке» клавиши <kbd>F8</kbd> и <kbd>F9</kbd> не действуют.</p>
           </details>
         </div>
-        <a class="frame" data-view data-title="Осадок · Выбор волны" href="assets/matter/waves.webp"><img src="assets/matter/waves.webp" width="1600" height="900" alt="Пример меню «Осадок». Можно продолжить с седьмой волны или начать с первой." loading="lazy"><span aria-hidden="true">⤢</span></a>
+        <figure id="healing">
+          <a class="frame" data-view data-title="Осадок · Лечебное зерно" href="matter/healing.png?v=0.2.3"><img src="matter/healing.png?v=0.2.3" width="1280" height="720" loading="lazy" alt="Осадок. Лечебное зерно с белым плюсом на поле боя."><span aria-hidden="true">⤢</span></a>
+          <figcaption class="shot-note">При полном здоровье лечебное зерно останется на поле.</figcaption>
+        </figure>
       </div>
     </section>
     <section class="wrap soundtrack" id="music">
@@ -422,7 +555,7 @@
           <li><a href="matter/adaptive-022.mp3#t=40" data-at="40" aria-controls="adaptive"><time datetime="PT40S">0:40</time><span><b>Дрейф</b>Приборы скрыты</span></a></li>
           <li><a href="matter/adaptive-022.mp3#t=50" data-at="50" aria-controls="adaptive"><time datetime="PT50S">0:50</time><span><b>Подо льдом</b>Веретено и Мотылёк</span></a></li>
           <li><a href="matter/adaptive-022.mp3#t=60" data-at="60" aria-controls="adaptive"><time datetime="PT60S">1:00</time><span><b>Кавитация</b>Химера перед атакой</span></a></li>
-          <li><a href="matter/adaptive-022.mp3#t=70" data-at="70" aria-controls="adaptive"><time datetime="PT70S">1:10</time><span><b>Перегрев</b>Обычные волны 1–28</span></a></li>
+          <li><a href="matter/adaptive-022.mp3#t=70" data-at="70" aria-controls="adaptive"><time datetime="PT70S">1:10</time><span><b>Перегрев</b>Обычные волны первых двух забегов</span></a></li>
           <li><a href="matter/adaptive-022.mp3#t=80" data-at="80" aria-controls="adaptive"><time datetime="PT80S">1:20</time><span><b>Обратная тяга</b>Осадок · Щит</span></a></li>
           <li><a href="matter/adaptive-022.mp3#t=90" data-at="90" aria-controls="adaptive"><time datetime="PT90S">1:30</time><span><b>Ртуть</b>Ротор и гость Пара</span></a></li>
           <li><a href="matter/adaptive-022.mp3#t=100" data-at="100" aria-controls="adaptive"><time datetime="PT100S">1:40</time><span><b>Слепая зона</b>Атака сущности и гость Луч</span></a></li>
@@ -437,7 +570,7 @@
           <li><a href="matter/adaptive-022.mp3#t=190" data-at="190" aria-controls="adaptive"><time datetime="PT190S">3:10</time><span><b>Дальняя грань</b>Сущность с несколькими ядрами</span></a></li>
           <li><a href="matter/adaptive-022.mp3#t=200" data-at="200" aria-controls="adaptive"><time datetime="PT200S">3:20</time><span><b>Несущий свод</b>Арка</span></a></li>
           <li><a href="matter/adaptive-022.mp3#t=210" data-at="210" aria-controls="adaptive"><time datetime="PT210S">3:30</time><span><b>Фарфор</b>Венец</span></a></li>
-          <li><a href="matter/adaptive-022.mp3#t=220" data-at="220" aria-controls="adaptive"><time datetime="PT220S">3:40</time><span><b>Чёрный рой</b>Обычный рой с 29-й волны</span></a></li>
+          <li><a href="matter/adaptive-022.mp3#t=220" data-at="220" aria-controls="adaptive"><time datetime="PT220S">3:40</time><span><b>Чёрный рой</b>Обычный рой с третьего забега</span></a></li>
           <li><a href="matter/adaptive-022.mp3#t=230" data-at="230" aria-controls="adaptive"><time datetime="PT230S">3:50</time><span><b>Между волнами</b>Выбор улучшения</span></a></li>
         </ol>
       </div>
@@ -459,7 +592,7 @@
           <li><a href="matter/new6-022.mp3#t=20" data-at="20" aria-controls="new6"><time datetime="PT20S">0:20</time><span><b>Дальняя грань</b>Сущность с несколькими ядрами</span></a></li>
           <li><a href="matter/new6-022.mp3#t=40" data-at="40" aria-controls="new6"><time datetime="PT40S">0:40</time><span><b>Несущий свод</b>Арка</span></a></li>
           <li><a href="matter/new6-022.mp3#t=60" data-at="60" aria-controls="new6"><time datetime="PT60S">1:00</time><span><b>Фарфор</b>Венец</span></a></li>
-          <li><a href="matter/new6-022.mp3#t=80" data-at="80" aria-controls="new6"><time datetime="PT80S">1:20</time><span><b>Чёрный рой</b>Обычный рой с 29-й волны</span></a></li>
+          <li><a href="matter/new6-022.mp3#t=80" data-at="80" aria-controls="new6"><time datetime="PT80S">1:20</time><span><b>Чёрный рой</b>Обычный рой с третьего забега</span></a></li>
           <li><a href="matter/new6-022.mp3#t=100" data-at="100" aria-controls="new6"><time datetime="PT100S">1:40</time><span><b>Между волнами</b>Выбор улучшения</span></a></li>
         </ol>
       </div>
@@ -493,7 +626,7 @@
           <article class="track">
             <div class="track-id"><span>MP3</span>Альбом · 200 BPM</div>
             <h3 id="swarm-title">Чёрный рой</h3>
-            <p>Обычный рой с 29-й волны</p>
+            <p>Обычный рой с третьего забега</p>
             <audio id="swarm" controls preload="none" src="assets/matter/swarm.mp3" aria-labelledby="swarm-title"><a href="assets/matter/swarm.mp3">Послушать «Чёрный рой» в MP3</a></audio>
           </article>
           <article class="track">
@@ -537,12 +670,12 @@
         </article>
         <article class="track battle" id="battle">
           <div>
-            <div class="track-id"><span>03</span> MP3</div>
+            <div class="track-id"><span>03</span> MP3 · Архив</div>
             <h3 id="battle-title">Осадок · 6 волн</h3>
           </div>
           <button type="button" class="battle-button" aria-controls="battle-audio" hidden>Послушать бой со звуками</button>
           <noscript><a class="battle-button" href="assets/matter/battle.mp3">Послушать бой со звуками</a></noscript>
-          <audio id="battle-audio" controls preload="none" src="assets/matter/battle.mp3" aria-label="Осадок. Музыка и звуки боя в шести особых волнах."><a href="assets/matter/battle.mp3">Скачать запись боя в MP3</a></audio>
+          <audio id="battle-audio" controls preload="none" src="assets/matter/battle.mp3" aria-label="Осадок. Архивная запись шести особых волн. Номера волн из прежней версии."><a href="assets/matter/battle.mp3">Скачать запись боя в MP3</a></audio>
         </article>
       </div>
       <p class="play-error" role="status"></p>
@@ -555,12 +688,12 @@
     </section>
     <section class="wrap install" id="download">
       <div class="label" id="status"><b>07</b> Загрузка</div>
-      <div class="versionline"><h2>Zero Span <span data-version>v0.2.2</span></h2><a href="https://github.com/Fleshkodr/zerospan-releases/releases/latest">Что нового ↗</a></div>
+      <div class="versionline"><h2>Zero Span <span data-version>v0.2.3</span></h2><a href="https://github.com/Fleshkodr/zerospan-releases/releases/latest">Что нового ↗</a></div>
       <p>Скачай Portable ZIP для Windows x64. Установка не требуется.</p>
       <div class="package">
         <div><h3>Portable ZIP</h3><p>Распакуй весь архив в новую папку. Оставь папку <code>assets</code> рядом с файлом <code>proba-chastota.exe</code>. Запусти <code>proba-chastota.exe</code>.</p></div>
-        <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.2.2-win-x64.zip.sha256" data-file="zip.sha256" aria-label="Скачать SHA-256 для Portable ZIP">SHA-256</a>
-        <a class="get" href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.2.2-win-x64.zip" data-file="zip">Скачать ZIP <span data-size="zip">652 МБ</span> ↓</a>
+        <a href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.2.3-win-x64.zip.sha256" data-file="zip.sha256" aria-label="Скачать SHA-256 для Portable ZIP">SHA-256</a>
+        <a class="get" href="https://github.com/Fleshkodr/zerospan-releases/releases/download/release/ZeroSpan-Matter-v0.2.3-win-x64.zip" data-file="zip">Скачать ZIP <span data-size="zip">651 МБ</span> ↓</a>
       </div>
       <div class="installer-paused">
         <button type="button" disabled aria-describedby="msi-note">MSI недоступен</button>
@@ -596,7 +729,7 @@
           <ol>
             <li>Запусти игру снова.</li>
             <li>Нажми <b>«Да»</b> в окне «Отчёт о сбое». Откроется папка с отчётом.</li>
-            <li>Выбери последний архив <code data-crash-name>Chastota-0.2.2-Crash-*.zip</code>.</li>
+            <li>Выбери последний архив <code data-crash-name>Chastota-0.2.3-Crash-*.zip</code>.</li>
             <li>Передай архив разработчику лично.</li>
             <li>Укажи, что делал перед сбоем.</li>
           </ol>
